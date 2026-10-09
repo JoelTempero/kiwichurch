@@ -58,3 +58,5 @@ SITE/site.zip
 # Cloud Functions
 functions/lib
 functions/node_modules
+
+conversation-history/
