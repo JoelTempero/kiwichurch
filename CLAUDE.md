@@ -184,6 +184,9 @@ Read and obey `DESIGN.md` before writing any UI code. It defines the full visual
 
 ## Session Log
 
+### 2026-11-05: Admin sign-in help + login error sweep — DEPLOYED (commit bd67ec5)
+Actioned Joel's 3 bug reports. **(1) Login errors:** username login could never work (0 `usernames` docs; the pre-sign-in `/users` read is rule-blocked) → login is now **email-only** (register username field removed too). All auth errors go through `src/utils/authErrors.ts` (friendly copy, never raw `Firebase:` text, unknown codes show a short code; 8 tests). "Reset my password" shortcut on credential errors, errors clear between screens, forgot-password prefills the typed email. Deactivated + profile-load-failure sign-outs now leave a sessionStorage notice shown on the login screen (was `alert()` / silent). **(2) Admin password/email:** new callable **`adminManageAccount`** (active-admin only, validation in `functions/src/adminAccountLogic.ts`, 10 tests) — set temp password (+`mustChangePassword` banner) or change sign-in email (Auth + `/users` + mirror `publicEmail`). UI: Settings → edit user → "Sign-in help" (`src/components/admin/AdminAccountActions.tsx`), plus client-side "Send password reset email". **Verified live** with a throwaway account (non-admin/no-auth rejected, temp pw + new email sign in, old creds rejected, dup email → friendly error). **(3) iPhone push:** NOT a delivery bug — only 1 push token exists app-wide (Joel's Android); no iPhone has ever registered. Left `in_progress`, needs an iPhone tester. Reports 1+2 marked resolved. Login UI not eyeballed in a browser yet. **Gotcha:** Firebase MCP now returns permission-denied on this project (wrong account) — used Admin SDK + `serviceAccount.json` scratch scripts instead.
+
 ### 2026-10-09/10: Bug reports + web push notifications — DEPLOYED, verified on Joel's phone
 **Bug reports (commit 9586577, deployed):** 5 open reports — post/comment line breaks now preserved (`whitespace-pre-wrap`), composers full-width (`MentionInput.containerClassName`), Board tab renamed "Community Board", home-screen icon badge (`useAppBadge`), upload-progress already done. All marked resolved via Admin SDK (Firebase MCP was timing out).
 
@@ -343,6 +346,9 @@ First round of client feedback after the 2026-05-21 wipe+seed. Joel handed over 
 ## Next Steps
 
 ### IMMEDIATE — next session
+- [ ] **Eyeball the new login screen + Settings "Sign-in help"** live (try a wrong password → friendly message + Reset link).
+- [ ] **iPhone push (bug report VtUqwd… in_progress)** — zero iOS tokens ever registered. Get an iPhone tester through Add to Home Screen → open from icon → Turn on; check `users/{uid}/pushTokens` appears. If the Turn-on step never shows, debug `EnablePushBanner`/`usePushNotifications` iOS detection.
+- [ ] **Re-auth Firebase MCP as leojfx** (`firebase login`) — MCP is permission-denied on kiwichurch-1ef0f.
 - [ ] **iPhone push test** — someone on iOS 16.4+: Add to Home Screen → open from icon → Turn on → close app → send a test (scratch script pattern: write a `notifications` doc via Admin SDK, read `firebase functions:log --only onNotificationCreated`). Android Chrome verified 2026-10-10.
 - [ ] **Joel to confirm** tapping a push opens the right page + marks it read, and the icon badge/dot appears.
 - [ ] **Tester announcement** — tell members how to turn notifications on (Android: tap Turn on; iPhone: Add to Home Screen first). Offered to draft the copy.
