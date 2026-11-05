@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useAuth } from '@/hooks/useAuth'
 import { useToast } from '@/components/common/Toast'
 import { Button } from '@/components/common'
-import { CheckCircle } from 'lucide-react'
+import { CheckCircle, AlertCircle, Info } from 'lucide-react'
+import { CREDENTIAL_ERROR_CODES, takeLoginNotice } from '@/utils/authErrors'
 import { loginSchema, registerSchema, forgotPasswordSchema } from '@/utils/schemas'
 import type { LoginInput, RegisterInput, ForgotPasswordInput } from '@/utils/schemas'
 import { cn } from '@/utils/cn'
@@ -15,10 +16,53 @@ type AuthView = 'login' | 'register' | 'forgot-password' | 'reset-sent'
 const inputBase = 'w-full px-3 py-3 border border-sage-light rounded-md font-body text-base transition-colors focus:outline-none focus:border-forest'
 const inputError = 'border-red-600 focus:border-red-600 focus:ring-1 focus:ring-red-600/20'
 
+function FormError({ message, onReset }: { message: string; onReset?: () => void }) {
+  if (!message) return null
+  return (
+    <div role="alert" className="flex gap-2 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md text-base mb-4">
+      <AlertCircle size={20} className="shrink-0 mt-0.5" aria-hidden />
+      <div>
+        <p>{message}</p>
+        {onReset && (
+          <button
+            type="button"
+            className="mt-1 font-semibold underline bg-transparent border-none p-0 cursor-pointer text-red-800"
+            onClick={onReset}
+          >
+            Reset my password
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function LoginPage() {
   const [view, setView] = useState<AuthView>('login')
   const [error, setError] = useState('')
+  const [errorCode, setErrorCode] = useState<string | undefined>()
+  const [notice, setNotice] = useState('')
   const [resetEmail, setResetEmail] = useState('')
+
+  // A message left by a forced sign-out (e.g. deactivated account).
+  useEffect(() => { setNotice(takeLoginNotice()) }, [])
+
+  const showError = (err: unknown, fallback: string) => {
+    setError(err instanceof Error && err.message ? err.message : fallback)
+    setErrorCode((err as { code?: string })?.code)
+  }
+
+  // Switching screens always clears the previous screen's error.
+  const goTo = (next: AuthView) => {
+    setError('')
+    setErrorCode(undefined)
+    setNotice('')
+    if (next === 'forgot-password') {
+      const typed = loginForm.getValues('identifier')?.trim()
+      if (typed?.includes('@')) forgotForm.setValue('email', typed)
+    }
+    setView(next)
+  }
 
   const { signIn, signUp, sendPasswordReset, isAuthenticated } = useAuth()
   const { showToast } = useToast()
@@ -32,7 +76,7 @@ export function LoginPage() {
 
   const registerForm = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { displayName: '', email: '', username: '', password: '' },
+    defaultValues: { displayName: '', email: '', password: '' },
   })
 
   const forgotForm = useForm<ForgotPasswordInput>({
@@ -48,35 +92,36 @@ export function LoginPage() {
 
   const handleLogin = loginForm.handleSubmit(async (data) => {
     setError('')
+    setNotice('')
     try {
       await signIn(data.identifier, data.password)
       showToast('Welcome back!', 'success')
       const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/home'
       navigate(from, { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to sign in')
+      showError(err, "Couldn't sign you in. Please try again.")
     }
   })
 
   const handleRegister = registerForm.handleSubmit(async (data) => {
     setError('')
     try {
-      await signUp(data.email, data.password, data.displayName, data.username || undefined)
+      await signUp(data.email.trim().toLowerCase(), data.password, data.displayName.trim())
       showToast('Account created successfully!', 'success')
       navigate('/home', { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create account')
+      showError(err, "Couldn't create your account. Please try again.")
     }
   })
 
   const handleForgotPassword = forgotForm.handleSubmit(async (data) => {
     setError('')
     try {
-      await sendPasswordReset(data.email)
-      setResetEmail(data.email)
+      await sendPasswordReset(data.email.trim().toLowerCase())
+      setResetEmail(data.email.trim())
       setView('reset-sent')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send reset email')
+      showError(err, "Couldn't send the reset email. Please try again.")
     }
   })
 
@@ -94,18 +139,31 @@ export function LoginPage() {
         <div className="w-full max-w-md bg-white rounded-lg p-6 border border-[#e0dbd2]">
           <h2 className="text-xl font-semibold text-forest mb-4 text-center">Sign In</h2>
 
-          {error && <div className="bg-red-50 text-red-700 px-4 py-2 rounded-sm text-sm mb-4">{error}</div>}
+          {notice && (
+            <div role="status" className="flex gap-2 bg-cream border border-[#e0dbd2] text-text-primary px-4 py-3 rounded-md text-base mb-4">
+              <Info size={20} className="shrink-0 mt-0.5" aria-hidden />
+              <p>{notice}</p>
+            </div>
+          )}
+          <FormError
+            message={error}
+            onReset={errorCode && CREDENTIAL_ERROR_CODES.has(errorCode) ? () => goTo('forgot-password') : undefined}
+          />
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label htmlFor="login-identifier" className="block font-medium mb-2">
-                Email or Username
+                Email
               </label>
               <input
                 id="login-identifier"
-                type="text"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 className={cn(inputBase, loginForm.formState.errors.identifier && inputError)}
-                placeholder="Enter your email or username"
+                placeholder="you@example.com"
                 disabled={loginForm.formState.isSubmitting}
                 {...loginForm.register('identifier')}
               />
@@ -121,6 +179,7 @@ export function LoginPage() {
               <input
                 id="login-password"
                 type="password"
+                autoComplete="current-password"
                 className={cn(inputBase, loginForm.formState.errors.password && inputError)}
                 placeholder="Enter your password"
                 disabled={loginForm.formState.isSubmitting}
@@ -144,14 +203,14 @@ export function LoginPage() {
             <button
               type="button"
               className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
-              onClick={() => setView('forgot-password')}
+              onClick={() => goTo('forgot-password')}
             >
               Forgot password?
             </button>
             <button
               type="button"
               className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
-              onClick={() => setView('register')}
+              onClick={() => goTo('register')}
             >
               Create an account
             </button>
@@ -163,7 +222,7 @@ export function LoginPage() {
         <div className="w-full max-w-md bg-white rounded-lg p-6 border border-[#e0dbd2]">
           <h2 className="text-xl font-semibold text-forest mb-4 text-center">Create Account</h2>
 
-          {error && <div className="bg-red-50 text-red-700 px-4 py-2 rounded-sm text-sm mb-4">{error}</div>}
+          <FormError message={error} />
 
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
@@ -190,6 +249,8 @@ export function LoginPage() {
               <input
                 id="register-email"
                 type="email"
+                autoComplete="email"
+                autoCapitalize="none"
                 className={cn(inputBase, registerForm.formState.errors.email && inputError)}
                 placeholder="Enter your email"
                 disabled={registerForm.formState.isSubmitting}
@@ -201,26 +262,13 @@ export function LoginPage() {
             </div>
 
             <div>
-              <label htmlFor="register-username" className="block font-medium mb-2">
-                Username (optional)
-              </label>
-              <input
-                id="register-username"
-                type="text"
-                className={inputBase}
-                placeholder="Choose a username"
-                disabled={registerForm.formState.isSubmitting}
-                {...registerForm.register('username')}
-              />
-            </div>
-
-            <div>
               <label htmlFor="register-password" className="block font-medium mb-2">
                 Password
               </label>
               <input
                 id="register-password"
                 type="password"
+                autoComplete="new-password"
                 className={cn(inputBase, registerForm.formState.errors.password && inputError)}
                 placeholder="Choose a password (min 6 characters)"
                 disabled={registerForm.formState.isSubmitting}
@@ -244,7 +292,7 @@ export function LoginPage() {
             <button
               type="button"
               className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
-              onClick={() => setView('login')}
+              onClick={() => goTo('login')}
             >
               Already have an account? Sign in
             </button>
@@ -259,7 +307,7 @@ export function LoginPage() {
             Enter your email address and we'll send you a link to reset your password.
           </p>
 
-          {error && <div className="bg-red-50 text-red-700 px-4 py-2 rounded-sm text-sm mb-4">{error}</div>}
+          <FormError message={error} />
 
           <form onSubmit={handleForgotPassword} className="space-y-4">
             <div>
@@ -269,6 +317,8 @@ export function LoginPage() {
               <input
                 id="reset-email"
                 type="email"
+                autoComplete="email"
+                autoCapitalize="none"
                 className={cn(inputBase, forgotForm.formState.errors.email && inputError)}
                 placeholder="Enter your email"
                 disabled={forgotForm.formState.isSubmitting}
@@ -292,7 +342,7 @@ export function LoginPage() {
             <button
               type="button"
               className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
-              onClick={() => setView('login')}
+              onClick={() => goTo('login')}
             >
               Back to sign in
             </button>
@@ -314,7 +364,7 @@ export function LoginPage() {
           <Button
             variant="secondary"
             className="w-full"
-            onClick={() => setView('login')}
+            onClick={() => goTo('login')}
           >
             Back to Sign In
           </Button>

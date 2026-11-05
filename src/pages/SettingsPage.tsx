@@ -10,6 +10,7 @@ import { Avatar, Button, Modal, Badge, ConfirmModal, EmptyState, Spinner, FadeIn
 import { useToast } from '@/components/common/Toast'
 import { Search, Pencil, Check, Plus, Calendar, BookMarked, Shield, RefreshCw, Trash2, Bug } from 'lucide-react'
 import { BugReportModal } from '@/components/common/BugReportModal'
+import { AdminAccountActions } from '@/components/admin/AdminAccountActions'
 import { cn } from '@/utils/cn'
 import { usePushNotifications } from '@/hooks/usePushNotifications'
 import type { User, NotificationType } from '@/types'
@@ -606,6 +607,17 @@ export function SettingsPage() {
                 Cancel
               </Button>
             </div>
+
+            {isAdmin && selectedUser.id !== user?.id && selectedUser.status !== 'deactivated' && (
+              <AdminAccountActions
+                key={selectedUser.id}
+                target={selectedUser}
+                onEmailChanged={(email) => {
+                  setSelectedUser({ ...selectedUser, email })
+                  queryClient.invalidateQueries({ queryKey: ['users'] })
+                }}
+              />
+            )}
 
             {selectedUser && selectedUser.id !== user?.id && selectedUser.status !== 'deactivated' && (
               <div className="pt-4 mt-4 border-t border-cream">

@@ -20,27 +20,11 @@ import {
 import { auth, secondaryApp } from './config'
 import { dbService } from './db'
 import type { User, UserRole } from '@/types'
+import { toAuthError, AuthError } from '@/utils/authErrors'
 
-// Error message mapping
-const errorMessages: Record<string, string> = {
-  'auth/email-already-in-use': 'This email is already registered',
-  'auth/invalid-email': 'Please enter a valid email address',
-  'auth/operation-not-allowed': 'Email/password accounts are not enabled',
-  'auth/weak-password': 'Password should be at least 6 characters',
-  'auth/user-disabled': 'This account has been disabled',
-  'auth/user-not-found': 'No account found with this email',
-  'auth/wrong-password': 'Incorrect password',
-  'auth/invalid-credential': 'Invalid email or password',
-  'auth/too-many-requests': 'Too many attempts. Please try again later',
-  'auth/network-request-failed': 'Network error. Please check your connection'
-}
-
+// All member-facing auth errors are worded in src/utils/authErrors.ts.
 function formatError(error: unknown): Error {
-  if (error instanceof Error && 'code' in error) {
-    const code = (error as { code: string }).code
-    return new Error(errorMessages[code] || error.message)
-  }
-  return error instanceof Error ? error : new Error('An unexpected error occurred')
+  return toAuthError(error)
 }
 
 export interface SignUpData {
@@ -54,15 +38,11 @@ export const authService = {
    * Sign in with email or username
    */
   async signIn(identifier: string, password: string): Promise<FirebaseUser> {
-    let email = identifier
-
-    // Check if identifier is a username (no @ symbol)
-    if (!identifier.includes('@')) {
-      const user = await dbService.getUserByUsername(identifier)
-      if (!user) {
-        throw new Error('Username not found')
-      }
-      email = user.email
+    // Email-only. (Usernames were never populated, and looking one up
+    // before sign-in is blocked by the /users rules anyway.)
+    const email = identifier.trim().toLowerCase()
+    if (!email.includes('@')) {
+      throw new AuthError('Please sign in with your email address.')
     }
 
     try {

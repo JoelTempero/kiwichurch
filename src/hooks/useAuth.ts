@@ -3,6 +3,7 @@ import { useAuthStore } from '@/store/authStore'
 import { authService, dbService } from '@/services/firebase'
 import { disablePush } from '@/services/firebase/push'
 import type { User } from '@/types'
+import { setLoginNotice } from '@/utils/authErrors'
 
 let announcementsResumedThisSession = false
 let keteVisibilityMigratedThisSession = false
@@ -57,9 +58,7 @@ export function useAuth() {
           // and bail before any reads/writes that would be rule-blocked.
           await authService.signOut().catch(() => {})
           setUser(null)
-          if (typeof window !== 'undefined') {
-            alert('This account has been deactivated. Please contact a Kiwi Church admin if this is unexpected.')
-          }
+          setLoginNotice('This account has been deactivated. Please contact a Kiwi Church admin if this is unexpected.')
           return
         }
 
@@ -88,8 +87,11 @@ export function useAuth() {
           }
         } else {
           // Genuinely stuck — at least surface it to the user.
+          // Sign out so they aren't stuck half-signed-in, and say why.
           console.error('[Auth] Could not load or create user doc for', firebaseUser.uid)
+          await authService.signOut().catch(() => {})
           setUser(null)
+          setLoginNotice("You're signed in, but we couldn't load your profile. Check your connection and try again — if it keeps happening, contact a Kiwi Church admin.")
         }
       } else {
         setUser(null)
