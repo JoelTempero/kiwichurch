@@ -1,26 +1,12 @@
 /* ==========================================================================
    Calendar page. Builds on css/site.css (tokens, trunk, limb, blade, board).
-   Page-local only: hero board type, month board, day panel, upcoming blades.
+   Page-local only: month board, day panel, upcoming blades.
    ========================================================================== */
-
-/* ---------- hero board (same treatment as communities) ----------
-   .display / .display-sub are forest on parchment in site.css; on the forest board they flip. */
-.board .display { padding-top: 0; color: var(--ivory); }
-.board .display-sub { margin-bottom: 0; color: var(--sage-light); }
-.limb--hero > .board {
-    margin-top: clamp(18px, 3vw, 44px);
-    padding-top: clamp(40px, 7vw, 110px);
-    padding-bottom: clamp(32px, 5vw, 72px);
-}
-.limb--hero { padding-bottom: clamp(16px, 3vw, 48px); }
-.limb--hero .limb-marker { top: clamp(84px, 12vw, 190px); }
 
 /* ---------- month board: an ivory board hanging off the trunk ---------- */
 .limb--month { padding-top: clamp(48px, 7vw, 100px); padding-bottom: clamp(56px, 8vw, 110px); }
 @media (min-width: 761px) { .limb--month .limb-label { top: clamp(48px, 7vw, 100px); } }
 .limb > .cal { max-width: 1020px; padding-top: clamp(22px, 3vw, 40px); padding-bottom: clamp(18px, 2.4vw, 32px); }
-/* site.css gives every board a gold focus ring, which is too faint on the ivory one */
-.board--plain :focus-visible { outline-color: var(--forest); }
 
 .cal-head { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(14px, 2vw, 26px); }
 .cal-title {
@@ -113,6 +99,11 @@ button.day:hover { background: var(--sand); }
 .up-meta { max-width: 16em; font-size: .98rem; font-weight: 400; line-height: 1.35; text-align: right; color: var(--sage-light); overflow-wrap: anywhere; }
 .up-meta span { display: block; }
 .up-time { font-weight: 500; color: var(--ivory); }
+
+/* ---------- tablet: the blades reach further across, so the frond stands clear at the edge ---------- */
+@media (min-width: 761px) and (max-width: 1100px) {
+    .limb--frond-end .frond--bottom { right: 2vw; width: 14vw; }
+}
 
 /* ---------- mobile ---------- */
 @media (max-width: 760px) {

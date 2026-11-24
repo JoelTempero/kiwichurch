@@ -6,8 +6,10 @@
    CLASS API
    --------------------------------------------------------------------------
    HEAD BOILERPLATE (every page)
-     <script>document.documentElement.classList.add('js')</script>   (before the stylesheet;
-        reveals only hide content when JS is running)
+     <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
+        (before the stylesheet; reveals only hide content when JS is running. The timeout is the
+        safety net: if js/site.js has not started within 4s, or threw, .js comes off and every
+        .rv is plainly visible. Copy the line verbatim.)
      Rubik 400/500/600/700 from Google Fonts, then css/site.css.
      Scripts at end of body: firebase, js/firebase-config.js, js/main.js, js/site.js (in that order).
 
@@ -22,7 +24,10 @@
      Modals and #toast-container sit after .living, direct children of body.
 
    SECTION (hangs off the trunk)
-     <section class="limb">               modifiers: .limb--sand (sand band), .limb--hero (tight top, first section)
+     <section class="limb">               modifiers: .limb--sand (sand band), .limb--hero (tight top, first section),
+                                          .limb--board (add to .limb--hero when the hero is a forest .board:
+                                          inner pages. Tightens the bottom, drops the marker beside the headline,
+                                          and flips .display / .display-sub inside the board to ivory / sage)
        <i class="limb-marker"></i>        dot on the trunk, turns terracotta once scrolled to (site.js adds .lit)
        <div class="limb-label">Text</div> small wayfinding label left of the trunk (above the content on mobile)
        <div class="limb-body"> ... </div> content column, right of the trunk
@@ -60,6 +65,10 @@
      .btn-quiet          text button / link with underline
      .chip               filter button. Selected: .active or aria-pressed="true". Group in .chips
      .field              input / select / textarea on a light background
+     .filter-bar         search + chips on one line, joined to the trunk by a twig. Goes inside .limb-hang:
+                         <div class="filter-bar"><input class="field"> <div class="chips">...</div></div>
+     .tag                small gold leaf pill (category, type, "Featured") for forest backgrounds.
+                         Inside .modal it turns forest on ivory. Pages add only spacing / display tweaks.
 
    MODAL
      <div class="modal-overlay" id="..." onclick="close()">         add .open to show
@@ -80,6 +89,8 @@
    DATA SCRIPTS
      Guard Firestore calls with KiwiSite.hasDb() (from site.js), not `typeof db`: when the Firebase
      scripts are blocked, `typeof db` itself throws.
+     Format event times with KiwiSite.safeTime(time), never KiwiChurch.formatTime directly (it throws
+     on a missing time). safeTime returns '' when there is nothing to show.
      Wrap EVERY Firestore-sourced string in KiwiSite.esc(str) before putting it in an innerHTML template
      (escapes & < > " '), including values inside attributes. No inline onclick with data in it: put the
      id in a data- attribute (escaped) and use one delegated click listener on the list container. Elements rendered later may use .rv, site.js picks them up.
@@ -210,6 +221,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
     background: var(--sage-light); transition: background .8s ease;
 }
 .limb--hero .limb-marker { top: clamp(40px, 6vw, 80px); }
+/* hero that is a forest board (inner pages): the board closes the hero, so less air below it,
+   and the first trunk dot sits beside the board's headline, not on its top edge */
+.limb--board { padding-bottom: clamp(16px, 3vw, 48px); }
+.limb--board .limb-marker { top: clamp(84px, 12vw, 190px); }
 .limb-marker.lit { background: var(--terracotta); }
 .limb-label {
     position: absolute; z-index: 2; left: 0; top: var(--limb-pad);
@@ -302,6 +317,15 @@ a.blade:hover, a.blade:focus-visible, button.blade:hover, button.blade:focus-vis
 .board .limb-title { color: var(--ivory); }
 .board--plain { background: var(--ivory); color: var(--bark); border: 1px solid var(--clay); border-left: 0; }
 .board--plain .limb-title { color: var(--forest); }
+.board--plain :focus-visible { outline-color: var(--forest); }   /* the gold board ring is too faint on ivory */
+/* .display / .display-sub are forest on parchment; on the forest board they flip */
+.board:not(.board--plain) .display { padding-top: 0; color: var(--ivory); }
+.board:not(.board--plain) .display-sub { margin-bottom: 0; color: var(--sage-light); }
+.limb--board > .board {
+    margin-top: clamp(18px, 3vw, 44px);
+    padding-top: clamp(40px, 7vw, 110px);
+    padding-bottom: clamp(32px, 5vw, 72px);
+}
 .limb > .board { margin-left: var(--post); margin-right: var(--edge); }
 
 /* ---------- photo slot ---------- */
@@ -352,10 +376,15 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
 .prose li + li { margin-top: .35em; }
 .prose blockquote { padding: .2em 0 .2em 1.1em; border-left: 3px solid var(--sage); color: var(--forest); font-size: 1.1em; }
 .prose img, .prose video { display: block; max-width: 100%; height: auto; border-radius: 4px; }
-.prose iframe { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; }
+/* the sand background holds a visible 16:9 place while a video is slow to load (or blocked) */
+.prose iframe { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; background: var(--sand); }
 .prose pre { max-width: 100%; overflow-x: auto; padding: 1em; background: var(--sand); border-radius: 4px; font-size: .9em; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .prose hr { border: 0; border-top: 1px solid var(--clay); }
+/* alignment classes written by the member app's editor */
+.prose .ql-align-center { text-align: center; }
+.prose .ql-align-right { text-align: right; }
+.prose .ql-align-center img { margin-left: auto; margin-right: auto; }
 
 /* ---------- controls ---------- */
 .btn-quiet {
@@ -378,6 +407,29 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
 }
 .field::placeholder { color: var(--stone); opacity: 1; }
 .field:focus { outline: 0; border-bottom: 2px solid var(--forest); padding-bottom: 10px; }
+/* filter bar: search + categories, one quiet line off the trunk */
+.filter-bar {
+    position: relative;
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px clamp(18px, 3vw, 44px);
+    margin-right: var(--edge);
+    padding-left: calc(var(--pw) + var(--gap));
+}
+/* the twig that joins the bar to the trunk */
+.filter-bar::before {
+    content: ''; position: absolute; left: 0; bottom: 1px;
+    width: calc(var(--gap) - 8px); height: 16px;
+    border: solid var(--forest-light); border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 16px;
+}
+.filter-bar .field { flex: 1 1 240px; max-width: 24em; }
+.filter-bar .chips { flex: 0 1 auto; }
+/* tag: small gold leaf pill */
+.tag {
+    display: inline-block; max-width: 100%;
+    padding: .12em 1.3em .12em .6em;
+    border: 1px solid var(--gold); border-radius: 0 1.6em 0 0 / 0 100% 0 0;
+    font-size: .85rem; font-weight: 500; color: var(--gold); overflow-wrap: anywhere;
+}
+.modal .tag { border-color: var(--sage); color: var(--forest); }
 
 /* ---------- frond ---------- */
 .frond { position: absolute; z-index: 1; display: block; overflow: visible; pointer-events: none; }
@@ -463,8 +515,14 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
 @keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 
 /* ---------- reveal ---------- */
+/* .js is set in the head and taken off again if site.js never starts (see HEAD BOILERPLATE) */
 .js .rv { opacity: 0; transition: opacity .9s ease, transform .35s ease; }
 .js .rv.on { opacity: 1; }
+
+/* ---------- tablet: four footer columns are too tight for the email addresses ---------- */
+@media (max-width: 1000px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
 
 /* ---------- mobile ---------- */
 @media (max-width: 760px) {
@@ -477,6 +535,9 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
     .slots .slot { height: 180px; }
     .entry { grid-template-columns: 64px minmax(0, 1fr); }
     .entry-photo { grid-column: 2; min-height: 72px; margin: 0 0 18px 18px; }
+    .filter-bar { gap: 16px; }
+    .filter-bar::before { bottom: auto; top: 26px; }
+    .filter-bar .field { flex-basis: 100%; max-width: none; }
     .frond--top { right: -14px; top: -6px; width: 124px; }
     .frond--bottom { right: 14px; width: 150px; }
     .limb--frond-end { padding-bottom: 230px; }

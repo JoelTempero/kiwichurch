@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@
 
     <main id="main">
         <!-- Page hero -->
-        <section class="limb limb--hero" aria-labelledby="kete-heading">
+        <section class="limb limb--hero limb--board" aria-labelledby="kete-heading">
             <i class="limb-marker"></i>
             <div class="board">
                 <h1 id="kete-heading" class="display display--page">The Kete</h1>
@@ -129,8 +129,8 @@
             <div class="limb-label">Posts</div>
             <h2 class="sr-only" id="posts-heading">All Posts</h2>
             <div class="limb-hang">
-                <div class="kete-bar">
-                    <input type="text" id="kete-search" class="field kete-search" placeholder="Search posts..." aria-label="Search posts" autocomplete="off">
+                <div class="filter-bar">
+                    <input type="text" id="kete-search" class="field" placeholder="Search posts..." aria-label="Search posts" autocomplete="off">
                     <div class="chips" id="category-filters" role="group" aria-label="Filter by category">
                         <!-- Populated by JavaScript -->
                     </div>
@@ -531,7 +531,7 @@ So if you've been away for a while, know this: you're still part of us. And when
             const safeBody = S2.sanitizeHtml(htmlContent);
             content.innerHTML = `
                 <article class="modal-body">
-                    <span class="post-cat">${esc(cat.name)}</span>
+                    <span class="tag post-cat">${esc(cat.name)}</span>
                     <h2 class="modal-title" id="post-modal-title">${esc(post.title)}</h2>
                     <p class="post-meta">
                         <span>${esc(post.authorName || 'Kiwi Church')}</span>

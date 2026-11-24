@@ -4,10 +4,14 @@
  *   - reveal:   .rv gets .on when scrolled to
  *   - markers:  .limb-marker gets .lit when scrolled to
  *   - fronds:   svg.frond[data-unfurl] is drawn here and unfurls with scroll
- *   - nav:      marks the current page link, keeps aria-expanded on the menu button
+ *   - nav:      marks the current page link, keeps aria-expanded on the menu button, and looks
+ *               after focus in the mobile menu (in on open, Tab stays inside, back to the button on close)
  *   - modals:   Escape closes .modal-overlay.open, focus moves in and back out
  *   - KiwiSite.hasDb(): safe "is Firestore available" check for page scripts
  *   - KiwiSite.esc(str): HTML-escape for anything from Firestore going into innerHTML
+ *   - KiwiSite.safeTime(time): KiwiChurch.formatTime that returns '' instead of throwing
+ *   - KiwiSite.ready: true once reveals are wired. The head script takes the .js class off
+ *     again if this is not set within 4s, so .rv content can never stay hidden.
  */
 (function () {
     'use strict';
@@ -133,9 +137,37 @@
         var nav = document.getElementById('mobile-nav');
         var btn = document.getElementById('mobile-menu-btn');
         if (!nav || !btn || !('MutationObserver' in window)) return;
-        var sync = function () { btn.setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false'); };
-        sync();
+        var header = document.getElementById('header');
+        var focusable = 'a[href], button:not([disabled])';
+        var wasOpen = nav.classList.contains('open');
+        var sync = function () {
+            var isOpen = nav.classList.contains('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (isOpen === wasOpen) return;
+            wasOpen = isOpen;
+            if (isOpen) {
+                // focus moves into the menu: the current page's link, or the first one
+                var target = nav.querySelector('[aria-current="page"]') || nav.querySelector(focusable);
+                if (target) target.focus();
+            } else if (btn.offsetParent !== null) {
+                btn.focus();
+            }
+        };
+        btn.setAttribute('aria-expanded', wasOpen ? 'true' : 'false');
         new MutationObserver(sync).observe(nav, { attributes: true, attributeFilter: ['class'] });
+
+        // While the menu is open, Tab cycles through what is on screen: the header (wordmark and
+        // the menu button, which sit above the menu) and the menu links. Escape is handled by main.js.
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Tab' || !nav.classList.contains('open')) return;
+            var items = (header ? all(focusable, header) : [btn]).concat(all(focusable, nav))
+                .filter(function (el) { return el.offsetParent !== null; });
+            if (!items.length) return;
+            var first = items[0], last = items[items.length - 1], active = document.activeElement;
+            var inside = items.indexOf(active) !== -1;
+            if (e.shiftKey && (active === first || !inside)) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && (active === last || !inside)) { e.preventDefault(); first.focus(); }
+        });
     }
 
     /* ---------- modals ---------- */
@@ -200,14 +232,31 @@
         esc: function (value) {
             if (value === null || value === undefined) return '';
             return String(value).replace(/[&<>"']/g, function (c) { return ESC[c]; });
-        }
+        },
+        // "18:30" -> "6:30pm". KiwiChurch.formatTime (main.js) throws on a missing or malformed
+        // time; this returns '' instead, so one bad event can't stop a whole list rendering.
+        safeTime: function (time) {
+            if (typeof time !== 'string' || !/^\d{1,2}:\d{2}/.test(time)) return '';
+            try { return window.KiwiChurch.formatTime(time); } catch (e) { return ''; }
+        },
+        ready: false
     };
 
+    // One part failing must not take the others down with it.
+    function run(part) {
+        try { part(); return true; } catch (e) {
+            if (window.console && console.error) console.error('site.js:', e);
+            return false;
+        }
+    }
+
     function init() {
-        initNav();
-        initReveal();
-        initFronds();
-        initModals();
+        run(initNav);
+        // If reveals can't be wired, .rv content must not stay hidden: drop the .js class.
+        if (run(initReveal)) window.KiwiSite.ready = true;
+        else document.documentElement.classList.remove('js');
+        run(initFronds);
+        run(initModals);
     }
 
     // main.js wires itself on DOMContentLoaded; this file loads after it, so init runs after main.js.

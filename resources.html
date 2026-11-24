@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
 
     <main id="main">
         <!-- Page hero -->
-        <section class="limb limb--hero" aria-labelledby="resources-heading">
+        <section class="limb limb--hero limb--board" aria-labelledby="resources-heading">
             <i class="limb-marker"></i>
             <div class="board">
                 <h1 id="resources-heading" class="display display--page">Resources</h1>
@@ -102,8 +102,8 @@
                 <p class="desc rv">Find what you need to support your faith journey.</p>
             </div>
             <div class="limb-hang">
-                <div class="res-bar">
-                    <input type="text" id="resource-search-input" class="field res-search" placeholder="Search resources..." aria-label="Search resources" autocomplete="off">
+                <div class="filter-bar">
+                    <input type="text" id="resource-search-input" class="field" placeholder="Search resources..." aria-label="Search resources" autocomplete="off">
                     <div class="chips" id="category-tabs" role="group" aria-label="Filter by category">
                         <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
                         <button type="button" class="chip" data-category="links" aria-pressed="false">Quick Links</button>
@@ -444,12 +444,16 @@
                                       resource.type === 'book' ? 'Learn More' : 'View';
                     action = `<span class="res-go">${buttonText}</span>`;
                 }
-                const badge = typeBadge ? `<span class="res-type ${typeBadge}">${esc(resource.type)}</span>` : '';
+                const badge = typeBadge ? `<span class="tag res-type ${typeBadge}">${esc(resource.type)}</span>` : '';
 
+                // No icon (books): no ring either. The icon column stays, so titles still line up.
+                const icon = resource.icon
+                    ? `<span class="res-icon" style="--ico-bg: ${iconBg}" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">${iconSvg}</svg>
+                        </span>`
+                    : '';
                 const inner = `
-                        <span class="res-icon"${resource.icon ? ` style="--ico: ${iconBg}"` : ' data-none'} aria-hidden="true">
-                            ${resource.icon ? `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">${iconSvg}</svg>` : ''}
-                        </span>
+                        ${icon}
                         <span class="res-main">
                             <span class="res-title" role="heading" aria-level="3">${esc(resource.title)}</span>
                             <span class="res-text">${esc(resource.description)}</span>

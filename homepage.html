@@ -32,7 +32,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -267,7 +267,7 @@
                 return '<button type="button" class="blade ev" data-event-id="' + KiwiSite.esc(event.id) + '">' +
                     '<span class="ev-name">' + KiwiSite.esc(event.title) + '</span>' +
                     '<span class="ev-when">' + KiwiSite.esc(when) + '</span>' +
-                    '<span class="ev-where">' + KiwiSite.esc(KiwiChurch.formatTime(event.time)) + ' &middot; ' + KiwiSite.esc(event.location) + '</span>' +
+                    '<span class="ev-where">' + [KiwiSite.safeTime(event.time), event.location].filter(Boolean).map(KiwiSite.esc).join(' &middot; ') + '</span>' +
                 '</button>';
             }).join('');
         }
@@ -287,10 +287,10 @@
                             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>' +
                             '<span>' + date.toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</span>' +
                         '</li>' +
-                        '<li>' +
+                        (KiwiSite.safeTime(event.time) ? '<li>' +
                             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>' +
-                            '<span>' + KiwiSite.esc(KiwiChurch.formatTime(event.time)) + '</span>' +
-                        '</li>' +
+                            '<span>' + KiwiSite.esc(KiwiSite.safeTime(event.time)) + '</span>' +
+                        '</li>' : '') +
                         '<li>' +
                             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
                             '<span>' + KiwiSite.esc(event.location) + '</span>' +

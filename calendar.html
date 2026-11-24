@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
 
     <main id="main">
         <!-- Page hero -->
-        <section class="limb limb--hero" aria-labelledby="calendar-heading">
+        <section class="limb limb--hero limb--board" aria-labelledby="calendar-heading">
             <i class="limb-marker"></i>
             <div class="board">
                 <h1 id="calendar-heading" class="display display--page">Calendar</h1>
@@ -210,11 +210,8 @@
 
         const esc = KiwiSite.esc;
 
-        // KiwiChurch.formatTime throws on a missing or malformed time
-        function safeTime(time) {
-            if (!time || typeof time !== 'string') return '';
-            try { return KiwiChurch.formatTime(time); } catch (e) { return ''; }
-        }
+        // KiwiChurch.formatTime throws on a missing or malformed time: always go through this
+        const safeTime = KiwiSite.safeTime;
 
         // Fallback sample events (shown while loading or if Firebase fails)
         function generateFallbackEvents() {

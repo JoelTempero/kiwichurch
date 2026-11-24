@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -289,14 +289,14 @@ So if you've been away for a while, know this: you're still part of us. And when
             const chevron = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
             const attachments = Array.isArray(post.attachments) ? post.attachments.filter(Boolean) : [];
             contentEl.innerHTML = `
-                <section class="limb limb--hero">
+                <section class="limb limb--hero limb--board">
                     <i class="limb-marker"></i>
                     <header class="board">
                         <a href="kete.html" class="post-back">
                             ${chevron}
                             Back to Kete
                         </a>
-                        <span class="post-cat">${esc(cat.name)}</span>
+                        <span class="tag post-cat">${esc(cat.name)}</span>
                         <h1 class="display display--page post-title">${esc(post.title)}</h1>
                         <p class="post-meta">
                             <span>${esc(post.authorName || 'Kiwi Church')}</span>
@@ -388,9 +388,12 @@ So if you've been away for a while, know this: you're still part of us. And when
 
             const show = () => { if (post) renderPost(post); else showNotFound(); };
 
-            // A hung CDN or connection never rejects: show what we have after a few seconds.
+            // A hung CDN or connection never rejects. After a few seconds show the fallback post if
+            // there is one; otherwise keep the loading state (a slow connection is not "not found").
             // If Firebase answers later, the page is rendered again with the real post.
-            const slowTimer = setTimeout(show, 6000);
+            const slowTimer = setTimeout(() => { if (post) renderPost(post); }, 6000);
+            // Last resort for a connection that never answers at all: stop waiting.
+            const giveUpTimer = setTimeout(show, 30000);
 
             // Try to load from Firebase. The SDK is imported inside the try so a blocked or
             // offline CDN falls through to the fallback post or the not-found state.
@@ -427,6 +430,7 @@ So if you've been away for a while, know this: you're still part of us. And when
             }
 
             clearTimeout(slowTimer);
+            clearTimeout(giveUpTimer);
             show();
         }
 

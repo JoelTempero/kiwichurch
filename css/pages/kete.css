@@ -1,21 +1,9 @@
 /* ==========================================================================
    Kete list (kete.html) + single post (post.html). Builds on css/site.css
    (tokens, trunk, limb, blade, board, book/entry, prose, chip, field, modal).
-   Page-local only: hero board type, the hut book of posts, the filter bar,
-   the post article, loading and not-found states.
+   Page-local only: the hut book of posts, the post article, loading and
+   not-found states.
    ========================================================================== */
-
-/* ---------- hero board (same treatment as communities / calendar) ----------
-   .display / .display-sub are forest on parchment in site.css; on the forest board they flip. */
-.board .display { padding-top: 0; color: var(--ivory); }
-.board .display-sub { margin-bottom: 0; color: var(--sage-light); }
-.limb--hero > .board {
-    margin-top: clamp(18px, 3vw, 44px);
-    padding-top: clamp(40px, 7vw, 110px);
-    padding-bottom: clamp(32px, 5vw, 72px);
-}
-.limb--hero { padding-bottom: clamp(16px, 3vw, 48px); }
-.limb--hero .limb-marker { top: clamp(84px, 12vw, 190px); }
 
 /* ---------- what the kete is: one statement on the sand band, a crozier beside it ---------- */
 .kete-about { padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(56px, 8vw, 120px); }
@@ -26,27 +14,13 @@
     font-size: clamp(1.3rem, 2.5vw, 2.1rem); line-height: 1.4;
     color: var(--forest);
 }
-/* a short section: keep the frond inside it */
-.kete-about .frond--bottom { width: min(17vw, 230px); }
+/* a short section: keep the frond inside it (mobile keeps the site.css size) */
+@media (min-width: 761px) { .kete-about .frond--bottom { width: min(17vw, 230px); } }
 
-/* ---------- filter bar: search + categories, one quiet line off the trunk ---------- */
+/* ---------- posts section (the filter bar is .filter-bar in site.css) ---------- */
 .kete-posts-limb { padding-top: clamp(56px, 8vw, 120px); }
 .kete-posts-limb .limb-marker { top: clamp(64px, 9vw, 134px); }
 @media (min-width: 761px) { .kete-posts-limb .limb-label { top: clamp(56px, 8vw, 120px); } }
-.kete-bar {
-    position: relative;
-    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px clamp(18px, 3vw, 44px);
-    margin-right: var(--edge);
-    padding-left: calc(var(--pw) + var(--gap));
-}
-/* the twig that joins the bar to the trunk */
-.kete-bar::before {
-    content: ''; position: absolute; left: 0; bottom: 1px;
-    width: calc(var(--gap) - 8px); height: 16px;
-    border: solid var(--forest-light); border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 16px;
-}
-.kete-search { flex: 1 1 240px; max-width: 24em; }
-.kete-bar .chips { flex: 0 1 auto; }
 .kete-count {
     margin: clamp(22px, 3vw, 40px) var(--edge) 10px var(--col);
     position: relative; z-index: 2;
@@ -79,7 +53,7 @@ a.entry:hover .entry-more { border-color: var(--terracotta); }
 .kete-book .entry-photo { align-self: start; min-height: 0; aspect-ratio: 4 / 3; padding: 0; margin: clamp(18px, 2.4vw, 30px) 0 clamp(18px, 2.4vw, 30px) 14px; }
 
 /* ---------- post modal (kete.html) ---------- */
-.modal .post-cat { margin-bottom: .9em; border-color: var(--sage); color: var(--forest); }
+.modal .post-cat { margin-bottom: .9em; }
 .modal .post-meta { margin: 0 0 1.4em; padding-bottom: 1.1em; border-bottom: 1px solid var(--clay); color: var(--muted); }
 .modal .prose { max-width: none; }
 
@@ -92,12 +66,8 @@ a.entry:hover .entry-more { border-color: var(--terracotta); }
 }
 .post-back:hover { color: var(--ivory); border-color: var(--terracotta); }
 .post-back svg, .post-all svg { flex: none; }
-.post-cat {
-    display: block; width: fit-content; max-width: 100%;
-    margin-bottom: 1.1em; padding: .14em 1.4em .14em .65em;
-    border: 1px solid var(--gold); border-radius: 0 1.6em 0 0 / 0 100% 0 0;
-    font-size: .85rem; font-weight: 500; color: var(--gold); overflow-wrap: anywhere;
-}
+/* the pill itself is .tag in site.css */
+.post-cat { display: block; width: fit-content; margin-bottom: 1.1em; padding: .14em 1.4em .14em .65em; }
 .board .post-title { max-width: 18em; font-size: clamp(2rem, 4.8vw, 4rem); line-height: 1.02; overflow-wrap: anywhere; }
 .post-meta {
     display: flex; flex-wrap: wrap; align-items: center; gap: .2em .8em;
@@ -119,12 +89,6 @@ a.entry:hover .entry-more { border-color: var(--terracotta); }
 .post-body strong { color: var(--forest); }
 .post-body img { margin-left: 0; }
 .post-body blockquote { margin-left: 0; }
-/* a video that is slow to load (or blocked) still holds a visible 16:9 place */
-.prose iframe { background: var(--sand); }
-/* alignment classes written by the member app's editor */
-.prose .ql-align-center { text-align: center; }
-.prose .ql-align-right { text-align: right; }
-.prose .ql-align-center img { margin-left: auto; margin-right: auto; }
 
 .post-files { max-width: 68ch; margin-top: clamp(32px, 4vw, 56px); padding-top: 1.4em; border-top: 1px solid var(--clay); }
 .post-files-title { margin-bottom: .9em; font-size: .95rem; font-weight: 500; color: var(--muted); }
@@ -140,19 +104,16 @@ a.entry:hover .entry-more { border-color: var(--terracotta); }
 .post-all { align-items: center; gap: .5em; margin-top: clamp(36px, 5vw, 64px); margin-bottom: 0; }
 
 /* ---------- loading + not found (post.html) ---------- */
-.post-wait { min-height: 46vh; padding-top: clamp(56px, 8vw, 120px); }
+.post-wait { min-height: 46vh; padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(16px, 3vw, 48px); }
 .post-wait .limb-marker, .post-missing .limb-marker { top: clamp(66px, 9vw, 136px); }
 .post-missing { min-height: 56vh; padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(72px, 10vw, 150px); }
 @media (min-width: 761px) { .post-missing .limb-label { top: clamp(56px, 8vw, 120px); } }
 .post-missing .desc { color: var(--bark); }
-.post-missing .frond--bottom { width: min(20vw, 270px); }
+@media (min-width: 761px) { .post-missing .frond--bottom { width: min(20vw, 270px); } }
 
 /* ---------- mobile ---------- */
 @media (max-width: 760px) {
     .kete-about.limb--frond-end { padding-bottom: 96px; }
-    .kete-bar { gap: 16px; }
-    .kete-bar::before { bottom: auto; top: 26px; }
-    .kete-search { flex-basis: 100%; max-width: none; }
     .kete-book { margin-right: 0; }
     .kete-book .entry, .kete-book .entry--photo { grid-template-columns: minmax(0, 1fr); padding-right: var(--edge); }
     .kete-book .entry > * { padding-left: 0; padding-right: 0; }

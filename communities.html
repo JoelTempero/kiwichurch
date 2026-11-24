@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
 
     <main id="main">
         <!-- Page hero -->
-        <section class="limb limb--hero" aria-labelledby="communities-heading">
+        <section class="limb limb--hero limb--board" aria-labelledby="communities-heading">
             <i class="limb-marker"></i>
             <div class="board">
                 <h1 id="communities-heading" class="display display--page">Communities &amp; Gatherings</h1>
@@ -259,6 +259,9 @@
         // Try to load from Firebase. The SDK is imported inside the try so a blocked or offline
         // CDN falls through to the fallback data instead of stopping this whole script.
         async function loadFromFirebase() {
+            // A hung CDN or connection never rejects: show what we have after a few seconds.
+            // If Firebase answers later, the list is rendered again with the real gatherings.
+            const slowTimer = setTimeout(renderGatherings, 6000);
             try {
                 const [{ initializeApp }, { getFirestore, collection, getDocs }] = await Promise.all([
                     import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js'),
@@ -276,8 +279,9 @@
                     gatherings = firebaseGatherings;
                 }
             } catch (error) {
-                console.log('Using fallback data:', error.message);
+                console.log('Using fallback data:', error && error.message);
             }
+            clearTimeout(slowTimer);
             renderGatherings();
         }
 
@@ -306,7 +310,7 @@
                 <article class="gath${g.featured ? ' gath--featured' : ''}${photo ? ' gath--photo' : ''} rv" id="${esc(g.id)}">
                     <div class="gath-main">
                         <h3 class="gath-name">${esc(g.name)}</h3>
-                        ${g.featured ? '<span class="gath-tag">Featured</span>' : ''}
+                        ${g.featured ? '<span class="tag gath-tag">Featured</span>' : ''}
                         ${g.rhythm ? `<p class="gath-rhythm">${esc(g.rhythm)}</p>` : ''}
                         ${g.description ? `<p class="gath-desc">${esc(g.description)}</p>` : ''}
                         <p class="gath-where">
