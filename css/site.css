@@ -41,7 +41,8 @@
    BLOCKS
      .blade              forest leaf blade with one rounded leading edge. Works on a, button, span, div.
                          a.blade / button.blade nudge along on hover and focus.
-       .blade--terra     primary action (terracotta). Use sparingly.
+       .blade--terra     primary action (terracotta, forest-dark text). Use sparingly. Text on terracotta is
+                         always var(--forest-dark), never ivory (contrast).
        .blade--more      extra space above (the link that follows a list)
      .ev                 event blade: add to .blade. Children .ev-name, .ev-when, .ev-where
      .board              large forest panel flush to the trunk, content lines up with .limb-body.
@@ -78,7 +79,10 @@
 
    DATA SCRIPTS
      Guard Firestore calls with KiwiSite.hasDb() (from site.js), not `typeof db`: when the Firebase
-     scripts are blocked, `typeof db` itself throws. Elements rendered later may use .rv, site.js picks them up.
+     scripts are blocked, `typeof db` itself throws.
+     Wrap EVERY Firestore-sourced string in KiwiSite.esc(str) before putting it in an innerHTML template
+     (escapes & < > " '), including values inside attributes. No inline onclick with data in it: put the
+     id in a data- attribute (escaped) and use one delegated click listener on the list container. Elements rendered later may use .rv, site.js picks them up.
 
    TOAST
      #toast-container.toast-container > .toast (.success / .error), created by main.js showToast.
@@ -266,7 +270,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 a.blade, button.blade { cursor: pointer; }
 a.blade:hover, a.blade:focus-visible, button.blade:hover, button.blade:focus-visible { transform: translateX(8px); }
-.blade--terra { background: var(--terracotta); }
+.blade--terra { background: var(--terracotta); color: var(--forest-dark); }   /* forest dark on terracotta is about 5:1 (AA); ivory is not */
 .blade--more { margin-top: 28px; }
 .limb > .blade, .limb > .empty { margin-left: var(--post); max-width: calc(100% - var(--post) - 14px); }
 
@@ -403,7 +407,7 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
 .footer-form button {
     margin-top: 20px; padding: .6em 2.6em .6em 1.2em;
     border: 0; border-radius: 0 2em 0 0 / 0 100% 0 0;
-    background: var(--terracotta); color: var(--ivory); font-weight: 600; cursor: pointer;
+    background: var(--terracotta); color: var(--forest-dark); font-weight: 600; cursor: pointer;
     transition: transform .3s ease;
 }
 .footer-form button:hover { transform: translateX(6px); }

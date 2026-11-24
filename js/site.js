@@ -7,6 +7,7 @@
  *   - nav:      marks the current page link, keeps aria-expanded on the menu button
  *   - modals:   Escape closes .modal-overlay.open, focus moves in and back out
  *   - KiwiSite.hasDb(): safe "is Firestore available" check for page scripts
+ *   - KiwiSite.esc(str): HTML-escape for anything from Firestore going into innerHTML
  */
 (function () {
     'use strict';
@@ -190,9 +191,15 @@
     /* ---------- Firestore guard ----------
        When the Firebase scripts fail to load, js/firebase-config.js throws before `const db` is
        initialised, and even `typeof db` then throws. Pages call KiwiSite.hasDb() instead. */
+    var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     window.KiwiSite = {
         hasDb: function () {
             try { return typeof db !== 'undefined' && !!db; } catch (e) { return false; }
+        },
+        // HTML-escape a value for use in an innerHTML template (text or attribute). null/undefined -> ''.
+        esc: function (value) {
+            if (value === null || value === undefined) return '';
+            return String(value).replace(/[&<>"']/g, function (c) { return ESC[c]; });
         }
     };
 
