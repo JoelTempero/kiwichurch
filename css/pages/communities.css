@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Communities page. Builds on css/site.css (tokens, trunk, limb, blade, board).
+   Page-local only: hero board type, values as blades, gatherings as branches.
+   ========================================================================== */
+
+/* ---------- hero board ----------
+   .display / .display-sub are forest on parchment in site.css; on the forest board they flip. */
+.board .display { padding-top: 0; color: var(--ivory); }
+.board .display-sub { margin-bottom: 0; color: var(--sage-light); }
+.limb--hero > .board {
+    margin-top: clamp(18px, 3vw, 44px);
+    padding-top: clamp(40px, 7vw, 110px);
+    padding-bottom: clamp(32px, 5vw, 72px);
+}
+/* the board already closes the hero: less air before the values */
+.limb--hero { padding-bottom: clamp(16px, 3vw, 48px); }
+/* keep the first trunk dot beside the board's headline, not on its top edge */
+.limb--hero .limb-marker { top: clamp(84px, 12vw, 190px); }
+
+/* ---------- values: blades off the trunk, each with its line beside it ---------- */
+.value {
+    display: flex; align-items: center; gap: 0 clamp(18px, 2.4vw, 36px);
+    margin-bottom: clamp(14px, 1.8vw, 24px);
+}
+.value .blade {
+    flex: none; margin: 0;
+    padding-top: .5em; padding-bottom: .5em;
+    font-size: clamp(1.25rem, 2.5vw, 2.1rem); font-weight: 700; letter-spacing: -.015em;
+}
+.value p {
+    max-width: 24em; margin-right: var(--edge);
+    font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.4; color: var(--bark);
+}
+/* leaves on a frond are not all one length: let the blades run a little longer down the stem */
+.value:nth-child(3n + 1) .blade { padding-right: 4.4em; }
+.value:nth-child(3n) .blade { padding-right: 2.4em; }
+
+/* ---------- gatherings: branches off the trunk ---------- */
+.gath {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    width: min(62%, 700px);
+    margin-bottom: clamp(26px, 3.4vw, 46px);
+    padding: .2em 0 0 calc(var(--pw) + var(--gap));
+}
+/* the twig that joins a gathering to the trunk */
+.gath::before {
+    content: ''; position: absolute; left: 0; top: .1em;
+    width: calc(var(--gap) - 8px); height: clamp(16px, 2vw, 26px);
+    border: solid var(--forest-light); border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 16px;
+}
+.gath--photo { grid-template-columns: minmax(0, 1fr) clamp(120px, 17vw, 220px); gap: 0 clamp(16px, 2.4vw, 34px); width: min(84%, 940px); }
+.gath-main { min-width: 0; }
+.gath-name {
+    display: inline; margin-right: .5em;
+    font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em;
+    color: var(--forest); overflow-wrap: anywhere;
+}
+.gath-tag {
+    display: inline-block; vertical-align: .35em;
+    padding: .12em 1.3em .12em .6em;
+    border: 1px solid var(--gold); border-radius: 0 1.6em 0 0 / 0 100% 0 0;
+    font-size: .8rem; font-weight: 500; color: var(--gold);
+}
+.gath-rhythm { margin-top: .55em; font-size: clamp(1.02rem, 1.5vw, 1.25rem); font-weight: 600; color: var(--forest-light); overflow-wrap: anywhere; }
+.gath-desc { max-width: 32em; margin-top: .6em; line-height: 1.55; overflow-wrap: anywhere; }
+.gath-where { display: flex; align-items: flex-start; gap: .5em; margin-top: .9em; font-size: .95rem; color: var(--forest-light); overflow-wrap: anywhere; }
+.gath-where svg { flex: none; margin-top: .28em; }
+.gath-where span { min-width: 0; }
+.gath-photo { align-self: start; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+
+/* featured gatherings are full leaves: forest, wider, flush on the trunk */
+.gath--featured {
+    width: min(80%, 900px);
+    margin-bottom: 14px;
+    padding: clamp(22px, 3vw, 40px) clamp(40px, 7vw, 110px) clamp(22px, 3vw, 40px) calc(var(--pw) + var(--gap));
+    border-radius: 0 clamp(40px, 7vw, 110px) 0 0;
+    background: var(--forest); color: var(--ivory);
+}
+.gath--featured.gath--photo { width: min(92%, 1040px); }
+.gath--featured::before { display: none; }
+.gath--featured .gath-name { color: var(--ivory); }
+.gath--featured .gath-rhythm { color: var(--gold); }
+.gath--featured .gath-where { color: var(--sage-light); }
+/* the last leaf before the smaller branches needs air below it */
+.gath--featured + .gath:not(.gath--featured) { margin-top: clamp(34px, 4.4vw, 60px); }
+.gatherings > :last-child { margin-bottom: 0; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+    .value { display: block; margin-bottom: 22px; }
+    .value .blade { max-width: calc(100% - 14px); }
+    .value:nth-child(n) .blade { padding-right: 2.6em; }
+    .value:nth-child(3n + 1) .blade { padding-right: 3.6em; }
+    .value p { max-width: none; margin: 8px var(--edge) 0 calc(var(--pw) + var(--gap)); }
+
+    .gath, .gath--photo { grid-template-columns: minmax(0, 1fr); width: auto; margin-right: var(--edge); }
+    .gath--featured, .gath--featured.gath--photo { width: auto; margin-right: 14px; padding-right: 44px; }
+    .gath-photo { margin-top: 16px; aspect-ratio: 16 / 9; }
+}
