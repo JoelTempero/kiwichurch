@@ -86,7 +86,7 @@
         <!-- Page hero -->
         <section class="limb limb--hero limb--board" aria-labelledby="communities-heading">
             <i class="limb-marker"></i>
-            <div class="board">
+            <div class="board board--photo" style="--photo:url('/Images/site/orchard-gathering.webp')">
                 <h1 id="communities-heading" class="display display--page">Communities &amp; Gatherings</h1>
                 <p class="display-sub">Find your place around the table</p>
             </div>
@@ -122,13 +122,14 @@
                     <p>Open homes, shared resources, generous hearts.</p>
                 </article>
             </div>
-            <figure class="slot rv">
+            <figure class="slot slot--bleed rv">
                 <img src="Images/HansonsLaneOpening-2139.jpg" alt="Someone resting on the grass with a felt hat over their face at the Hansons Lane opening" loading="lazy">
             </figure>
         </section>
 
         <!-- Gatherings -->
-        <section class="limb limb--sand" aria-labelledby="gatherings-heading">
+        <div class="ridge" style="--from:var(--parchment);--to:var(--sand)" aria-hidden="true"></div>
+        <section class="limb limb--sand limb--aside" aria-labelledby="gatherings-heading">
             <i class="limb-marker"></i>
             <div class="limb-label">Gatherings</div>
             <div class="limb-body">
@@ -137,10 +138,12 @@
             <div class="limb-hang gatherings" id="gatherings-list" aria-live="polite">
                 <p class="loading">Loading gatherings</p>
             </div>
+            <figure class="limb-aside rv"><img src="Images/site/hansons-autumn.webp" alt="Hansons Lane in autumn" loading="lazy"></figure>
         </section>
 
         <!-- Connect -->
-        <section class="limb limb--frond-end" aria-labelledby="connect-heading">
+        <div class="ridge" style="--from:var(--sand);--to:var(--parchment)" aria-hidden="true"></div>
+        <section class="limb limb--frond-end limb--photo limb--photo-end" style="--photo:url('/Images/site/picnic-park.webp')" aria-labelledby="connect-heading">
             <i class="limb-marker"></i>
             <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
             <div class="limb-label">Get Connected</div>

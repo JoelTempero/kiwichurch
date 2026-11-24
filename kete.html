@@ -105,13 +105,14 @@
         <!-- Page hero -->
         <section class="limb limb--hero limb--board" aria-labelledby="kete-heading">
             <i class="limb-marker"></i>
-            <div class="board">
+            <div class="board board--photo" style="--photo:url('/Images/site/kete-basket.png')">
                 <h1 id="kete-heading" class="display display--page">The Kete</h1>
                 <p class="display-sub">Stories, reflections, and updates from our community</p>
             </div>
         </section>
 
         <!-- What is the Kete? -->
+        <div class="ridge" style="--from:var(--parchment);--to:var(--sand)" aria-hidden="true"></div>
         <section class="limb limb--sand limb--frond-end kete-about" aria-labelledby="about-kete">
             <i class="limb-marker"></i>
             <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
@@ -124,7 +125,8 @@
         </section>
 
         <!-- Search, filter and posts -->
-        <section class="limb kete-posts-limb" aria-labelledby="posts-heading">
+        <div class="ridge" style="--from:var(--sand);--to:var(--parchment)" aria-hidden="true"></div>
+        <section class="limb limb--aside kete-posts-limb" aria-labelledby="posts-heading">
             <i class="limb-marker"></i>
             <div class="limb-label">Posts</div>
             <h2 class="sr-only" id="posts-heading">All Posts</h2>
@@ -140,7 +142,10 @@
             <div class="limb-hang" id="kete-posts">
                 <p class="loading">Loading posts</p>
             </div>
+            <figure class="limb-aside rv"><img src="Images/site/magnolia.webp" alt="Magnolia flowers against a blue sky" loading="lazy"></figure>
         </section>
+
+        <div class="ridge" style="--from:var(--parchment);--to:var(--forest)" aria-hidden="true"></div>
     </main>
 
     <footer class="footer">

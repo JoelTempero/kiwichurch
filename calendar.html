@@ -86,13 +86,14 @@
         <!-- Page hero -->
         <section class="limb limb--hero limb--board" aria-labelledby="calendar-heading">
             <i class="limb-marker"></i>
-            <div class="board">
+            <div class="board board--photo" style="--photo:url('/Images/site/castle-hill.webp')">
                 <h1 id="calendar-heading" class="display display--page">Calendar</h1>
                 <p class="display-sub">See what's happening across our communities</p>
             </div>
         </section>
 
         <!-- Month -->
+        <div class="ridge" style="--from:var(--parchment);--to:var(--sand)" aria-hidden="true"></div>
         <section class="limb limb--sand limb--month" aria-labelledby="events-heading">
             <i class="limb-marker"></i>
             <div class="limb-label">By month</div>
@@ -128,7 +129,8 @@
         </section>
 
         <!-- Upcoming -->
-        <section class="limb limb--frond-end" aria-labelledby="upcoming-heading">
+        <div class="ridge" style="--from:var(--sand);--to:var(--parchment)" aria-hidden="true"></div>
+        <section class="limb limb--frond-end limb--aside" aria-labelledby="upcoming-heading">
             <i class="limb-marker"></i>
             <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
             <div class="limb-label">Coming up</div>
@@ -138,7 +140,10 @@
             <div class="limb-hang rv" id="upcoming-events-list">
                 <!-- Populated by JavaScript -->
             </div>
+            <figure class="limb-aside rv"><img src="Images/site/lake-mountains.webp" alt="A lake and mountains under a wide sky" loading="lazy"></figure>
         </section>
+
+        <div class="ridge" style="--from:var(--parchment);--to:var(--forest)" aria-hidden="true"></div>
     </main>
 
     <footer class="footer">

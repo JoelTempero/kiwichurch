@@ -86,14 +86,14 @@
         <!-- Page hero -->
         <section class="limb limb--hero limb--board" aria-labelledby="resources-heading">
             <i class="limb-marker"></i>
-            <div class="board">
+            <div class="board board--photo" style="--photo:url('/Images/site/family-walk.webp')">
                 <h1 id="resources-heading" class="display display--page">Resources</h1>
                 <p class="display-sub">Helpful links and documents for our community</p>
             </div>
         </section>
 
         <!-- All resources: search, categories, list -->
-        <section class="limb limb--frond-end res-limb" aria-labelledby="all-resources-heading">
+        <section class="limb limb--frond-end limb--aside res-limb" aria-labelledby="all-resources-heading">
             <i class="limb-marker"></i>
             <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
             <div class="limb-label">Browse</div>
@@ -119,7 +119,10 @@
             <div class="limb-hang">
                 <p class="empty" id="empty-state" role="status" hidden>No resources found matching your search.</p>
             </div>
+            <figure class="limb-aside rv"><img src="Images/site/track-work.webp" alt="Volunteers working on a walking track" loading="lazy"></figure>
         </section>
+
+        <div class="ridge" style="--from:var(--parchment);--to:var(--forest)" aria-hidden="true"></div>
     </main>
 
     <footer class="footer">
