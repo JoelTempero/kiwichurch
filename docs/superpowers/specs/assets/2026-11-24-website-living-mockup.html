@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiwi Church: Signpost refined (v3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:#f5f1eb;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+.sw{position:sticky;top:0;z-index:9999;display:flex;gap:6px;align-items:center;padding:8px 12px;background:#2c3530;color:#faf8f4;font:500 13px/1 system-ui,sans-serif}
+.sw b{margin-right:auto;font-weight:600;opacity:.6}
+.sw button{color:#d8ddd6;background:transparent;border:1px solid #6b7c72;padding:9px 12px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.sw button.on{background:#faf8f4;color:#2c3530;border-color:#faf8f4}
+.notes{background:#3a443e;color:#dfe4dc;font:13px/1.6 system-ui,sans-serif;padding:12px 16px}
+.notes div{display:none;max-width:1000px}
+.notes div.on{display:block}
+.notes b{color:#fff}
+.concept{display:none;position:relative;overflow-x:clip}
+.concept.on{display:block}
+@media(max-width:640px){.sw b{display:none}.sw button{flex:1}}
+
+/* ============ shared construction ============ */
+.s{--post:clamp(80px,13vw,200px);--pw:14px;--ov:22px;--pt:22px;
+  --forest:#1c3d31;--fd:#0f251e;--fl:#2d5a4a;--ivory:#faf8f4;--parch:#f5f1eb;--sand:#ebe6dc;--sage:#7d9a87;--sagel:#a8c4b0;--terra:#c17f59;--gold:#d4a574;--bark:#2c3530;--stone:#6b7c72;--clay:#e0dbd2;--timber:#8f8068;
+  font-family:'Rubik',sans-serif;background:var(--parch);color:var(--bark);line-height:1.5;isolation:isolate}
+.s .post{position:absolute;top:0;bottom:0;left:var(--post);width:var(--pw);background:var(--timber);z-index:1}
+.s section,.s footer{position:relative;padding:clamp(72px,10vw,150px) 0}
+.s .alt{background:var(--sand)}
+.s .in{position:relative;z-index:2;margin-left:calc(var(--post) + var(--pw) + clamp(22px,3.5vw,56px));margin-right:clamp(18px,6vw,96px)}
+.s .mk{position:absolute;z-index:2;left:calc(var(--post) + var(--pw)/2 - 9px);top:clamp(40px,6vw,90px);width:18px;height:16px;background:var(--clay);clip-path:polygon(50% 0,100% 100%,0 100%);transition:background .8s ease}
+.s .mk.lit{background:var(--terra)}
+.s .lab{position:absolute;z-index:2;left:0;top:clamp(72px,10vw,150px);width:calc(var(--post) - 18px);text-align:right;font-size:.92rem;font-weight:500;color:var(--stone);padding-top:.35em}
+.s h2{font-size:clamp(2rem,5vw,4.2rem);font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--forest);margin-bottom:.7em}
+.s .rv{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.s .rv.on{opacity:1}
+/* blade: the one sign shape */
+.s .blade{position:relative;z-index:2;display:flex;align-items:baseline;gap:1.8em;width:fit-content;max-width:calc(100% - var(--post) + var(--ov) - 14px);margin:0 0 10px calc(var(--post) - var(--ov));background:var(--forest);color:var(--ivory);padding:.62em calc(var(--pt) + 1em) .62em calc(var(--ov) + var(--pw) + 20px);font-weight:600;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.15;clip-path:polygon(0 0,calc(100% - var(--pt)) 0,100% 50%,calc(100% - var(--pt)) 100%,0 100%);transform-origin:calc(var(--ov) + var(--pw)/2) 50%;transition:transform .35s ease,opacity .9s ease}
+.s .blade::before{content:'';position:absolute;left:calc(var(--ov) + var(--pw)/2 - 3px);top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--sagel)}
+.s a.blade:hover,.s a.blade:focus-visible{transform:translateX(8px)}
+.s .blade.pri{background:var(--terra)}
+.s .blade.pri::before{background:var(--ivory)}
+.s .blade .t{margin-left:auto;font-weight:500;white-space:nowrap}
+/* nav + hero */
+.s .nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:26px clamp(18px,6vw,96px) 26px calc(var(--post) + var(--pw) + clamp(22px,3.5vw,56px));font-weight:500}
+.s .nav .wm{font-weight:700;font-size:1.3rem;color:var(--forest);margin-right:auto}
+.s .nav a:not(.wm):not(.lg){border-bottom:2px solid transparent;transition:border-color .2s}
+.s .nav a:not(.wm):not(.lg):hover{border-color:var(--terra)}
+.s .nav .lg{background:var(--forest);color:var(--ivory);padding:7px 18px;border-radius:3px}
+.s .hero{padding-top:clamp(10px,2vw,30px)}
+.s .hero .mk{top:clamp(40px,6vw,80px)}
+.s .board{position:relative;z-index:2;margin:0 0 26px calc(var(--post) - var(--ov));background:var(--forest);color:var(--ivory);padding:clamp(30px,5vw,72px) clamp(18px,5vw,80px) clamp(30px,5vw,68px) calc(var(--ov) + var(--pw) + clamp(22px,3.5vw,56px));font-size:clamp(3rem,9.6vw,10rem);font-weight:700;line-height:.94;letter-spacing:-.03em;border-radius:6px 0 0 6px}
+.s .board span{display:block}
+.s .board p{font-size:clamp(1.05rem,1.7vw,1.5rem);font-weight:400;letter-spacing:0;line-height:1.4;max-width:24em;margin-top:1.4em;color:var(--sagel)}
+.s .slot{position:relative;z-index:2;margin:clamp(40px,6vw,80px) 0 0 calc(var(--post) - var(--ov));aspect-ratio:21/9;background:var(--sagel);border-radius:6px 0 0 6px;display:flex;align-items:flex-end}
+.s .slot figcaption{background:var(--forest);color:var(--ivory);font-weight:500;font-size:.92rem;padding:10px 18px 10px calc(var(--ov) + var(--pw) + 20px);border-radius:0 6px 0 6px}
+/* who */
+.s .who .lead{font-size:clamp(1.3rem,2.6vw,2.2rem);color:var(--forest);margin-bottom:.7em}
+.s .who .blade{font-size:clamp(1.55rem,4.6vw,4.2rem);font-weight:700;letter-spacing:-.02em;--pt:clamp(18px,2.4vw,36px);margin-bottom:12px}
+/* events */
+.s .dark{background:var(--forest);color:var(--ivory)}
+.s .dark h2{color:var(--ivory)}
+.s .dark .lab{color:var(--sagel)}
+.s .dark .blade{background:var(--ivory);color:var(--forest)}
+.s .dark .blade::before{background:var(--sage)}
+.s .ev{display:grid;grid-template-columns:1fr auto;gap:0 2em;--pt:28px;padding-top:.85em;padding-bottom:.85em;margin-bottom:12px}
+.s .ev .n{font-size:clamp(1.3rem,2.5vw,2.1rem);font-weight:700;letter-spacing:-.015em}
+.s .ev .d{font-size:clamp(1.05rem,1.7vw,1.45rem);font-weight:500;white-space:nowrap;color:var(--terra)}
+.s .ev .w{grid-column:1/-1;font-weight:400;font-size:.98rem;margin-top:.3em;color:var(--stone)}
+.s .more{margin-top:28px}
+/* kete hut book */
+.s .desc{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:30em;margin:-.6em 0 2.2em;color:var(--stone)}
+.s .book{background:var(--ivory);border:1px solid var(--clay);border-radius:4px;overflow:hidden}
+.s .bh,.s .be{display:grid;grid-template-columns:clamp(70px,10vw,130px) 1fr clamp(120px,20vw,260px)}
+.s .bh{background:var(--forest);color:var(--ivory);font-weight:500;font-size:.85rem}
+.s .bh span{padding:11px 18px}
+.s .be{border-top:1px solid var(--clay);transition:background .3s}
+.s .be:hover{background:var(--sand)}
+.s .be>span{padding:clamp(18px,2.4vw,30px) 18px}
+.s .be .bd{color:var(--stone);border-right:1px solid var(--clay)}
+.s .be b{display:block;font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:600;color:var(--forest);line-height:1.1}
+.s .be i{display:block;font-style:normal;margin-top:.5em;color:var(--stone);max-width:30em}
+.s .be .bp{margin:14px;padding:10px 12px;background:var(--sagel);color:var(--forest);font-size:.85rem;font-weight:500;display:flex;align-items:flex-end;min-height:96px;border-radius:3px}
+/* join */
+.s .join{overflow:hidden}
+.s .join h2{font-size:clamp(2.3rem,6.4vw,5.6rem);max-width:10em;margin-bottom:.4em}
+.s .join p{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:28em;margin-bottom:2em}
+.s .tri{position:absolute;right:6vw;bottom:0;width:min(30vw,380px);aspect-ratio:1/.88;background:var(--terra);clip-path:polygon(50% 0,100% 100%,0 100%)}
+/* footer */
+.s footer{background:var(--fd);color:var(--ivory);padding-bottom:36px}
+.s .fw{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-.025em;line-height:1}
+.s .ft{max-width:26em;margin:1em 0 3.2em;color:var(--sagel)}
+.s .fg{display:grid;grid-template-columns:1fr 1fr 1.4fr 2fr;gap:40px 34px}
+.s .fg h4{color:var(--gold);font-size:.95rem;font-weight:500;margin-bottom:12px}
+.s .fg li{list-style:none;padding:5px 0}
+.s .fg li a:hover,.s .fg p a:hover{color:var(--gold)}
+.s .fg p a{color:var(--sagel)}
+.s .fg input,.s .fg textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--sage);padding:11px 2px;outline:0;border-radius:0;resize:vertical}
+.s .fg input::placeholder,.s .fg textarea::placeholder{color:var(--sagel);opacity:.8}
+.s .fg input:focus,.s .fg textarea:focus{border-color:var(--gold)}
+.s .fg button{margin-top:20px;border:0;cursor:pointer;background:var(--terra);color:var(--ivory);font-weight:600;padding:.6em 2.4em .6em 1.2em;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);transition:transform .3s}
+.s .fg button:hover{transform:translateX(6px)}
+.s .cp{margin-top:56px;font-size:.85rem;color:var(--sage)}
+
+/* ============ A1 only: signs swing in once ============ */
+.a1 .blade.rv{transform:rotate(-5deg)}
+.a1 .blade.rv.on{transform:none}
+
+/* ============ A2: bare ============ */
+.a2{--pw:3px;--ov:0px}
+.a2 .post{background:var(--sage)}
+.a2 .blade::before{display:none}
+.a2 .board{background:none;color:var(--forest);padding-top:clamp(20px,4vw,60px);padding-bottom:0;padding-right:18px;border-radius:0;font-size:clamp(3rem,8.4vw,8.6rem);font-weight:600}
+.a2 .board p{color:var(--stone)}
+.a2 .slot{aspect-ratio:auto;background:none;margin-left:calc(var(--post) + var(--pw) + clamp(22px,3.5vw,56px));margin-right:clamp(18px,6vw,96px);border:1px solid var(--sage);border-radius:4px;height:clamp(180px,26vw,380px)}
+.a2 .slot figcaption{background:none;color:var(--stone);padding:14px 18px}
+.a2 .alt{background:var(--parch)}
+.a2 .who .blade{background:none;color:var(--forest);clip-path:none;font-weight:600;font-size:clamp(1.5rem,4vw,3.6rem);margin-bottom:0;padding-top:.22em;padding-bottom:.22em;padding-left:calc(var(--pw) + clamp(22px,3.5vw,56px))}
+.a2 .who .blade::before{display:block;left:0;top:50%;width:calc(clamp(22px,3.5vw,56px) - 8px);height:2px;border-radius:0;background:var(--sage)}
+.a2 .dark{background:var(--sand);color:var(--bark)}
+.a2 .dark h2{color:var(--forest)}
+.a2 .dark .lab{color:var(--stone)}
+.a2 .dark .blade{background:var(--forest);color:var(--ivory)}
+.a2 .ev{width:min(72%,820px)!important}
+.a2 .ev .w{color:var(--sagel)}
+.a2 .ev .d{color:var(--gold)}
+.a2 .book{background:none;border:0;border-radius:0;border-bottom:1px solid var(--clay)}
+.a2 .bh{display:none}
+.a2 .be .bd{border:0}
+.a2 .be:hover{background:none}
+.a2 .be:hover b{color:var(--terra)}
+.a2 .be .bp{background:none;border:1px solid var(--sage);color:var(--stone)}
+.a2 .tri{display:none}
+.a2 footer{background:var(--forest)}
+
+/* ============ A3: living (builds on the bare version) ============ */
+.s .frond{display:none}
+.a3 .post{width:24px;margin-left:-10.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='520'%3E%3Cpath d='M12 0C19 130 5 390 12 520' fill='none' stroke='%232d5a4a' stroke-width='5'/%3E%3C/svg%3E") repeat-y}
+.a3 .mk{clip-path:none;width:10px;height:10px;border-radius:50%;left:calc(var(--post) + var(--pw)/2 - 5px);background:var(--sagel)}
+.a3 .blade{clip-path:none;border-radius:0 2.6em 0 0/0 100% 0 0;padding-right:3.2em}
+.a3 .who .blade{border-radius:0}
+.a3 .who .blade::before{background:none;height:16px;top:calc(50% - 15px);border:solid var(--fl);border-width:0 0 2.5px 2.5px;border-radius:0 0 0 16px}
+.a3 .ev{padding-right:3.6em}
+.a3 .fg button{clip-path:none;border-radius:0 2em 0 0/0 100% 0 0;padding-right:2.6em}
+.a3 .frond{display:block;position:absolute;z-index:1;overflow:visible;pointer-events:none}
+.a3 .f1{right:8vw;top:0;width:min(30vw,420px)}
+.a3 .f2{right:8vw;bottom:0;width:min(24vw,330px)}
+.a3 .slot{margin-top:clamp(60px,9vw,130px)}
+
+@media(max-width:760px){
+ .s{--post:14px;--pw:10px;--ov:6px;--pt:16px}
+ .a2{--post:16px;--pw:3px;--ov:0px}
+ .s .in{margin-left:calc(var(--post) + var(--pw) + 22px);margin-right:18px}
+ .s .lab{position:relative;top:auto;width:auto;text-align:left;margin:0 0 14px calc(var(--post) + var(--pw) + 22px);padding:0}
+ .s .nav{padding:18px 18px 18px calc(var(--post) + var(--pw) + 22px);font-size:.93rem;gap:6px 18px}
+ .s .nav .wm{flex-basis:100%;margin-bottom:4px}
+ .s .board{padding-left:calc(var(--ov) + var(--pw) + 22px)}
+ .s .slot{aspect-ratio:4/3}
+ .a2 .slot{margin-left:calc(var(--post) + var(--pw) + 22px);margin-right:18px;height:220px}
+ .s .blade{padding-left:calc(var(--ov) + var(--pw) + 16px);gap:1em}
+ .a2 .who .blade{padding-left:calc(var(--pw) + 22px)}
+ .a2 .who .blade::before{width:14px}
+ .s .ev{width:auto!important;margin-right:14px}
+ .s .bh,.s .be{grid-template-columns:64px 1fr}
+ .s .bh span:last-child{display:none}
+ .s .be .bp{grid-column:2;margin:0 18px 18px;min-height:72px}
+ .s .tri{width:34vw;right:4vw;opacity:.9}
+ .s .join{padding-bottom:clamp(140px,40vw,200px)}
+ .a2 .join{padding-bottom:72px}
+ .a3 .f1{right:-14px;top:-64px;width:124px}
+ .a3 .f2{right:14px;width:150px}
+ .a3 .join{padding-bottom:230px}
+ .a3 .slot{margin-top:40px}
+ .s .fg{grid-template-columns:1fr 1fr}
+ .s .fg>*:nth-child(n+3){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.s .rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<div class="sw">
+  <b>Kiwi Church homepage: Signpost, refined</b>
+  <button class="on" data-choice="a1" onclick="pick(this)">A1 &middot; Refined</button>
+  <button data-choice="a2" onclick="pick(this)">A2 &middot; Bare</button>
+  <button data-choice="a3" onclick="pick(this)">A3 &middot; Living</button>
+</div>
+<div class="notes">
+  <div class="on" data-k="a1">
+    <p><b>Kept:</b> the timber post, the big welcome board, fingerposts for events, the hut book for Kete, trail markers that turn terracotta as you pass.</p>
+    <p><b>Removed:</b> yellow and black, the bush backdrop, wood grain, routed text shadows, left-pointing signs, the walking-time readout, the highlighter and the giant triangle. One sign shape, one bolt, one typeface.</p>
+    <p><b>Palette:</b> original Kiwi Church colours only. Forest signs with ivory lettering on parchment and sand. Terracotta is saved for the primary action and the markers.</p>
+    <p><b>Motion:</b> signs swing into place once, markers light up, links nudge along the track on hover. Nothing else moves.</p>
+  </div>
+  <div data-k="a2">
+    <p><b>Kept:</b> the post (now a thin sage line), markers, and the pointed sign shape for the things you can actually follow: the four events and the links.</p>
+    <p><b>Removed on top of A1:</b> the welcome board (headline is plain forest type beside the post), sign backgrounds on Who We Are (words hang off the post on small ticks), bolts, the dark events band, the hut book card and header, the terracotta triangle.</p>
+    <p><b>Palette:</b> almost all parchment, forest and sage. Terracotta appears only on the main button and the markers.</p>
+    <p><b>Motion:</b> a soft fade in and the markers. That is all.</p>
+  </div>
+  <div data-k="a3">
+    <p><b>Same structure as A2, but living:</b> the milled post becomes a slender trunk that sways very slightly down the page. Signs become leaf blades growing off it, and the Who We Are words hang on small curved stems.</p>
+    <p><b>The fronds:</b> two only. Each is a botanical ponga crozier (stalk, scales, pinnae), drawn in code, not a logo-style koru and not repeated as pattern. One sits beside the welcome, one beside "There's a seat at the table for you".</p>
+    <p><b>Palette:</b> forest, forest light, sage, parchment and sand. Terracotta on the main action only, gold only on the frond scales.</p>
+    <p><b>Motion:</b> the fronds unfurl as you scroll to them. That is the one signature moment. Everything else just fades in.</p>
+  </div>
+</div>
+
+<div class="concept s a1 on" data-k="a1"></div>
+<div class="concept s a2" data-k="a2"></div>
+<div class="concept s a2 a3" data-k="a3"></div>
+
+<script>
+(function(){
+'use strict';
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* same logic as the live site's fallback event list */
+var EV=(function(){
+  var out=[],t=new Date(),g=[['Thin Place','6:30pm','Hansons Lane',3,2],['Online Prayer','7:00am','Zoom',2,1],['Online Prayer','7:00am','Zoom',4,1]];
+  for(var i=0;i<60&&out.length<4;i++){(function(i){var d=new Date(t);d.setDate(t.getDate()+i);
+    g.forEach(function(x){if(out.length<4&&d.getDay()===x[3]&&(x[4]===1||Math.floor(i/7)%2===0))out.push({title:x[0],time:x[1],loc:x[2],i:i,
+      dow:d.toLocaleDateString('en-NZ',{weekday:'short'}),day:d.getDate(),mon:d.toLocaleDateString('en-NZ',{month:'short'}),freq:x[4]===2?'fortnightly':'weekly'});});})(i);}
+  return out;})();
+
+var events=EV.map(function(e,i){
+  var away=e.i===0?'Today':e.i===1?'1 day':e.i+' days';
+  return '<a href="#" class="blade ev rv" style="width:'+(54+i*8)+'%"><span class="n">'+e.title+'</span><span class="d">'+away+'</span><span class="w">'+e.dow+' '+e.day+' '+e.mon+', '+e.time+'. '+e.loc+', '+e.freq+'</span></a>'}).join('');
+
+function entry(photo){return '<a href="#" class="be"><span class="bd">Date</span><span class="bt"><b>Kete post</b><i>Placeholder slot. A story or reflection from the community goes here.</i></span><span class="bp">Photo: '+photo+'</span></a>'}
+
+var page=
+'<div class="post"></div>'+
+'<header class="nav"><a href="#" class="wm">Kiwi Church</a><a href="#">Home</a><a href="#">Communities</a><a href="#">Calendar</a><a href="#">Kete</a><a href="#">Resources</a><a href="#" class="lg">Login</a></header>'+
+'<section class="hero"><i class="mk"></i><svg class="frond f1" viewBox="0 0 320 520" aria-hidden="true"></svg>'+
+  '<h1 class="board"><span>Welcome</span><span>to the</span><span>Table</span><p>Faith lived in community, around tables, sharing life together</p></h1>'+
+  '<a href="#" class="blade pri">Find a Community</a>'+
+  '<a href="#" class="blade">What\'s On</a>'+
+  '<figure class="slot"><figcaption>Photo: gathering at Hansons Lane</figcaption></figure>'+
+'</section>'+
+'<section class="who alt"><i class="mk"></i><div class="lab">Who We Are</div>'+
+  '<p class="in lead rv">A desire for</p>'+
+  '<span class="blade rv">faith,</span><span class="blade rv">meaning,</span><span class="blade rv">community</span><span class="blade rv">and authentic relationship</span>'+
+'</section>'+
+'<section class="evs dark"><i class="mk"></i><div class="lab">What\'s On</div>'+
+  '<h2 class="in rv">Upcoming events</h2>'+events+
+  '<a href="#" class="blade pri more">View Full Calendar</a>'+
+'</section>'+
+'<section class="kete"><i class="mk"></i><div class="lab">From the Kete</div>'+
+  '<div class="in"><h2 class="rv">Stories, reflections &amp; resources</h2>'+
+  '<p class="desc rv">Thoughts and reflections from our community, a basket of things worth sharing.</p>'+
+  '<div class="book rv"><div class="bh"><span>Date</span><span>Entry</span><span>Photo</span></div>'+entry('a shared meal')+entry('a bush walk')+entry('Hansons Lane')+'</div></div>'+
+  '<a href="#" class="blade more">Read the Kete</a>'+
+'</section>'+
+'<section class="join alt"><i class="mk"></i><div class="tri"></div><svg class="frond f2" viewBox="0 0 320 520" aria-hidden="true"></svg><div class="lab">Join Us</div>'+
+  '<div class="in"><h2 class="rv">There\'s a seat at the table for you</h2>'+
+  '<p class="rv">Whether you\'re exploring faith for the first time or looking for a new spiritual home, you\'re welcome here.</p></div>'+
+  '<a href="#" class="blade pri">Find a Community</a><a href="#" class="blade">Learn More</a>'+
+'</section>'+
+'<footer><div class="in"><div class="fw">Kiwi Church</div>'+
+  '<p class="ft">A network of small group Christian communities in Christchurch, New Zealand.</p>'+
+  '<div class="fg">'+
+    '<div><h4>Explore</h4><ul><li><a href="#">Communities</a></li><li><a href="#">Calendar</a></li><li><a href="#">Kete</a></li></ul></div>'+
+    '<div><h4>Connect</h4><ul><li><a href="#">Resources</a></li><li><a href="#">Member Portal</a></li></ul></div>'+
+    '<div><h4>Contact</h4><p><strong>Darryl Tempero</strong>, Minister</p><p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p><p style="margin-top:.75rem"><strong>Julie</strong></p><p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p></div>'+
+    '<form onsubmit="return false"><h4>Send a Message</h4><input type="text" placeholder="Your name" aria-label="Your name"><input type="email" placeholder="Your email" aria-label="Your email"><textarea rows="3" placeholder="Your message" aria-label="Your message"></textarea><button>Send</button></form>'+
+  '</div><p class="cp">&copy; 2026 Kiwi Church. All rights reserved.</p></div></footer>';
+
+$$('.concept').forEach(function(c){c.innerHTML=page});
+
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('mk')?'lit':'on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'}):null;
+$$('.rv,.mk').forEach(function(el){if(io)io.observe(el);else el.classList.add('on','lit')});
+
+var cur='a1';
+/* botanical crozier: curvature eases off as u goes 0 (coiled) to 1 (open) */
+function frond(svg,u){
+  var N=96,L=455,th=-Math.PI/2-.3*(1-u*.5),x=120,y=520,P=[],i,s;
+  for(i=0;i<=N;i++){s=i/N;P.push([x,y,th,s]);th+=4.3*(1-.82*u)*(.3+14*s*s*s)/N;x+=Math.cos(th)*L/N;y+=Math.sin(th)*L/N}
+  var a='',b='',h='',pin='';
+  P.forEach(function(p,i){var w=(15*Math.pow(1-p[3],.7)+1.6)/2,nx=-Math.sin(p[2]),ny=Math.cos(p[2]),tx=Math.cos(p[2]),ty=Math.sin(p[2]);
+    a+=(i?'L':'M')+(p[0]+nx*w).toFixed(1)+' '+(p[1]+ny*w).toFixed(1);b='L'+(p[0]-nx*w).toFixed(1)+' '+(p[1]-ny*w).toFixed(1)+b;
+    if(i>3&&i<N*.55&&i%2===0)h+='M'+(p[0]-nx*w).toFixed(1)+' '+(p[1]-ny*w).toFixed(1)+'l'+(-nx*5-tx*3).toFixed(1)+' '+(-ny*5-ty*3).toFixed(1);
+    if(i>N*.2&&i<N-2&&i%3===0){var g=Math.min(1,(p[3]-.2)/.12),len=(11+42*u)*Math.pow(1-p[3],.6)*g+3;
+      [[1,.55+.45*u],[-1,.35+.65*u]].forEach(function(d){var l=len*d[1],sx=nx*d[0],sy=ny*d[0];
+        pin+='<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'q'+(sx*l*.55+tx*l*.05).toFixed(1)+' '+(sy*l*.55+ty*l*.05).toFixed(1)+' '+(sx*l+tx*l*.38).toFixed(1)+' '+(sy*l+ty*l*.38).toFixed(1)+'" stroke-width="'+(1.4+2.6*(1-p[3])).toFixed(1)+'"/>'})}});
+  svg.innerHTML='<g fill="none" stroke="#7d9a87" stroke-linecap="round">'+pin+'</g><path d="'+h+'" stroke="#d4a574" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="'+a+b+'Z" fill="#2d5a4a"/>';
+}
+var fr=$$('.a3 .frond'),tick=false;
+function unfurl(){tick=false;if(cur!=='a3')return;var vh=window.innerHeight;
+  frond(fr[0],Math.min(.9,.3+window.scrollY/800));
+  var r=fr[1].parentNode.getBoundingClientRect();frond(fr[1],Math.max(0,Math.min(1,(vh-r.top-vh*.15)/(vh*.85))));}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(unfurl)}},{passive:true});
+window.addEventListener('resize',unfurl);
+function show(k){cur=k;
+  $$('.sw button').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-choice')===k)});
+  $$('.concept,.notes div').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-k')===k)});
+  window.scrollTo(0,0);unfurl();
+}
+window.pick=function(b){show(b.getAttribute('data-choice'));if(typeof toggleSelect==='function'){try{toggleSelect(b)}catch(e){}}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+var hk=(location.hash||'').slice(1);if(hk==='a2'||hk==='a3')show(hk);
+})();
+</script>
+</body>
+</html>
