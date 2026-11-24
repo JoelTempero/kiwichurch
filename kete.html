@@ -14,7 +14,7 @@
     <link rel="canonical" href="https://kiwichurch.org.nz/kete.html">
 
     <!-- Theme & App Meta -->
-    <meta name="theme-color" content="#1a3a2f">
+    <meta name="theme-color" content="#1c3d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Kiwi Church">
@@ -40,13 +40,13 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Preconnect & Fonts -->
+    <script>document.documentElement.classList.add('js')</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages/kete.css">
 
     <!-- Structured Data for Blog -->
     <script type="application/ld+json">
@@ -68,89 +68,129 @@
     </script>
 </head>
 <body>
-    <header class="header scrolled" id="header">
-        <div class="header-inner">
-            <a href="homepage.html" class="header-logo">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church Logo" id="header-logo-img">
-            </a>
+<div class="living">
+    <div class="trunk"></div>
 
-            <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
-                <a href="homepage.html" class="nav-link">Home</a>
-                <a href="communities.html" class="nav-link">Communities</a>
-                <a href="calendar.html" class="nav-link">Calendar</a>
-                <a href="kete.html" class="nav-link active">Kete</a>
-                <a href="resources.html" class="nav-link">Resources</a>
+    <header class="header" id="header">
+        <a href="homepage.html" class="wordmark">Kiwi Church</a>
 
-                <a href="/login" class="btn btn-primary" style="margin-left: 0.5rem;">Login</a>
-            </nav>
+        <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
+            <a href="homepage.html" class="nav-link">Home</a>
+            <a href="communities.html" class="nav-link">Communities</a>
+            <a href="calendar.html" class="nav-link">Calendar</a>
+            <a href="kete.html" class="nav-link">Kete</a>
+            <a href="resources.html" class="nav-link">Resources</a>
+            <a href="/login" class="nav-login">Login</a>
+        </nav>
 
-            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" aria-controls="mobile-nav" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
     </header>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <a href="homepage.html" class="mobile-nav-link">Home</a>
         <a href="communities.html" class="mobile-nav-link">Communities</a>
         <a href="calendar.html" class="mobile-nav-link">Calendar</a>
-        <a href="kete.html" class="mobile-nav-link active">Kete</a>
+        <a href="kete.html" class="mobile-nav-link">Kete</a>
         <a href="resources.html" class="mobile-nav-link">Resources</a>
         <a href="/login" class="mobile-nav-link">Login</a>
     </nav>
 
-    <!-- Main Content -->
     <main id="main">
-        <!-- Hero Section -->
-        <section class="page-hero" aria-labelledby="kete-heading">
-            <div class="page-hero-content">
-                <h1 id="kete-heading">The Kete</h1>
-                <p>Stories, reflections, and updates from our community</p>
+        <!-- Page hero -->
+        <section class="limb limb--hero" aria-labelledby="kete-heading">
+            <i class="limb-marker"></i>
+            <div class="board">
+                <h1 id="kete-heading" class="display display--page">The Kete</h1>
+                <p class="display-sub">Stories, reflections, and updates from our community</p>
             </div>
         </section>
 
         <!-- What is the Kete? -->
-        <section class="section section-sm" aria-labelledby="about-kete">
-            <div class="container-sm reveal" style="text-align: center;">
-                <p style="font-size: 1.125rem; color: var(--color-text-light);" id="about-kete">
+        <section class="limb limb--sand limb--frond-end kete-about" aria-labelledby="about-kete">
+            <i class="limb-marker"></i>
+            <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
+            <div class="limb-label">About</div>
+            <div class="limb-body">
+                <p class="kete-lead rv" id="about-kete">
                     In Te Reo Maori, a <em>kete</em> is a woven basket used to carry treasures. This is our kete - a collection of writings, reflections, and updates we want to share with you.
                 </p>
             </div>
         </section>
 
-        <!-- Search and Filter -->
-        <section class="section section-muted section-sm" style="padding-bottom: 0;">
-            <div class="container reveal">
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <input type="text" id="kete-search" placeholder="Search posts..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--color-cream-dark); border-radius: var(--radius-md); font-size: 1rem;" oninput="filterPosts()">
-                    </div>
-                    <div id="category-filters" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <!-- Search, filter and posts -->
+        <section class="limb kete-posts-limb" aria-labelledby="posts-heading">
+            <i class="limb-marker"></i>
+            <div class="limb-label">Posts</div>
+            <h2 class="sr-only" id="posts-heading">All Posts</h2>
+            <div class="limb-hang">
+                <div class="kete-bar">
+                    <input type="text" id="kete-search" class="field kete-search" placeholder="Search posts..." aria-label="Search posts" autocomplete="off">
+                    <div class="chips" id="category-filters" role="group" aria-label="Filter by category">
                         <!-- Populated by JavaScript -->
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Blog Posts -->
-        <section class="section" aria-labelledby="posts-heading">
-            <div class="container">
-                <h2 class="sr-only" id="posts-heading">All Posts</h2>
-                <p id="posts-count" style="color: var(--color-text-light); margin-bottom: 1.5rem;"></p>
-                <div class="blog-grid reveal-stagger" id="kete-posts">
-                    <!-- Populated by JavaScript -->
-                </div>
+            <p class="kete-count" id="posts-count" aria-live="polite"></p>
+            <div class="limb-hang" id="kete-posts">
+                <p class="loading">Loading posts</p>
             </div>
         </section>
     </main>
 
+    <footer class="footer">
+        <div class="footer-inner">
+            <img src="KiwiChurch_Old_White.png" alt="Kiwi Church" class="footer-logo" width="150" height="150">
+            <p class="footer-tagline">A network of small group Christian communities in Christchurch, New Zealand.</p>
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-title">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="communities.html">Communities</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="kete.html">Kete</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">Connect</h2>
+                    <ul class="footer-links">
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="/login">Member Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h2 class="footer-title">Contact</h2>
+                    <p><strong>Darryl Tempero</strong>, Minister</p>
+                    <p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p>
+                    <p class="gap"><strong>Julie</strong></p>
+                    <p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p>
+                </div>
+                <div class="footer-form">
+                    <h2 class="footer-title">Send a Message</h2>
+                    <form id="contact-form">
+                        <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+                        <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+                        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <textarea name="message" placeholder="Your message" aria-label="Your message" rows="3" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2026 Kiwi Church. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
     <!-- Post Modal -->
-    <div id="post-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+    <div class="modal-overlay" id="post-modal" onclick="closePostModal()">
+        <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="post-modal-title" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closePostModal()" aria-label="Close modal">&times;</button>
             <div id="post-modal-content">
                 <!-- Populated by JavaScript -->
@@ -158,65 +198,13 @@
         </div>
     </div>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church">
-                <p>A network of small group Christian communities in Christchurch, New Zealand.</p>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Explore</h4>
-                <ul class="footer-links">
-                    <li><a href="communities.html">About Us</a></li>
-                    <li><a href="communities.html">Communities</a></li>
-                    <li><a href="calendar.html">Calendar</a></li>
-                    <li><a href="kete.html">Kete</a></li>
-                </ul>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="resources.html">Resources</a></li>
-                    <li><a href="/login">Member Portal</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact-section">
-                <h4 class="footer-title">Contact</h4>
-                <div class="footer-contact">
-                    <p><strong>Darryl Tempero</strong>, Minister</p>
-                    <p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p>
-                    <p style="margin-top: 0.75rem;"><strong>Julie</strong></p>
-                    <p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p>
-                </div>
-            </div>
-            <div class="footer-form">
-                <h4>Send a Message</h4>
-                <form id="contact-form">
-                    <input type="text" name="name" placeholder="Your name" required>
-                    <input type="email" name="email" placeholder="Your email" required>
-                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-                    <textarea name="message" placeholder="Your message" rows="3" required></textarea>
-                    <button type="submit" class="btn btn-on-dark">Send</button>
-                </form>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Kiwi Church. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Toast Container -->
-    <div class="toast-container" id="toast-container" aria-live="polite"></div>
-
     <!-- Scripts -->
     <script src="js/main.js"></script>
+    <script src="js/site.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.0/dist/purify.min.js" crossorigin="anonymous"></script>
     <script src="js/sanitize.js"></script>
     <!-- Firebase SDK -->
     <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
-        import { getFirestore, collection, getDocs, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
-
         // Firebase config - must match portal's firebase-config.js
         const firebaseConfig = {
             apiKey: "AIzaSyDbGRbr1D2difpQWfxoZqPy58FmNrQ2HbA",
@@ -296,13 +284,14 @@ So if you've been away for a while, know this: you're still part of us. And when
         let selectedCategory = null;
         let searchQuery = '';
 
-        // Category definitions
+        // Category definitions (palette colours only)
+        const DEFAULT_CAT_COLOR = '#7d9a87';
         const categories = {
-            'reflection': { name: 'Reflection', color: '#1a3a2f' },
+            'reflection': { name: 'Reflection', color: '#1c3d31' },
             'update': { name: 'Update', color: '#c17f59' },
             'teaching': { name: 'Teaching', color: '#7d9a87' },
             'devotion': { name: 'Devotion', color: '#d4a574' },
-            'story': { name: 'Story', color: '#5a6b62' }
+            'story': { name: 'Story', color: '#6b7c72' }
         };
 
         // Calculate reading time
@@ -312,9 +301,35 @@ So if you've been away for a while, know this: you're still part of us. And when
             return Math.max(1, Math.ceil(words / wordsPerMinute));
         }
 
-        // Load from Firebase
+
+        // Format a post date. Returns the same words as before ("10 January 2024"), split so
+        // the list can set the year on its own line. Unreadable dates give empty strings.
+        function formatPostDate(post) {
+            const date = new Date(post.publishedAt || post.date);
+            if (isNaN(date.getTime())) return { full: '', dayMonth: '', year: '' };
+            return {
+                full: date.toLocaleDateString('en-NZ', { year: 'numeric', month: 'long', day: 'numeric' }),
+                dayMonth: date.toLocaleDateString('en-NZ', { month: 'long', day: 'numeric' }),
+                year: date.toLocaleDateString('en-NZ', { year: 'numeric' })
+            };
+        }
+
+        function renderAll() {
+            renderCategoryFilters();
+            renderPosts();
+        }
+
+        // Load from Firebase. The SDK is imported inside the try so a blocked or offline CDN
+        // falls through to the fallback posts instead of stopping this whole script.
         async function loadFromFirebase() {
+            // A hung CDN or connection never rejects: show what we have after a few seconds.
+            // If Firebase answers later, the list is rendered again with the real posts.
+            const slowTimer = setTimeout(renderAll, 6000);
             try {
+                const [{ initializeApp }, { getFirestore, collection, getDocs, query, where, orderBy }] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js')
+                ]);
                 const app = initializeApp(firebaseConfig);
                 const db = getFirestore(app);
 
@@ -368,27 +383,37 @@ So if you've been away for a while, know this: you're still part of us. And when
                     console.log('No published posts found in Firebase');
                 }
             } catch (error) {
-                console.error('Firebase error, using fallback data:', error);
+                console.log('Firebase unavailable, using fallback data:', error && error.message);
             }
-            renderCategoryFilters();
-            renderPosts();
+            clearTimeout(slowTimer);
+            renderAll();
         }
 
         // Render category filter buttons
         function renderCategoryFilters() {
             const container = document.getElementById('category-filters');
             if (!container) return;
+            const esc = KiwiSite.esc;
+
+            // Re-rendering replaces the buttons: remember which one had focus and give it back
+            const active = document.activeElement;
+            const focusedCat = active && container.contains(active) ? active.getAttribute('data-category') : null;
 
             const usedCategories = [...new Set(posts.map(p => p.category).filter(Boolean))];
 
             container.innerHTML = `
-                <button onclick="window.setCategory(null)" class="btn btn-sm ${!selectedCategory ? 'btn-primary' : 'btn-ghost'}" style="border-radius: 999px;">All</button>
+                <button type="button" class="chip" data-category="" aria-pressed="${!selectedCategory ? 'true' : 'false'}">All</button>
                 ${usedCategories.map(catId => {
-                    const cat = categories[catId] || { name: catId, color: '#666' };
+                    const cat = categories[catId] || { name: catId };
                     const isActive = selectedCategory === catId;
-                    return `<button onclick="window.setCategory('${catId}')" class="btn btn-sm ${isActive ? 'btn-primary' : 'btn-ghost'}" style="border-radius: 999px; ${isActive ? `background: ${cat.color}; border-color: ${cat.color};` : ''}">${cat.name}</button>`;
+                    return `<button type="button" class="chip" data-category="${esc(catId)}" aria-pressed="${isActive ? 'true' : 'false'}">${esc(cat.name)}</button>`;
                 }).join('')}
             `;
+
+            if (focusedCat !== null) {
+                const again = [...container.querySelectorAll('.chip')].find(b => b.getAttribute('data-category') === focusedCat);
+                if (again) again.focus();
+            }
         }
 
         // Filter posts
@@ -409,6 +434,7 @@ So if you've been away for a while, know this: you're still part of us. And when
             const container = document.getElementById('kete-posts');
             const countEl = document.getElementById('posts-count');
             if (!container) return;
+            const esc = KiwiSite.esc;
 
             // Filter posts
             let filteredPosts = posts;
@@ -428,50 +454,40 @@ So if you've been away for a while, know this: you're still part of us. And when
             }
 
             if (filteredPosts.length === 0) {
-                container.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-light);">
-                        <p>No posts found matching your search.</p>
-                    </div>
-                `;
+                container.innerHTML = '<p class="empty">No posts found matching your search.</p>';
                 return;
             }
 
             const S = window.KCSanitize || { sanitizeHtml: function(){return''}, escapeText: function(s){return String(s||'')}, safeUrl: function(u){return ''} };
-            container.innerHTML = filteredPosts.map(post => {
-                const date = new Date(post.publishedAt || post.date);
-                const formattedDate = date.toLocaleDateString('en-NZ', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                });
+            container.innerHTML = '<div class="book kete-book">' + filteredPosts.map(post => {
+                const when = formatPostDate(post);
                 const readingTime = calculateReadingTime(post.content);
-                const cat = categories[post.category] || { name: post.category || 'Post', color: '#666' };
+                const cat = categories[post.category] || { name: post.category || 'Post', color: DEFAULT_CAT_COLOR };
                 const coverImg = post.coverImage || post.featuredImage;
                 const safeCover = S.safeUrl(coverImg);
-                const safeId = S.escapeText(post.id);
-                const safeTitle = S.escapeText(post.title);
-                const safeExcerpt = S.escapeText(post.excerpt);
-                const safeAuthor = S.escapeText(post.authorName || 'Kiwi Church');
-                const safeCatName = S.escapeText(cat.name);
-                const safeCatColor = /^#[0-9a-fA-F]{3,8}$/.test(cat.color || '') ? cat.color : '#666';
+                // Colours only ever come from the fixed category map above, checked again here
+                const safeCatColor = /^#[0-9a-fA-F]{3,8}$/.test(cat.color || '') ? cat.color : DEFAULT_CAT_COLOR;
 
                 return `
-                    <article class="blog-card" data-post-id="${safeId}" onclick="window.location.href='post.html?id=${encodeURIComponent(post.id)}'" style="cursor: pointer;">
-                        <div class="blog-card-image" style="${safeCover ? `background-image: url('${safeCover}'); background-size: cover; background-position: center;` : `display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, ${safeCatColor} 0%, ${safeCatColor}cc 100%);`}">
-                            ${safeCover ? `<span style="position: absolute; top: 0.75rem; left: 0.75rem; background: ${safeCatColor}; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em;">${safeCatName}</span>` : `<span style="color: var(--color-white); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9;">${safeCatName}</span>`}
-                        </div>
-                        <div class="blog-card-content">
-                            <span class="blog-card-date">${formattedDate} &bull; ${safeAuthor}</span>
-                            <h3 class="blog-card-title">${safeTitle}</h3>
-                            <p class="blog-card-excerpt">${safeExcerpt}</p>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
-                                <span style="font-size: 0.875rem; color: var(--color-sage);">${readingTime} min read</span>
-                                <span class="btn btn-ghost btn-sm">Read More</span>
-                            </div>
-                        </div>
-                    </article>
+                    <a class="entry${safeCover ? ' entry--photo' : ''} rv" href="post.html?id=${esc(encodeURIComponent(post.id))}" data-post-id="${esc(post.id)}">
+                        <span class="entry-date">
+                            <span class="entry-day">${esc(when.dayMonth)}</span>
+                            <span class="entry-year">${esc(when.year)}</span>
+                        </span>
+                        <span class="entry-main">
+                            <span class="entry-title" role="heading" aria-level="3">${esc(post.title)}</span>
+                            ${post.excerpt ? `<span class="entry-text">${esc(post.excerpt)}</span>` : ''}
+                            <span class="entry-meta">
+                                <span>${esc(post.authorName || 'Kiwi Church')}</span>
+                                <span>${readingTime} min read</span>
+                                <span class="entry-cat"><i style="--cat: ${safeCatColor}"></i>${esc(cat.name)}</span>
+                                <span class="entry-more">Read More</span>
+                            </span>
+                        </span>
+                        ${safeCover ? `<span class="entry-photo"><img src="${esc(safeCover)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>` : ''}
+                    </a>
                 `;
-            }).join('');
+            }).join('') + '</div>';
         }
 
         // View post in modal
@@ -482,15 +498,11 @@ So if you've been away for a while, know this: you're still part of us. And when
             const modal = document.getElementById('post-modal');
             const content = document.getElementById('post-modal-content');
             if (!modal || !content) return;
+            const esc = KiwiSite.esc;
 
-            const date = new Date(post.publishedAt || post.date);
-            const formattedDate = date.toLocaleDateString('en-NZ', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
+            const when = formatPostDate(post);
             const readingTime = calculateReadingTime(post.content);
-            const cat = categories[post.category] || { name: post.category || 'Post', color: '#666' };
+            const cat = categories[post.category] || { name: post.category || 'Post' };
 
             // Convert content to HTML (handles both Quill HTML and legacy markdown)
             let htmlContent = post.content || '';
@@ -516,25 +528,19 @@ So if you've been away for a while, know this: you're still part of us. And when
             }
 
             const S2 = window.KCSanitize || { sanitizeHtml: function(){return''}, escapeText: function(s){return String(s||'')}, safeUrl: function(u){return ''} };
-            const safeTitle = S2.escapeText(post.title);
-            const safeAuthor = S2.escapeText(post.authorName || 'Kiwi Church');
-            const safeCatName = S2.escapeText(cat.name);
-            const safeCatColor = /^#[0-9a-fA-F]{3,8}$/.test(cat.color || '') ? cat.color : '#666';
             const safeBody = S2.sanitizeHtml(htmlContent);
             content.innerHTML = `
-                <article style="padding: 1rem;">
-                    <div style="margin-bottom: 1.5rem;">
-                        <span style="background: ${safeCatColor}; color: white; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; text-transform: uppercase;">${safeCatName}</span>
-                    </div>
-                    <h1 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-forest); margin: 0 0 1rem;">${safeTitle}</h1>
-                    <div style="display: flex; gap: 1rem; align-items: center; color: var(--color-text-light); font-size: 0.9375rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-cream-dark);">
-                        <span>${safeAuthor}</span>
-                        <span>&bull;</span>
-                        <span>${formattedDate}</span>
-                        <span>&bull;</span>
+                <article class="modal-body">
+                    <span class="post-cat">${esc(cat.name)}</span>
+                    <h2 class="modal-title" id="post-modal-title">${esc(post.title)}</h2>
+                    <p class="post-meta">
+                        <span>${esc(post.authorName || 'Kiwi Church')}</span>
+                        ${when.full ? `<span aria-hidden="true">&bull;</span>
+                        <span>${esc(when.full)}</span>` : ''}
+                        <span aria-hidden="true">&bull;</span>
                         <span>${readingTime} min read</span>
-                    </div>
-                    <div style="font-size: 1.0625rem; line-height: 1.8; color: var(--color-text);">
+                    </p>
+                    <div class="prose post-body">
                         ${safeBody}
                     </div>
                 </article>
@@ -544,7 +550,7 @@ So if you've been away for a while, know this: you're still part of us. And when
             document.body.style.overflow = 'hidden';
         };
 
-        // Close post modal
+        // Close post modal (the overlay and the close button call this; site.js handles Escape and focus)
         window.closePostModal = function() {
             const modal = document.getElementById('post-modal');
             if (modal) {
@@ -553,22 +559,18 @@ So if you've been away for a while, know this: you're still part of us. And when
             }
         };
 
-        // Close modal on backdrop click
-        document.addEventListener('click', function(e) {
-            if (e.target.classList.contains('modal-overlay')) {
-                window.closePostModal();
-            }
-        });
+        function init() {
+            document.getElementById('kete-search')?.addEventListener('input', window.filterPosts);
+            document.getElementById('category-filters')?.addEventListener('click', function(e) {
+                const chip = e.target.closest('[data-category]');
+                if (chip) window.setCategory(chip.getAttribute('data-category') || null);
+            });
+            loadFromFirebase();
+        }
 
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                window.closePostModal();
-            }
-        });
-
-        // Load on page ready
-        document.addEventListener('DOMContentLoaded', loadFromFirebase);
+        // Load on page ready (module scripts run after parsing, so the DOM may already be ready)
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
     </script>
 </body>
 </html>
