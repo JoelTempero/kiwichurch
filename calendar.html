@@ -14,7 +14,7 @@
     <link rel="canonical" href="https://kiwichurch.org.nz/calendar.html">
 
     <!-- Theme & App Meta -->
-    <meta name="theme-color" content="#1a3a2f">
+    <meta name="theme-color" content="#1c3d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Kiwi Church">
@@ -40,174 +40,165 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Preconnect & Fonts -->
+    <script>document.documentElement.classList.add('js')</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages/calendar.css">
 </head>
 <body>
-    <header class="header scrolled" id="header">
-        <div class="header-inner">
-            <a href="homepage.html" class="header-logo">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church Logo" id="header-logo-img">
-            </a>
+<div class="living">
+    <div class="trunk"></div>
 
-            <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
-                <a href="homepage.html" class="nav-link">Home</a>
-                <a href="communities.html" class="nav-link">Communities</a>
-                <a href="calendar.html" class="nav-link active">Calendar</a>
-                <a href="kete.html" class="nav-link">Kete</a>
-                <a href="resources.html" class="nav-link">Resources</a>
+    <header class="header" id="header">
+        <a href="homepage.html" class="wordmark">Kiwi Church</a>
 
-                <a href="/login" class="btn btn-primary" style="margin-left: 0.5rem;">Login</a>
-            </nav>
+        <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
+            <a href="homepage.html" class="nav-link">Home</a>
+            <a href="communities.html" class="nav-link">Communities</a>
+            <a href="calendar.html" class="nav-link">Calendar</a>
+            <a href="kete.html" class="nav-link">Kete</a>
+            <a href="resources.html" class="nav-link">Resources</a>
+            <a href="/login" class="nav-login">Login</a>
+        </nav>
 
-            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" aria-controls="mobile-nav" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
     </header>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <a href="homepage.html" class="mobile-nav-link">Home</a>
         <a href="communities.html" class="mobile-nav-link">Communities</a>
-        <a href="calendar.html" class="mobile-nav-link active">Calendar</a>
+        <a href="calendar.html" class="mobile-nav-link">Calendar</a>
         <a href="kete.html" class="mobile-nav-link">Kete</a>
         <a href="resources.html" class="mobile-nav-link">Resources</a>
         <a href="/login" class="mobile-nav-link">Login</a>
     </nav>
 
-    <!-- Main Content -->
     <main id="main">
-        <!-- Hero Section -->
-        <section class="page-hero" aria-labelledby="calendar-heading">
-            <div class="page-hero-content">
-                <h1 id="calendar-heading">Calendar</h1>
-                <p>See what's happening across our communities</p>
+        <!-- Page hero -->
+        <section class="limb limb--hero" aria-labelledby="calendar-heading">
+            <i class="limb-marker"></i>
+            <div class="board">
+                <h1 id="calendar-heading" class="display display--page">Calendar</h1>
+                <p class="display-sub">See what's happening across our communities</p>
             </div>
         </section>
 
-        <!-- Calendar Section -->
-        <section class="section" aria-labelledby="events-heading">
-            <div class="container reveal">
-                <h2 class="sr-only" id="events-heading">Monthly Calendar</h2>
+        <!-- Month -->
+        <section class="limb limb--sand limb--month" aria-labelledby="events-heading">
+            <i class="limb-marker"></i>
+            <div class="limb-label">By month</div>
+            <h2 class="sr-only" id="events-heading">Monthly Calendar</h2>
 
-                <!-- Calendar Widget -->
-                <div class="calendar-container" id="calendar">
-                    <div class="calendar-header">
-                        <h3 class="calendar-title" id="calendar-title">January 2024</h3>
-                        <div class="calendar-nav">
-                            <button class="calendar-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="15 18 9 12 15 6"></polyline>
-                                </svg>
-                            </button>
-                            <button class="calendar-nav-btn" onclick="changeMonth(1)" aria-label="Next month">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="calendar-grid" id="calendar-grid">
-                        <!-- Calendar days populated by JavaScript -->
-                    </div>
-                    <div class="day-events-panel" id="day-events-panel" style="display: none;">
-                        <div class="day-events-header">
-                            <h4 class="day-events-date" id="selected-date-title">Selected Date</h4>
-                        </div>
-                        <div id="day-events-list">
-                            <!-- Events for selected day -->
-                        </div>
+            <div class="board board--plain cal rv" id="calendar">
+                <div class="cal-head">
+                    <h3 class="cal-title" id="calendar-title" aria-live="polite">January 2024</h3>
+                    <div class="cal-nav">
+                        <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button type="button" class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Next month">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
                     </div>
                 </div>
+                <div class="cal-grid" id="calendar-grid">
+                    <!-- Calendar days populated by JavaScript -->
+                </div>
+            </div>
 
-                <!-- Upcoming Events List -->
-                <div style="margin-top: 3rem;">
-                    <h3 style="margin-bottom: 1.5rem;">Upcoming Events</h3>
-                    <div class="coming-up-grid" id="upcoming-events-list">
-                        <!-- Populated by JavaScript -->
-                    </div>
+            <div class="day-panel" id="day-events-panel" aria-live="polite" style="display: none;">
+                <h4 class="day-panel-title" id="selected-date-title">Selected Date</h4>
+                <div id="day-events-list">
+                    <!-- Events for selected day -->
                 </div>
             </div>
         </section>
 
+        <!-- Upcoming -->
+        <section class="limb limb--frond-end" aria-labelledby="upcoming-heading">
+            <i class="limb-marker"></i>
+            <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
+            <div class="limb-label">Coming up</div>
+            <div class="limb-body">
+                <h2 class="limb-title rv" id="upcoming-heading">Upcoming Events</h2>
+            </div>
+            <div class="limb-hang rv" id="upcoming-events-list">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
     </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <img src="KiwiChurch_Old_White.png" alt="Kiwi Church" class="footer-logo" width="150" height="150">
+            <p class="footer-tagline">A network of small group Christian communities in Christchurch, New Zealand.</p>
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-title">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="communities.html">Communities</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="kete.html">Kete</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">Connect</h2>
+                    <ul class="footer-links">
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="/login">Member Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h2 class="footer-title">Contact</h2>
+                    <p><strong>Darryl Tempero</strong>, Minister</p>
+                    <p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p>
+                    <p class="gap"><strong>Julie</strong></p>
+                    <p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p>
+                </div>
+                <div class="footer-form">
+                    <h2 class="footer-title">Send a Message</h2>
+                    <form id="contact-form">
+                        <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+                        <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+                        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <textarea name="message" placeholder="Your message" aria-label="Your message" rows="3" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2026 Kiwi Church. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
     <!-- Event Detail Modal -->
     <div class="modal-overlay" id="event-modal-overlay" onclick="closeEventModal()">
-        <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeEventModal()" aria-label="Close modal">&times;</button>
-            <div id="event-modal-content">
-                <!-- Event details populated by JavaScript -->
-            </div>
+            <div id="event-modal-content"></div>
         </div>
     </div>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church">
-                <p>A network of small group Christian communities in Christchurch, New Zealand.</p>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Explore</h4>
-                <ul class="footer-links">
-                    <li><a href="communities.html">About Us</a></li>
-                    <li><a href="communities.html">Communities</a></li>
-                    <li><a href="calendar.html">Calendar</a></li>
-                    <li><a href="kete.html">Kete</a></li>
-                </ul>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="resources.html">Resources</a></li>
-                    <li><a href="/login">Member Portal</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact-section">
-                <h4 class="footer-title">Contact</h4>
-                <div class="footer-contact">
-                    <p><strong>Darryl Tempero</strong>, Minister</p>
-                    <p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p>
-                    <p style="margin-top: 0.75rem;"><strong>Julie</strong></p>
-                    <p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p>
-                </div>
-            </div>
-            <div class="footer-form">
-                <h4>Send a Message</h4>
-                <form id="contact-form">
-                    <input type="text" name="name" placeholder="Your name" required>
-                    <input type="email" name="email" placeholder="Your email" required>
-                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-                    <textarea name="message" placeholder="Your message" rows="3" required></textarea>
-                    <button type="submit" class="btn btn-on-dark">Send</button>
-                </form>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Kiwi Church. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Toast Container -->
-    <div class="toast-container" id="toast-container" aria-live="polite"></div>
-
-    <!-- Firebase SDK for loading events -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js"></script>
-
-    <!-- Scripts -->
     <script src="js/main.js"></script>
+    <script src="js/site.js"></script>
     <script>
         // Calendar State
         let currentDate = new Date();
@@ -216,6 +207,14 @@
         // Events data - loaded from Firebase
         let events = [];
         let isLoadingEvents = true;
+
+        const esc = KiwiSite.esc;
+
+        // KiwiChurch.formatTime throws on a missing or malformed time
+        function safeTime(time) {
+            if (!time || typeof time !== 'string') return '';
+            try { return KiwiChurch.formatTime(time); } catch (e) { return ''; }
+        }
 
         // Fallback sample events (shown while loading or if Firebase fails)
         function generateFallbackEvents() {
@@ -303,14 +302,14 @@
             // Day headers
             const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
             days.forEach(day => {
-                html += `<div class="calendar-day-header">${day}</div>`;
+                html += `<div class="cal-dow" aria-hidden="true">${day}</div>`;
             });
 
             // Previous month padding
             const prevMonth = new Date(year, month, 0);
             for (let i = startPadding - 1; i >= 0; i--) {
                 const day = prevMonth.getDate() - i;
-                html += `<div class="calendar-day other-month"><span class="calendar-day-number">${day}</span></div>`;
+                html += `<div class="day day--other" aria-hidden="true"><span class="day-num">${day}</span></div>`;
             }
 
             // Current month days
@@ -322,39 +321,38 @@
                 const isToday = today.getFullYear() === year && today.getMonth() === month && today.getDate() === day;
                 const isSelected = selectedDate === dateStr;
 
-                let classes = 'calendar-day';
-                if (isToday) classes += ' today';
-                if (isSelected) classes += ' selected';
-                if (dayEvents.length > 0) classes += ' has-events';
+                let classes = 'day';
+                if (isToday) classes += ' day--today';
+                if (isSelected) classes += ' day--selected';
+                if (dayEvents.length > 0) classes += ' day--has';
 
-                // Show event titles with time and location
+                // Event titles with time (wide screens; the sage dot marks the day everywhere)
                 let eventInfo = '';
-                if (dayEvents.length > 0) {
-                    eventInfo = '<div class="calendar-day-events">';
-                    dayEvents.slice(0, 2).forEach(e => {
-                        eventInfo += `<div class="calendar-event-preview" title="${e.title} - ${KiwiChurch.formatTime(e.time)} @ ${e.location}">
-                            <span class="event-title">${e.title}</span>
-                            <span class="event-time">${KiwiChurch.formatTime(e.time)}</span>
-                        </div>`;
-                    });
-                    if (dayEvents.length > 2) {
-                        eventInfo += `<div class="calendar-event-more">+${dayEvents.length - 2} more</div>`;
-                    }
-                    eventInfo += '</div>';
+                dayEvents.slice(0, 2).forEach(e => {
+                    const time = safeTime(e.time);
+                    const tip = [e.title, time].filter(Boolean).join(' - ') + (e.location ? ' @ ' + e.location : '');
+                    eventInfo += `<span class="day-ev" title="${esc(tip)}"><b>${esc(e.title)}</b> ${esc(time)}</span>`;
+                });
+                if (dayEvents.length > 2) {
+                    eventInfo += `<span class="day-more">+${dayEvents.length - 2} more</span>`;
                 }
 
+                let label = new Date(year, month, day).toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long' });
+                if (isToday) label += ', today';
+                if (dayEvents.length > 0) label += `, ${dayEvents.length} ${dayEvents.length === 1 ? 'event' : 'events'}`;
+
                 html += `
-                    <div class="${classes}" onclick="selectDate('${dateStr}')" role="button" tabindex="0">
-                        <span class="calendar-day-number">${day}</span>
+                    <button type="button" class="${classes}" data-date="${dateStr}" aria-label="${esc(label)}" aria-pressed="${isSelected}"${isToday ? ' aria-current="date"' : ''}>
+                        <span class="day-num">${day}</span>
                         ${eventInfo}
-                    </div>
+                    </button>
                 `;
             }
 
             // Next month padding
             const remainingDays = 42 - (startPadding + lastDay.getDate());
             for (let day = 1; day <= remainingDays; day++) {
-                html += `<div class="calendar-day other-month"><span class="calendar-day-number">${day}</span></div>`;
+                html += `<div class="day day--other" aria-hidden="true"><span class="day-num">${day}</span></div>`;
             }
 
             grid.innerHTML = html;
@@ -368,9 +366,19 @@
         }
 
         function selectDate(dateStr) {
+            const grid = document.getElementById('calendar-grid');
+            const hadFocus = grid.contains(document.activeElement);
             selectedDate = dateStr;
             renderCalendar();
+            // the grid is rebuilt: hand focus back to the chosen day
+            if (hadFocus) focusDay(dateStr);
             showDayEvents(dateStr);
+        }
+
+        function focusDay(dateStr) {
+            const btn = document.querySelector(`#calendar-grid [data-date="${dateStr}"]`);
+            if (btn) btn.focus();
+            return !!btn;
         }
 
         function showDayEvents(dateStr) {
@@ -384,18 +392,16 @@
             const dayEvents = events.filter(e => e.date === dateStr);
 
             if (dayEvents.length === 0) {
-                list.innerHTML = '<p style="color: var(--color-text-light);">No events scheduled for this day.</p>';
+                list.innerHTML = '<p class="day-panel-none">No events scheduled for this day.</p>';
             } else {
-                list.innerHTML = dayEvents.map(e => `
-                    <div class="day-event-item" onclick="showEventDetail('${e.id}')" style="cursor: pointer;">
-                        <div>
-                            <strong>${e.title}</strong>
-                            <div style="font-size: 0.875rem; color: var(--color-text-light);">
-                                ${KiwiChurch.formatTime(e.time)} • ${e.location}
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
+                list.innerHTML = dayEvents.map(e => {
+                    const meta = [safeTime(e.time), e.location].filter(Boolean).map(esc).join(' &bull; ');
+                    return `
+                    <button type="button" class="day-item" data-event-id="${esc(e.id)}">
+                        <span class="day-item-name">${esc(e.title)}</span>
+                        ${meta ? `<span class="day-item-meta">${meta}</span>` : ''}
+                    </button>`;
+                }).join('');
             }
 
             panel.style.display = 'block';
@@ -408,42 +414,29 @@
             const date = new Date(event.date);
             const modal = document.getElementById('event-modal-overlay');
             const content = document.getElementById('event-modal-content');
+            const time = safeTime(event.time);
 
             content.innerHTML = `
-                <div style="padding: 1.5rem;">
-                    <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--color-forest); margin: 0 0 1rem;">${event.title}</h2>
-
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest)" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>${date.toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest)" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                            <span>${KiwiChurch.formatTime(event.time)}</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest)" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            <span>${event.location}</span>
-                        </div>
-                    </div>
-
-                    ${event.description ? `<p style="color: var(--color-text-light); line-height: 1.6; margin-bottom: 1.5rem;">${event.description}</p>` : ''}
-
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="/login" class="btn btn-primary">Log in to RSVP</a>
-                        <button class="btn btn-ghost" onclick="closeEventModal()">Close</button>
+                <div class="modal-body">
+                    <h2 class="modal-title" id="event-modal-title">${esc(event.title)}</h2>
+                    <ul class="modal-meta">
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>${esc(date.toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</span>
+                        </li>
+                        ${time ? `<li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <span>${esc(time)}</span>
+                        </li>` : ''}
+                        ${event.location ? `<li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>${esc(event.location)}</span>
+                        </li>` : ''}
+                    </ul>
+                    ${event.description ? `<p class="modal-desc">${esc(event.description)}</p>` : ''}
+                    <div class="modal-actions">
+                        <a href="/login" class="blade blade--terra">Log in to RSVP</a>
+                        <button type="button" class="btn-quiet" onclick="closeEventModal()">Close</button>
                     </div>
                 </div>
             `;
@@ -463,37 +456,29 @@
             const today = new Date().toISOString().split('T')[0];
             const upcoming = events.filter(e => e.date >= today).slice(0, 6);
 
+            if (upcoming.length === 0) {
+                container.innerHTML = '<p class="empty">Nothing on just now</p>';
+                return;
+            }
+
             container.innerHTML = upcoming.map(event => {
                 const date = new Date(event.date);
                 const day = date.getDate();
                 const month = date.toLocaleDateString('en-NZ', { month: 'short' });
+                const time = safeTime(event.time);
 
                 return `
-                    <article class="event-card" onclick="showEventDetail('${event.id}')" style="cursor: pointer;">
-                        <div class="event-date">
-                            <span class="event-date-day">${day}</span>
-                            <span class="event-date-month">${month}</span>
-                        </div>
-                        <div class="event-info">
-                            <h4>${event.title}</h4>
-                            <div class="event-meta">
-                                <span class="event-meta-item">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <polyline points="12 6 12 12 16 14"></polyline>
-                                    </svg>
-                                    ${KiwiChurch.formatTime(event.time)}
-                                </span>
-                                <span class="event-meta-item">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                        <circle cx="12" cy="10" r="3"></circle>
-                                    </svg>
-                                    ${event.location}
-                                </span>
-                            </div>
-                        </div>
-                    </article>
+                    <button type="button" class="blade up" data-event-id="${esc(event.id)}">
+                        <span class="up-date">
+                            <span class="up-day">${esc(day)}</span>
+                            <span class="up-month">${esc(month)}</span>
+                        </span>
+                        <span class="up-name">${esc(event.title)}</span>
+                        <span class="up-meta">
+                            ${time ? `<span class="up-time">${esc(time)}</span>` : ''}
+                            ${event.location ? `<span class="up-where">${esc(event.location)}</span>` : ''}
+                        </span>
+                    </button>
                 `;
             }).join('');
         }
@@ -504,9 +489,34 @@
             renderCalendar();
             renderUpcomingEvents();
 
+            const grid = document.getElementById('calendar-grid');
+            grid.addEventListener('click', function(e) {
+                const day = e.target.closest('[data-date]');
+                if (day) selectDate(day.getAttribute('data-date'));
+            });
+            // arrow keys walk the days of the month
+            grid.addEventListener('keydown', function(e) {
+                const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+                const day = e.target.closest('[data-date]');
+                if (!step || !day) return;
+                const parts = day.getAttribute('data-date').split('-').map(Number);
+                const next = new Date(parts[0], parts[1] - 1, parts[2] + step);
+                const nextStr = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+                if (focusDay(nextStr)) e.preventDefault();
+            });
+
+            const openFromList = function(e) {
+                const item = e.target.closest('[data-event-id]');
+                if (item) showEventDetail(item.getAttribute('data-event-id'));
+            };
+            document.getElementById('day-events-list').addEventListener('click', openFromList);
+            document.getElementById('upcoming-events-list').addEventListener('click', openFromList);
+
             // Then load real events from Firebase
-            if (typeof db !== 'undefined') {
-                loadEventsFromFirebase();
+            if (KiwiSite.hasDb()) {
+                loadEventsFromFirebase().then(function() {
+                    if (selectedDate) showDayEvents(selectedDate);
+                });
             }
         });
     </script>
