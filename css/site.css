@@ -174,7 +174,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
     padding: 26px var(--edge) 26px var(--col);
     font-weight: 500;
 }
-.wordmark { margin-right: auto; font-weight: 700; font-size: 1.3rem; color: var(--forest); }
+.wordmark { margin-right: auto; display: block; color: var(--forest); line-height: 0; }
+/* the Kiwi Church logo, tinted by the wordmark's colour (forest on light ground, ivory over photos) */
+.wordmark-logo {
+    display: block; width: 64px; aspect-ratio: 400 / 390; background: currentColor;
+    -webkit-mask: url('/Images/site/logo-mask.png') center / contain no-repeat;
+            mask: url('/Images/site/logo-mask.png') center / contain no-repeat;
+}
+@media (max-width: 900px) { .wordmark-logo { width: 48px; } }
 .nav-desktop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .nav-link { padding: 2px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
 .nav-link:hover { border-color: var(--terracotta); }
