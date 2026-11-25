@@ -38,6 +38,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages/home.css">
 
     <script type="application/ld+json">
     {
@@ -55,7 +56,7 @@
     </script>
 </head>
 <body>
-<div class="living">
+<div class="living living--open">
     <div class="trunk"></div>
 
     <header class="header" id="header">
@@ -90,23 +91,29 @@
 
     <main id="main">
         <!-- Hero -->
-        <section class="limb limb--hero" aria-labelledby="hero-heading">
+        <section class="limb limb--hero limb--photo hero-photo" style="--photo:url('/Images/HansonsLaneOpening-2131a.jpg')" aria-labelledby="hero-heading">
             <i class="limb-marker"></i>
-            <svg class="frond frond--top" data-unfurl="lead" viewBox="0 0 320 520" aria-hidden="true"></svg>
+            <div class="branch branch--hero" aria-hidden="true"><svg class="bush"><use href="/Images/site/bush.svg#branch-rise"/></svg></div>
             <div class="limb-body">
                 <h1 id="hero-heading" class="display"><span>Welcome</span> <span>to the</span> <span>Table</span></h1>
                 <p class="display-sub">Faith lived in community, around tables, sharing life together</p>
             </div>
             <a href="communities.html" class="blade blade--terra">Find a Community</a>
             <a href="calendar.html" class="blade">What's On</a>
-            <figure class="slot slot--bleed">
-                <img src="Images/HansonsLaneOpening-2131a.jpg" alt="Community gathering at Hansons Lane">
-            </figure>
+            <div class="ridge ridge--in" style="--from:transparent;--to:var(--sand)" aria-hidden="true">
+                <div class="trees" aria-hidden="true">
+                    <svg class="bush t1"><use href="/Images/site/bush.svg#cabbage-a"/></svg>
+                    <svg class="bush t2"><use href="/Images/site/bush.svg#cabbage-b"/></svg>
+                    <svg class="bush t3"><use href="/Images/site/bush.svg#cabbage-b"/></svg>
+                </div>
+            </div>
         </section>
 
         <!-- Intro -->
-        <section class="limb limb--aside" aria-labelledby="intro-heading">
+        <section class="limb limb--aside limb--intro" aria-labelledby="intro-heading">
             <i class="limb-marker"></i>
+            <svg class="bush fern-mark" aria-hidden="true"><use href="/Images/site/bush.svg#fern"/></svg>
+            <div class="branch branch--intro" aria-hidden="true"><svg class="bush"><use href="/Images/site/bush.svg#branch-reach"/></svg></div>
             <div class="limb-label">Who We Are</div>
             <h2 class="stems" id="intro-heading">
                 <span class="stems-lead rv">A desire for</span>
@@ -118,11 +125,10 @@
             <figure class="limb-aside rv"><img src="Images/site/bush-walk.webp" alt="Walking together on a bush track" loading="lazy"></figure>
         </section>
 
-        <div class="ridge" style="--from:var(--parchment);--to:var(--sand)" aria-hidden="true"></div>
-
         <!-- Calendar Widget -->
-        <section class="limb limb--sand limb--aside" aria-labelledby="calendar-heading">
+        <section class="limb limb--photo limb--events" style="--photo:url('/Images/site/under-the-trees.webp')" aria-labelledby="calendar-heading">
             <i class="limb-marker"></i>
+            <div class="ridge ridge--in ridge--top" style="--from:transparent;--to:var(--sand)" aria-hidden="true"></div>
             <div class="limb-label">What's On</div>
             <div class="limb-body">
                 <h2 class="limb-title rv" id="calendar-heading">Upcoming events</h2>
@@ -130,14 +136,19 @@
             <div class="limb-hang rv" id="home-upcoming-events">
             </div>
             <a href="calendar.html" class="blade blade--more">View Full Calendar</a>
-            <figure class="limb-aside rv"><img src="Images/site/under-the-trees.webp" alt="A gathering in the shade of big trees" loading="lazy"></figure>
+            <div class="ridge ridge--in" style="--from:transparent;--to:var(--parchment)" aria-hidden="true">
+                <div class="trees" aria-hidden="true">
+                    <svg class="bush t1" style="left:62%"><use href="/Images/site/bush.svg#cabbage-a"/></svg>
+                    <svg class="bush t2" style="left:70%"><use href="/Images/site/bush.svg#cabbage-b"/></svg>
+                    <svg class="bush t3" style="left:20%"><use href="/Images/site/bush.svg#cabbage-b"/></svg>
+                </div>
+            </div>
         </section>
 
-        <div class="ridge" style="--from:var(--sand);--to:var(--parchment)" aria-hidden="true"></div>
-
         <!-- Kete Preview -->
-        <section class="limb" aria-labelledby="kete-heading">
+        <section class="limb limb--kete" aria-labelledby="kete-heading">
             <i class="limb-marker"></i>
+            <div class="branch branch--kete" aria-hidden="true"><svg class="bush"><use href="/Images/site/bush.svg#branch-hang"/></svg></div>
             <div class="limb-label">From the Kete</div>
             <div class="limb-body">
                 <h2 class="limb-title rv" id="kete-heading">Stories, reflections &amp; resources</h2>
@@ -153,7 +164,8 @@
         <!-- CTA -->
         <section class="limb limb--frond-end limb--photo limb--photo-end" style="--photo:url('/Images/site/valley-group.webp')" aria-labelledby="cta-heading">
             <i class="limb-marker"></i>
-            <svg class="frond frond--bottom" data-unfurl viewBox="0 0 320 520" aria-hidden="true"></svg>
+            <div class="ridge ridge--in ridge--top" style="--from:transparent;--to:var(--parchment)" aria-hidden="true"></div>
+            <div class="branch branch--cta" aria-hidden="true"><svg class="bush"><use href="/Images/site/bush.svg#branch-rise"/></svg></div>
             <div class="limb-label">Join Us</div>
             <div class="limb-body">
                 <h2 class="limb-title limb-title--xl rv" id="cta-heading">There's a seat at the table for you</h2>
