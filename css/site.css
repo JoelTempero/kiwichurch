@@ -637,6 +637,133 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
     .modal { border-radius: 0 2.4rem 4px 0; }
 }
 
+/* ==========================================================================
+   OPEN LAYOUT (.living.living--open): no trunk line. Content sits in a centred column,
+   sections alternate plain ground and photo bands joined by hills, and bush/Kiwi symbols
+   from /Images/site/bush.svg sit on the plain ground. Rule: never put a symbol over a photo.
+   .living--hero = the page opens with a photo, so the header sits over it in ivory.
+   ========================================================================== */
+.living--open {
+    --post: max(var(--edge), calc((100vw - 1240px) / 2));
+    --pw: 0px;
+    --gap: 0px;
+    --col: var(--post);
+    --leaf: 1.5em 0 1.5em 0;
+    --aside-w: min(38vw, 500px);
+}
+.living--open .trunk, .living--open .limb-marker { display: none; }
+
+/* labels sit above the section heading instead of in a column left of the trunk */
+.living--open .limb-label {
+    position: static; width: auto; margin: 0 var(--edge) 1.1em var(--col); padding: 0;
+    text-align: left; font-size: .95rem; letter-spacing: .02em; color: var(--forest-light);
+}
+.living--open .limb--photo .limb-label { color: var(--sage-light); }
+
+/* "Who We Are" words: no twigs, a small leaf instead */
+.living--open .stem { padding-left: 1.15em; }
+.living--open .stem::before {
+    left: 0; top: calc(50% - .2em); width: .55em; height: .55em;
+    border: 0; border-radius: .55em 0 .55em 0; background: var(--sage);
+}
+
+/* ---------- header over the hero photo ---------- */
+.living--hero .header { position: absolute; top: 0; left: 0; right: 0; }
+.living--hero .wordmark, .living--hero .nav-link, .living--hero .mobile-menu-btn { color: var(--ivory); }
+.living--hero .nav-link.active, .living--hero .nav-link[aria-current="page"] { color: var(--ivory); border-color: var(--sage-light); }
+.living--hero .nav-login { background: var(--ivory); color: var(--forest); }
+.living--hero .nav-login:hover { background: var(--clay); }
+.living--hero .header :focus-visible { outline-color: var(--gold); }
+@media (max-width: 900px) {
+    .living--hero .header { position: fixed; }
+    .living--hero .header.scrolled { background: var(--forest); box-shadow: none; }
+    .living--hero .header:has([aria-expanded="true"]) .wordmark,
+    .living--hero .header:has([aria-expanded="true"]) .mobile-menu-btn { color: var(--forest); }
+    .living--hero .header:has([aria-expanded="true"]) { background: transparent; }
+    .living--hero .mobile-nav { background: var(--parchment); }
+    .living--hero .mobile-nav-link::before { display: none; }
+}
+
+/* ---------- hills that sit inside a section, over its photo ---------- */
+.living--open .ridge--in { position: absolute; left: 0; right: 0; bottom: -2px; z-index: 3; margin: 0; background: transparent; }
+.living--open .ridge--top { top: -2px; bottom: auto; transform: scaleY(-1); }
+
+/* ---------- thick koru branches ---------- */
+.bush { display: block; overflow: visible; pointer-events: none; }
+.bush use { transform-box: fill-box; }
+.branch { position: absolute; z-index: 2; pointer-events: none; transform-origin: 50% 100%; }
+.branch .bush { width: 100%; height: 100%; }
+
+/* silver fern, large and quiet, behind "Who We Are" */
+
+/* one gentle motion: branches sway a little */
+@media (prefers-reduced-motion: no-preference) {
+    .branch { animation: sway 9s ease-in-out infinite alternate; }
+}
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+
+/* empty states and boards no longer lean on a trunk */
+.living--open .empty { border-left: 1px solid var(--sage); }
+.living--open .board { padding-left: clamp(24px, 4vw, 56px); border-radius: clamp(40px, 6vw, 90px) 0 clamp(40px, 6vw, 90px) 0; }
+.living--open .limb > .board { margin-right: var(--post); }
+.living--open .filter-bar::before { display: none; }
+.living--open .limb > .slot { border: 0; border-radius: clamp(60px, 8vw, 130px) 0 clamp(60px, 8vw, 130px) 0; box-shadow: 0 30px 60px -30px rgba(15, 37, 30, .45); }
+
+/* inner-page hero: the board becomes a full-width photo under the header */
+.living--hero .limb--board { padding: 0; }
+.living--hero .limb--board > .board--photo {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: clamp(460px, 64vh, 700px); margin: 0;
+    padding: 140px var(--edge) clamp(110px, 12vw, 200px) var(--col);
+    border-radius: 0;
+    background: linear-gradient(90deg, rgba(15, 37, 30, .88) 0%, rgba(15, 37, 30, .6) 45%, rgba(15, 37, 30, .15) 100%),
+                linear-gradient(180deg, rgba(15, 37, 30, .55) 0%, rgba(15, 37, 30, 0) 30%),
+                var(--photo) center / cover no-repeat var(--forest-dark);
+}
+.living--hero .limb--board > .board--photo .display-sub { color: var(--clay); }
+
+/* pictures beside text: pulled in off the edge, leaf corners */
+.living--open .limb-aside {
+    right: var(--post); width: var(--aside-w);
+    border-radius: clamp(70px, 9vw, 140px) 0 clamp(70px, 9vw, 140px) 0;
+    box-shadow: 0 30px 60px -30px rgba(15, 37, 30, .45);
+    z-index: 2; max-height: 680px;
+}
+.living--open .limb--aside .limb-body, .living--open .limb--aside .limb-hang, .living--open .limb--aside .stems {
+    margin-right: calc(var(--aside-w) + var(--post) + clamp(24px, 4vw, 64px));
+}
+
+
+/* Kiwi symbols on plain ground (never over a photo). Usually a row standing on the hill at the
+   end of a section: <div class="kiwi-row [kiwi-row--right]" aria-hidden="true">
+   <svg class="kiwi" viewBox="(symbol's viewBox)" style="--w:120px"><use href="/Images/site/bush.svg#kea"/></svg></div>
+   Symbols: kea, bbq, cricket, mountain, cabbage-a, cabbage-b, fern, branch-rise/reach/hang. */
+.kiwi { position: relative; z-index: 1; display: block; flex: none; width: calc(var(--w, 140px) * var(--ks, 1)); height: auto; overflow: visible; pointer-events: none; color: var(--forest-light); --leaf: var(--sage); --ground: var(--parchment); }
+.limb--sand .kiwi, .living--open .limb--intro .kiwi { --ground: var(--sand); }
+.kiwi--sage { color: var(--sage); --leaf: var(--sage-light); }
+.footer .kiwi { color: var(--forest-light); --leaf: var(--forest-light); --ground: var(--forest); --accent: var(--forest-light); }
+.kiwi-row {
+    position: relative; z-index: 3; display: flex; align-items: flex-end; gap: clamp(14px, 2.6vw, 44px);
+    margin: clamp(48px, 7vw, 110px) var(--post) calc(-1 * var(--limb-pad) - clamp(14px, 2vw, 30px)) var(--col);
+    pointer-events: none;
+}
+.kiwi-row--right { justify-content: flex-end; }
+.footer .kiwi-row { justify-content: flex-end; margin: clamp(40px, 5vw, 70px) 0 0; }
+.footer .kiwi-row + .footer-bottom { margin-top: 0; padding-top: 14px; border-top: 1px solid var(--forest-light); }
+/* a kea perched beside the values */
+.kiwi--perch { position: absolute; right: var(--post); top: var(--limb-pad); }
+
+@media (max-width: 760px) {
+    .living--open .limb-aside { right: auto; width: auto; height: 260px; margin: 40px var(--edge) 0 var(--col); border-radius: 60px 0 60px 0; }
+    .living--open .limb--aside .limb-body, .living--open .limb--aside .limb-hang, .living--open .limb--aside .stems { margin-right: var(--edge); }
+    .living--open .limb--aside .limb-hang { margin-right: var(--edge); }
+    .living--hero .limb--board > .board--photo { min-height: 78svh; padding-top: 120px; }
+    .living--open { --ks: .62; }
+    .kiwi-row { margin-right: var(--edge); }
+    .kiwi--hide-m { display: none; }
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

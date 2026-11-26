@@ -80,3 +80,10 @@
     .gath--featured, .gath--featured.gath--photo { width: auto; margin-right: 14px; padding-right: 44px; }
     .gath-photo { margin-top: 16px; aspect-ratio: 16 / 9; }
 }
+
+/* ---------- open layout: no trunk, so no twigs; featured leaves get their own left padding ---------- */
+.living--open .gath::before { display: none; }
+.living--open .gath--featured {
+    padding-left: clamp(24px, 3vw, 44px);
+    border-radius: clamp(40px, 6vw, 90px) 0 clamp(40px, 6vw, 90px) 0;
+}
