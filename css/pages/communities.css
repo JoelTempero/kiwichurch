@@ -110,3 +110,36 @@
 @media (max-width: 760px) {
     .gath--icon, .gath--featured.gath--icon { grid-template-columns: 64px minmax(0, 1fr); width: auto; margin-right: var(--edge); padding: 18px 20px; }
 }
+
+/* ---------- About: a short statement, set large, close under the hero ---------- */
+.living--open .limb--about { padding-top: clamp(40px, 5vw, 80px); padding-bottom: 0; }
+.about-lead {
+    max-width: 30em; margin: 0;
+    font-size: clamp(1.45rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.3; letter-spacing: -.01em;
+    color: var(--forest);
+}
+.about-lead a { color: var(--forest-light); text-decoration: underline; text-decoration-color: var(--sage); text-underline-offset: .18em; text-decoration-thickness: 2px; }
+.about-lead a:hover { text-decoration-color: var(--terracotta); }
+
+/* ---------- the photo under the values sits centred in the column ---------- */
+.living--open .limb > .slot--bleed {
+    width: min(100% - 2 * var(--edge), 1000px); margin-left: auto; margin-right: auto;
+    border-radius: clamp(60px, 8vw, 130px) 0 clamp(60px, 8vw, 130px) 0;
+}
+
+/* ---------- Find a Community: two photos stacked down the right ---------- */
+.living--open .aside-stack {
+    display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px);
+    max-height: none; overflow: visible; background: none; box-shadow: none; border-radius: 0;
+}
+.aside-stack figure {
+    flex: 1 1 0; min-height: 0; max-height: 680px; margin: 0; overflow: hidden;
+    border-radius: clamp(70px, 9vw, 140px) 0 clamp(70px, 9vw, 140px) 0;
+    box-shadow: 0 30px 60px -30px rgba(15, 37, 30, .45); background: var(--sage-light);
+}
+.aside-stack img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) {
+    .living--open .aside-stack { height: auto; }
+    .aside-stack figure { height: 260px; flex: none; border-radius: 60px 0 60px 0; }
+    .aside-stack-extra { display: none; }
+}
