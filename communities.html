@@ -93,6 +93,15 @@
             <div class="ridge ridge--in" style="--from:transparent;--to:var(--parchment)" aria-hidden="true"></div>
         </section>
 
+        <!-- About -->
+        <section class="limb" aria-labelledby="about-heading">
+            <i class="limb-marker"></i>
+            <h2 class="limb-label" id="about-heading">About</h2>
+            <div class="limb-body">
+                <p class="desc rv">Kiwi Church is a congregation in the Presbyterian Church of Aotearoa New Zealand, <a href="https://www.presbyterian.org.nz" target="_blank" rel="noopener">www.presbyterian.org.nz</a> and led by a community of Elders, including the minister.</p>
+            </div>
+        </section>
+
         <!-- Values -->
         <section class="limb" aria-labelledby="values-heading">
             <i class="limb-marker"></i>
@@ -219,6 +228,38 @@
         // Fallback data (used if Firebase is unavailable)
         const fallbackGatherings = [
             {
+                id: 'geographical',
+                name: 'Geographical Communities',
+                description: 'There are a number of small communities which gather, most often monthly (some more often) and usually on Manaakitanga Sunday (1st Sunday of the month). Currently they are in the West (Kirwee/West Melton/Templeton/Rolleston), Prestons, East Christchurch, and Halswell.',
+                isPublic: true,
+                color: '#1a3a2f',
+                featured: true
+            },
+            {
+                id: 'gym-soul-friends',
+                name: 'Gym (Soul Friends)',
+                description: "2nd and 4th Tuesday evenings of each month. The Celts believed that one couldn’t grow in their faith on their own.",
+                isPublic: true,
+                color: '#7d9a87',
+                featured: false
+            },
+            {
+                id: 'girls-dessert',
+                name: 'Girls Dessert',
+                description: 'Bi monthly on the 2nd Tuesday of the month, 7.15pm at 75 Hansons Lane.',
+                isPublic: true,
+                color: '#d4a574',
+                featured: false
+            },
+            {
+                id: 'reel-life',
+                name: 'Reel Life',
+                description: 'For those who love movies, and also acknowledging God is in all things. We watch a movie together and reflect on what God might be showing us or saying to us in the movie.',
+                isPublic: true,
+                color: '#5a6b62',
+                featured: false
+            },
+            {
                 id: 'thin-place',
                 name: 'Thin Place',
                 description: 'Celtic spirituality, ancient prayers, shared silence. We explore faith through poetry, art, and reflection.',
@@ -226,7 +267,7 @@
                 location: 'Hansons Lane, Central Christchurch',
                 isPublic: true,
                 color: '#1a3a2f',
-                featured: true
+                featured: false
             },
             {
                 id: 'online-prayer',
@@ -236,7 +277,7 @@
                 location: 'Zoom (link provided on signup)',
                 isPublic: true,
                 color: '#7d9a87',
-                featured: true
+                featured: false
             },
             {
                 id: 'rito-shack',
@@ -246,16 +287,6 @@
                 location: 'Various locations',
                 isPublic: true,
                 color: '#d4a574',
-                featured: false
-            },
-            {
-                id: 'reel-life',
-                name: 'Reel Life',
-                description: 'We watch films and talk about what they stir up: moral questions, spiritual threads, the human stuff.',
-                rhythm: 'Monthly - Third Friday, 7:00pm',
-                location: 'Rotating homes',
-                isPublic: true,
-                color: '#5a6b62',
                 featured: false
             }
         ];
@@ -319,13 +350,13 @@
                         ${g.featured ? '<span class="tag gath-tag">Featured</span>' : ''}
                         ${g.rhythm ? `<p class="gath-rhythm">${esc(g.rhythm)}</p>` : ''}
                         ${g.description ? `<p class="gath-desc">${esc(g.description)}</p>` : ''}
-                        <p class="gath-where">
+                        ${g.location ? `<p class="gath-where">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                 <circle cx="12" cy="10" r="3"></circle>
                             </svg>
-                            <span>${esc(g.location || 'TBA')}</span>
-                        </p>
+                            <span>${esc(g.location)}</span>
+                        </p>` : ''}
                     </div>
                     ${photo}
                 </article>`;
