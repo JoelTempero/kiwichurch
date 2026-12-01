@@ -149,7 +149,7 @@
             <div class="limb-hang gatherings" id="gatherings-list" aria-live="polite">
                 <p class="loading">Loading gatherings</p>
             </div>
-            <figure class="limb-aside rv"><img src="Images/site/hansons-autumn.webp" alt="Hansons Lane in autumn" loading="lazy"></figure>
+            <figure class="limb-aside rv"><img src="Images/site/family-walk.webp" alt="Children walking a track through the tussock" loading="lazy"></figure>
             <div class="kiwi-row" aria-hidden="true"><svg class="kiwi" viewBox="0 0 300 310" style="--w:130px"><use href="/Images/site/bush.svg#cricket"/></svg><svg class="kiwi" viewBox="0 0 220 320" style="--w:110px"><use href="/Images/site/bush.svg#cabbage-a"/></svg></div>
         </section>
 
@@ -229,6 +229,7 @@
         const fallbackGatherings = [
             {
                 id: 'geographical',
+                icon: '/Images/site/communities/geographical.webp',
                 name: 'Geographical Communities',
                 description: 'There are a number of small communities which gather, most often monthly (some more often) and usually on Manaakitanga Sunday (1st Sunday of the month). Currently they are in the West (Kirwee/West Melton/Templeton/Rolleston), Prestons, East Christchurch, and Halswell.',
                 isPublic: true,
@@ -237,6 +238,7 @@
             },
             {
                 id: 'gym-soul-friends',
+                icon: '/Images/site/communities/gym.webp',
                 name: 'Gym (Soul Friends)',
                 description: "2nd and 4th Tuesday evenings of each month. The Celts believed that one couldn’t grow in their faith on their own.",
                 isPublic: true,
@@ -245,6 +247,7 @@
             },
             {
                 id: 'girls-dessert',
+                icon: '/Images/site/communities/girls-dessert.webp',
                 name: 'Girls Dessert',
                 description: 'Bi monthly on the 2nd Tuesday of the month, 7.15pm at 75 Hansons Lane.',
                 isPublic: true,
@@ -253,6 +256,7 @@
             },
             {
                 id: 'reel-life',
+                icon: '/Images/site/communities/reel-life.webp',
                 name: 'Reel Life',
                 description: 'For those who love movies, and also acknowledging God is in all things. We watch a movie together and reflect on what God might be showing us or saying to us in the movie.',
                 isPublic: true,
@@ -261,6 +265,7 @@
             },
             {
                 id: 'thin-place',
+                icon: '/Images/site/communities/thin-place.webp',
                 name: 'Thin Place',
                 description: 'Celtic spirituality, ancient prayers, shared silence. We explore faith through poetry, art, and reflection.',
                 rhythm: 'Fortnightly Wednesdays, 6:30pm',
@@ -271,6 +276,7 @@
             },
             {
                 id: 'online-prayer',
+                icon: '/Images/site/communities/online-prayer.webp',
                 name: 'Online Prayer',
                 description: 'Thirty minutes of guided prayer and silence on Zoom. A quiet start to the day with others.',
                 rhythm: 'Weekly - Tuesday & Thursday, 7:00am',
@@ -333,8 +339,13 @@
                 const photo = typeof g.imageUrl === 'string' && /^https?:\/\//i.test(g.imageUrl)
                     ? `<img class="gath-photo" src="${esc(g.imageUrl)}" alt="" loading="lazy" onerror="this.remove()">`
                     : '';
+                // Built-in communities carry a small round photo from our own /Images folder
+                const icon = typeof g.icon === 'string' && /^\/Images\//.test(g.icon)
+                    ? `<img class="gath-icon" src="${esc(g.icon)}" alt="" loading="lazy" onerror="this.remove()">`
+                    : '';
                 return `
-                <article class="gath${g.featured ? ' gath--featured' : ''}${photo ? ' gath--photo' : ''} rv" id="${esc(g.id)}">
+                <article class="gath${g.featured ? ' gath--featured' : ''}${photo ? ' gath--photo' : ''}${icon ? ' gath--icon' : ''} rv" id="${esc(g.id)}">
+                    ${icon}
                     <div class="gath-main">
                         <h3 class="gath-name">${esc(g.name)}</h3>
                         ${g.featured ? '<span class="tag gath-tag">Featured</span>' : ''}

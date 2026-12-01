@@ -51,3 +51,6 @@
 
 /* the Kete row stands at the very end of the parchment: the next band's hills sit over a photo, so nothing may cross into it */
 .living--open .limb--kete .kiwi-row { margin-bottom: calc(-1 * clamp(80px, 9vw, 140px) + 6px); }
+
+/* the intro paragraph under the "Who We Are" words needs air above it */
+.living--open .limb--intro .limb-body .desc { margin-top: clamp(20px, 2.4vw, 34px); margin-bottom: 0; }

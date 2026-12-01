@@ -66,3 +66,35 @@ a.res:focus-visible { outline-color: var(--gold); outline-offset: -5px; }
     .res { --ico: 32px; gap: 0 .8em; min-width: 0; width: calc(100% - 14px); padding-right: 2.6em; }
     .res-icon svg { width: 17px; height: 17px; }
 }
+
+/* ---------- light cards in a grid (replaces the long list of dark blades) ---------- */
+.res-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2vw, 26px);
+    margin-left: var(--col); margin-right: var(--edge);
+}
+.res-list[hidden] { display: none; }
+.res-list > .loading { grid-column: 1 / -1; }
+.res {
+    --ico: 46px;
+    display: flex; flex-direction: column; gap: 1em;
+    min-width: 0; max-width: none; margin: 0;
+    padding: clamp(20px, 2.2vw, 28px);
+    background: var(--ivory); color: var(--forest);
+    border-radius: clamp(26px, 3vw, 40px) 0 clamp(26px, 3vw, 40px) 0;
+    box-shadow: 0 14px 34px -24px rgba(15, 37, 30, .5);
+    transition: transform .2s, box-shadow .2s;
+}
+a.res:hover { transform: translateY(-3px); box-shadow: 0 20px 38px -22px rgba(15, 37, 30, .55); }
+.res-icon { margin-top: 0; }
+.res-main { display: flex; flex-direction: column; flex: 1; grid-column: auto; }
+.res-title { font-size: clamp(1.15rem, 1.5vw, 1.35rem); color: var(--forest); }
+.res-text { color: var(--bark, var(--forest-light)); }
+.res-meta { margin-top: auto; padding-top: 1em; }
+a.res:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+.res-limb .empty { padding-left: 0; }
+@media (max-width: 760px) {
+    .res-list { margin-left: var(--col); margin-right: var(--edge); }
+    .res { width: auto; padding: 20px; }
+}
+/* type pills: darker text so they read on the light card */
+.res .res-type { color: var(--forest-light); border-color: var(--sage); }

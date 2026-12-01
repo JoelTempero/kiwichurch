@@ -94,7 +94,7 @@
         </section>
 
         <!-- All resources: search, categories, list -->
-        <section class="limb limb--aside res-limb" aria-labelledby="all-resources-heading">
+        <section class="limb res-limb" aria-labelledby="all-resources-heading">
             <i class="limb-marker"></i>
             <div class="limb-label">Browse</div>
             <div class="limb-body">
@@ -119,7 +119,6 @@
             <div class="limb-hang">
                 <p class="empty" id="empty-state" role="status" hidden>No resources found matching your search.</p>
             </div>
-            <figure class="limb-aside rv"><img src="Images/site/track-work.webp" alt="A group climbing a stile onto the Hinewai track" loading="lazy"></figure>
             <div class="kiwi-row" aria-hidden="true"><svg class="kiwi" viewBox="0 0 220 320" style="--w:110px"><use href="/Images/site/bush.svg#cabbage-a"/></svg><svg class="kiwi" viewBox="0 0 280 300" style="--w:90px"><use href="/Images/site/bush.svg#kea"/></svg><svg class="kiwi" viewBox="0 0 160 340" style="--w:70px"><use href="/Images/site/bush.svg#cabbage-b"/></svg></div>
         </section>
 
@@ -466,9 +465,9 @@
                         </span>`;
 
                 return href
-                    ? `<a class="blade res rv" href="${esc(href)}"${isExternal ? ' target="_blank" rel="noopener"' : ''}>${inner}
+                    ? `<a class="res rv" href="${esc(href)}"${isExternal ? ' target="_blank" rel="noopener"' : ''}>${inner}
                     </a>`
-                    : `<div class="blade res rv">${inner}
+                    : `<div class="res rv">${inner}
                     </div>`;
             }).join('');
         }

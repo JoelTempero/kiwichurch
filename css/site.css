@@ -644,7 +644,10 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
    .living--hero = the page opens with a photo, so the header sits over it in ivory.
    ========================================================================== */
 .living--open {
-    --post: max(var(--edge), calc((100vw - 1240px) / 2));
+    /* one side margin used on both sides, so the column is truly centred at every width */
+    --side: max(clamp(18px, 6vw, 96px), calc((100vw - 1240px) / 2));
+    --post: var(--side);
+    --edge: var(--side);
     --pw: 0px;
     --gap: 0px;
     --col: var(--post);
