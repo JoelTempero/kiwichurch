@@ -17,6 +17,7 @@ const mainNavItems: NavItem[] = [
   { to: '/groups', label: 'Groups', icon: Users },
   { to: '/messages', label: 'Messages', icon: MessageCircle },
   { to: '/kete', label: 'Kete', icon: BookOpen },
+  { to: '/resources', label: 'Resources', icon: Library },
   { to: '/directory', label: 'Directory', icon: BookMarked }
 ]
 
@@ -79,17 +80,6 @@ export function DesktopSidebar() {
                 </NavLink>
               )
             })}
-            {isAdmin && (
-              <NavLink
-                to="/website-resources"
-                className={({ isActive }) =>
-                  `desktop-nav-item ${isActive ? 'active' : ''}`
-                }
-              >
-                <Library size={20} />
-                <span>Website Resources</span>
-              </NavLink>
-            )}
             {isAdmin && (
               <NavLink
                 to="/bug-reports"

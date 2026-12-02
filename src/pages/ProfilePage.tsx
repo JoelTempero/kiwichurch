@@ -317,17 +317,15 @@ export function ProfilePage() {
               <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
             </button>
           )}
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => navigate('/website-resources')}
-              className="flex items-center gap-3 w-full text-left px-1 py-3 border-b border-[#e0dbd2] hover:bg-cream/50 transition-colors"
-            >
-              <Library size={18} className="text-forest" aria-hidden="true" />
-              <span className="flex-1 text-text-primary text-sm font-medium">Website resources</span>
-              <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => navigate('/resources')}
+            className="flex items-center gap-3 w-full text-left px-1 py-3 border-b border-[#e0dbd2] hover:bg-cream/50 transition-colors"
+          >
+            <Library size={18} className="text-forest" aria-hidden="true" />
+            <span className="flex-1 text-text-primary text-sm font-medium">Resources</span>
+            <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
+          </button>
         </div>
       )}
 

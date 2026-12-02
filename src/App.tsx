@@ -26,6 +26,7 @@ const DirectMessagesPage = lazyWithRetry(() => import('@/pages/DirectMessagesPag
 const ConversationPage = lazyWithRetry(() => import('@/pages/ConversationPage').then(m => ({ default: m.ConversationPage })))
 const ModerationPage = lazyWithRetry(() => import('@/pages/ModerationPage').then(m => ({ default: m.ModerationPage })))
 const BugReportsPage = lazyWithRetry(() => import('@/pages/BugReportsPage').then(m => ({ default: m.BugReportsPage })))
+const ResourcesPage = lazyWithRetry(() => import('@/pages/ResourcesPage').then(m => ({ default: m.ResourcesPage })))
 const WebsiteResourcesPage = lazyWithRetry(() => import('@/pages/WebsiteResourcesPage').then(m => ({ default: m.WebsiteResourcesPage })))
 
 function PageLoader() {
@@ -77,6 +78,7 @@ function App() {
             <Route path="/messages/:conversationId" element={<ConversationPage />} />
             <Route path="/moderation" element={<ModerationPage />} />
             <Route path="/bug-reports" element={<BugReportsPage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/website-resources" element={<WebsiteResourcesPage />} />
           </Route>
 

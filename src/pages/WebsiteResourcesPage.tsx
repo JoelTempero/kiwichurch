@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import {
   useSiteResources,
@@ -27,7 +28,7 @@ import { STARTER_SITE_RESOURCES } from '@/utils/starterSiteResources'
 const field = 'w-full px-3 py-2 border border-[#e0dbd2] rounded-md text-sm bg-white focus:outline-none focus:border-forest'
 const label = 'block text-sm font-medium text-text-primary mb-1.5'
 
-// A link the website will actually render: http(s) or a same-site path. Mirrors safeHref in resources.html.
+// A link the Resources page will actually render: http(s) or a same-site path. Mirrors safeHref in ResourcesPage.
 function isUsableUrl(url: string) {
   const u = url.trim()
   if (!u || u === '#') return false
@@ -95,7 +96,7 @@ function ResourceForm({
     if (!form.title.trim()) return setError('Give it a title.')
     if (needsFile) return setError('Choose a file to upload, or paste a link to it.')
     if (!form.file && form.url.trim() && !isUsableUrl(form.url)) {
-      return setError('That link won\'t work on the website. Use a full address starting with https://')
+      return setError('That link won\'t work. Use a full address starting with https://')
     }
     try {
       let fileFields: Partial<SiteResourceInput> = {}
@@ -235,15 +236,15 @@ export function WebsiteResourcesPage() {
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-3">
           <Library size={24} className="text-forest" />
-          <h1 className="text-2xl font-display text-forest">Website Resources</h1>
+          <h1 className="text-2xl font-display text-forest">Manage Resources</h1>
         </div>
         <Button size="sm" variant="secondary" onClick={() => setEditing('new')}>
           <Plus size={16} aria-hidden="true" /> Add
         </Button>
       </div>
       <p className="text-sm text-text-light mb-6">
-        Everything here appears on the public{' '}
-        <a href="/resources.html" target="_blank" rel="noopener noreferrer" className="underline">Resources page</a>, in this order.
+        Everything here appears on the members’{' '}
+        <Link to="/resources" className="underline">Resources page</Link>, in this order. Only signed-in members can see it.
       </p>
 
       {isLoading ? (
@@ -254,7 +255,7 @@ export function WebsiteResourcesPage() {
         <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg p-6 text-center space-y-3">
           <p className="text-text-dark font-medium">No resources yet</p>
           <p className="text-sm text-text-light">
-            Until you add some, the website shows its built-in sample list. Start from that list so you can edit it, or add your own.
+            Start from the list the old public page had, so you can edit it, or add your own.
           </p>
           <div className="flex justify-center gap-2 flex-wrap">
             <Button
@@ -295,7 +296,7 @@ export function WebsiteResourcesPage() {
                   </p>
                   {broken ? (
                     <p className="flex items-center gap-1 text-xs text-terracotta-dark mt-1">
-                      <AlertTriangle size={13} aria-hidden="true" /> No working link: this shows on the website without a button.
+                      <AlertTriangle size={13} aria-hidden="true" /> No working link: this shows without a button.
                     </p>
                   ) : (
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-forest underline mt-1 max-w-full truncate">
@@ -340,7 +341,7 @@ export function WebsiteResourcesPage() {
           </div>
         }
       >
-        <p className="text-sm text-text-dark">“{deleting?.title}” will disappear from the website straight away.</p>
+        <p className="text-sm text-text-dark">“{deleting?.title}” will disappear from the Resources page straight away.</p>
       </Modal>
     </div>
   )

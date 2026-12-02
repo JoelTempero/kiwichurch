@@ -35,11 +35,6 @@
         "type": 301
       },
       {
-        "source": "/resources",
-        "destination": "/resources.html",
-        "type": 301
-      },
-      {
         "source": "/online-prayer",
         "destination": "/communities.html#online-prayer",
         "type": 301
@@ -52,6 +47,11 @@
       {
         "source": "/out-and-about",
         "destination": "/communities.html#outdoors-church",
+        "type": 301
+      },
+      {
+        "source": "/resources.html",
+        "destination": "/resources",
         "type": 301
       }
     ],
