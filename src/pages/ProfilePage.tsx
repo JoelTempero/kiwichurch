@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { Avatar, Button, Modal } from '@/components/common'
 import { useToast } from '@/components/common/Toast'
 import { storageService } from '@/services/firebase'
-import { Camera, Pencil, Lock, LogOut, Loader2, SlidersHorizontal, ExternalLink, ChevronRight, Bug } from 'lucide-react'
+import { Camera, Pencil, Lock, LogOut, Loader2, SlidersHorizontal, ExternalLink, ChevronRight, Bug, Library } from 'lucide-react'
 import { BugReportModal } from '@/components/common/BugReportModal'
 import {
   FamilySection,
@@ -314,6 +314,17 @@ export function ProfilePage() {
             >
               <Bug size={18} className="text-terracotta" aria-hidden="true" />
               <span className="flex-1 text-text-primary text-sm font-medium">Review bug reports</span>
+              <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
+            </button>
+          )}
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => navigate('/website-resources')}
+              className="flex items-center gap-3 w-full text-left px-1 py-3 border-b border-[#e0dbd2] hover:bg-cream/50 transition-colors"
+            >
+              <Library size={18} className="text-forest" aria-hidden="true" />
+              <span className="flex-1 text-text-primary text-sm font-medium">Website resources</span>
               <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
             </button>
           )}

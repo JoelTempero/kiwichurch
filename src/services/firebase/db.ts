@@ -8,6 +8,7 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  deleteField,
   increment,
   query,
   where,
@@ -22,8 +23,11 @@ import {
   type QueryConstraint,
 } from 'firebase/firestore'
 import { auth, db } from './config'
+import { makeSeriesId } from '@/utils/recurrence'
 import type {
   User,
+  EventRecurrence,
+  MonthlyBy,
   UserPreferences,
   UserProfile,
   PrivacySettings,
@@ -881,6 +885,91 @@ export const dbService = {
     }
 
     return snapshot.size
+  },
+
+  // Change how an event repeats, from `pivot` onwards. The pivot document is kept (its RSVPs stay)
+  // and becomes the first of a fresh series built from `dates`; the later events of its old series
+  // are deleted (their RSVPs go with them) and the new dates created. Earlier events of the old
+  // series are left alone, with their count trimmed to what's left of it. One date = stop repeating.
+  async reshapeEventSeries(
+    pivot: Event,
+    shared: Partial<Event>,
+    dates: string[],
+    rule: { recurrence: EventRecurrence; monthlyBy?: MonthlyBy },
+  ): Promise<number> {
+    const timestamp = serverTimestamp()
+    // Never trust the client's group flags: recompute from the group actually chosen
+    const gatheringId = shared.gatheringId ?? pivot.gatheringId
+    const gatheringsById = new Map<string, { isPublic: boolean }>()
+    if (gatheringId) {
+      const gathering = await this.getGathering(gatheringId)
+      if (gathering) gatheringsById.set(gatheringId, gathering)
+    }
+    const openToAllMembers = computeOpenToAllMembers(gatheringId, gatheringsById)
+    const {
+      id: _id, date: _date, seriesId: _sid, recurrenceIndex: _idx, recurrenceCount: _cnt,
+      recurrence: _rec, monthlyBy: _mb, rsvpYesCount: _rc, createdAt: _ca, updatedAt: _ua,
+      ...safe
+    } = shared
+    void _id; void _date; void _sid; void _idx; void _cnt; void _rec; void _mb; void _rc; void _ca; void _ua
+    const base = {
+      ...safe,
+      openToAllMembers,
+      isPublic: (safe.isPublic ?? pivot.isPublic) && openToAllMembers,
+    }
+
+    const batch = writeBatch(db)
+    if (pivot.seriesId) {
+      const siblings = await getDocs(query(collection(db, 'events'), where('seriesId', '==', pivot.seriesId)))
+      const others = siblings.docs.filter((d) => d.id !== pivot.id)
+      const later = others.filter((d) => (d.data().date as string) >= pivot.date)
+      const earlier = others.filter((d) => (d.data().date as string) < pivot.date)
+      later.forEach((d) => batch.delete(d.ref))
+      earlier.forEach((d) => batch.update(d.ref, { recurrenceCount: earlier.length, updatedAt: timestamp }))
+    }
+
+    const pivotRef = doc(db, 'events', pivot.id)
+    if (dates.length < 2 || rule.recurrence === 'none') {
+      batch.update(pivotRef, {
+        ...base,
+        date: dates[0] ?? pivot.date,
+        recurrence: 'none',
+        recurrenceCount: 1,
+        seriesId: deleteField(),
+        recurrenceIndex: deleteField(),
+        monthlyBy: deleteField(),
+        updatedAt: timestamp,
+      })
+    } else {
+      const seriesId = makeSeriesId()
+      const seriesRule = {
+        seriesId,
+        recurrence: rule.recurrence,
+        recurrenceCount: dates.length,
+        ...(rule.recurrence === 'monthly' ? { monthlyBy: rule.monthlyBy ?? 'date' } : {}),
+      }
+      batch.update(pivotRef, {
+        ...base,
+        ...seriesRule,
+        ...(rule.recurrence === 'monthly' ? {} : { monthlyBy: deleteField() }),
+        date: dates[0],
+        recurrenceIndex: 0,
+        updatedAt: timestamp,
+      })
+      for (let i = 1; i < dates.length; i++) {
+        batch.set(doc(collection(db, 'events')), {
+          ...base,
+          ...seriesRule,
+          createdBy: pivot.createdBy ?? safe.createdBy,
+          date: dates[i],
+          recurrenceIndex: i,
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        })
+      }
+    }
+    await batch.commit()
+    return dates.length
   },
 
   async notifyEventAttendees(eventId: string, event: Event, kind: 'updated' | 'cancelled'): Promise<void> {

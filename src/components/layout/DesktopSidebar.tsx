@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { Home, Calendar, Users, MessageCircle, BookOpen, Settings, BookMarked, SlidersHorizontal, Shield, ExternalLink, Bug } from 'lucide-react'
+import { Home, Calendar, Users, MessageCircle, BookOpen, Settings, BookMarked, SlidersHorizontal, Shield, ExternalLink, Bug, Library } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useUnreadMessageCount } from '@/hooks/useUnreadMessages'
 import { useNewBugReportCount } from '@/hooks/useBugReports'
@@ -79,6 +79,17 @@ export function DesktopSidebar() {
                 </NavLink>
               )
             })}
+            {isAdmin && (
+              <NavLink
+                to="/website-resources"
+                className={({ isActive }) =>
+                  `desktop-nav-item ${isActive ? 'active' : ''}`
+                }
+              >
+                <Library size={20} />
+                <span>Website Resources</span>
+              </NavLink>
+            )}
             {isAdmin && (
               <NavLink
                 to="/bug-reports"

@@ -14,7 +14,7 @@
     <link rel="canonical" href="https://kiwichurch.org.nz/resources.html">
 
     <!-- Theme & App Meta -->
-    <meta name="theme-color" content="#1a3a2f">
+    <meta name="theme-color" content="#1c3d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Kiwi Church">
@@ -24,7 +24,10 @@
     <meta property="og:url" content="https://kiwichurch.org.nz/resources.html">
     <meta property="og:title" content="Resources - Kiwi Church">
     <meta property="og:description" content="Access Kiwi Church resources including Zoom links, shared documents, and helpful tools.">
-    <meta property="og:image" content="https://kiwichurch.org.nz/images/og-image.jpg">
+    <meta property="og:image" content="https://kiwichurch.org.nz/Images/site/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kiwi Church gathered on the lawn at Hansons Lane">
     <meta property="og:locale" content="en_NZ">
     <meta property="og:site_name" content="Kiwi Church">
 
@@ -33,167 +36,44 @@
     <meta name="twitter:url" content="https://kiwichurch.org.nz/resources.html">
     <meta name="twitter:title" content="Resources - Kiwi Church">
     <meta name="twitter:description" content="Access Kiwi Church resources including Zoom links, shared documents, and helpful tools.">
-    <meta name="twitter:image" content="https://kiwichurch.org.nz/images/og-image.jpg">
+    <meta name="twitter:image" content="https://kiwichurch.org.nz/Images/site/og-image.jpg">
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Preconnect & Fonts -->
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
-
-    <style>
-        .resources-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        .resource-card {
-            background: var(--color-white);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            box-shadow: var(--shadow-sm);
-            transition: all var(--transition-base);
-        }
-        .resource-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-        .resource-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--color-sage-light);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-        }
-        .resource-icon svg {
-            width: 24px;
-            height: 24px;
-            color: var(--color-forest);
-        }
-        .resource-card h3 {
-            margin-bottom: 0.5rem;
-        }
-        .resource-card p {
-            color: var(--color-text-light);
-            font-size: 0.9375rem;
-            margin-bottom: 1rem;
-        }
-
-        /* Category Tabs */
-        .category-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            justify-content: center;
-        }
-        .category-tab {
-            padding: 0.625rem 1.25rem;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-full);
-            background: var(--color-white);
-            color: var(--color-text);
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all var(--transition-base);
-        }
-        .category-tab:hover {
-            border-color: var(--color-forest);
-            color: var(--color-forest);
-        }
-        .category-tab.active {
-            background: var(--color-forest);
-            border-color: var(--color-forest);
-            color: white;
-        }
-
-        /* Search Box */
-        .resource-search {
-            max-width: 500px;
-            margin: 0 auto 2rem;
-        }
-        .resource-search input {
-            width: 100%;
-            padding: 0.875rem 1.25rem;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-full);
-            font-size: 1rem;
-            transition: all var(--transition-base);
-        }
-        .resource-search input:focus {
-            outline: none;
-            border-color: var(--color-forest);
-            box-shadow: 0 0 0 3px rgba(26, 58, 47, 0.1);
-        }
-
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 3rem;
-            color: var(--color-text-light);
-        }
-        .empty-state svg {
-            width: 64px;
-            height: 64px;
-            opacity: 0.5;
-            margin-bottom: 1rem;
-        }
-
-        /* Resource Type Badge */
-        .resource-type {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.25rem 0.5rem;
-            border-radius: var(--radius-sm);
-            background: var(--color-sage-light);
-            color: var(--color-forest);
-            margin-bottom: 0.75rem;
-        }
-        .resource-type.external { background: #e8f4fd; color: #1e88e5; }
-        .resource-type.download { background: #fef3e8; color: #e65100; }
-        .resource-type.video { background: #fce4ec; color: #c2185b; }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages/resources.css">
 </head>
 <body>
-    <header class="header scrolled" id="header">
-        <div class="header-inner">
-            <a href="homepage.html" class="header-logo">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church Logo" id="header-logo-img">
-            </a>
+<div class="living living--open living--hero">
+    <div class="trunk"></div>
 
-            <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
-                <a href="homepage.html" class="nav-link">Home</a>
-                <a href="communities.html" class="nav-link">Communities</a>
-                <a href="calendar.html" class="nav-link">Calendar</a>
-                <a href="kete.html" class="nav-link">Kete</a>
-                <a href="resources.html" class="nav-link active">Resources</a>
+    <header class="header" id="header">
+        <a href="homepage.html" class="wordmark"><span class="wordmark-logo" aria-hidden="true"></span><span class="sr-only">Kiwi Church</span></a>
 
-                <a href="/login" class="btn btn-primary" style="margin-left: 0.5rem;">Login</a>
-            </nav>
+        <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
+            <a href="homepage.html" class="nav-link">Home</a>
+            <a href="communities.html" class="nav-link">Communities</a>
+            <a href="calendar.html" class="nav-link">Calendar</a>
+            <a href="kete.html" class="nav-link">Kete</a>
+            <a href="resources.html" class="nav-link">Resources</a>
+            <a href="/login" class="nav-login">Login</a>
+        </nav>
 
-            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" aria-controls="mobile-nav" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
     </header>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
@@ -201,117 +81,103 @@
         <a href="communities.html" class="mobile-nav-link">Communities</a>
         <a href="calendar.html" class="mobile-nav-link">Calendar</a>
         <a href="kete.html" class="mobile-nav-link">Kete</a>
-        <a href="resources.html" class="mobile-nav-link active">Resources</a>
+        <a href="resources.html" class="mobile-nav-link">Resources</a>
         <a href="/login" class="mobile-nav-link">Login</a>
     </nav>
 
-    <!-- Main Content -->
     <main id="main">
-        <!-- Hero Section -->
-        <section class="page-hero" aria-labelledby="resources-heading">
-            <div class="page-hero-content">
-                <h1 id="resources-heading">Resources</h1>
-                <p>Helpful links and documents for our community</p>
+        <!-- Page hero -->
+        <section class="limb limb--hero limb--board" aria-labelledby="resources-heading">
+            <i class="limb-marker"></i>
+            <div class="board board--photo" style="--photo:url('/Images/site/family-walk.webp')">
+                <h1 id="resources-heading" class="display display--page">Resources</h1>
+                <p class="display-sub">Helpful links and documents for our community</p>
             </div>
+            <div class="ridge ridge--in" style="--from:transparent;--to:var(--parchment)" aria-hidden="true"></div>
         </section>
 
-        <!-- All Resources Section -->
-        <section class="section section-muted section-compact-top" aria-labelledby="all-resources-heading">
-            <div class="container reveal">
-                <div class="section-header">
-                    <span class="section-label">Browse</span>
-                    <h2 class="section-title" id="all-resources-heading">All Resources</h2>
-                    <p class="section-desc">Find what you need to support your faith journey.</p>
-                </div>
-
-                <!-- Search -->
-                <div class="resource-search">
-                    <input type="text" id="resource-search-input" placeholder="Search resources..." oninput="filterResources()">
-                </div>
-
-                <!-- Category Tabs -->
-                <div class="category-tabs" id="category-tabs">
-                    <button class="category-tab active" data-category="all" onclick="setCategory('all')">All</button>
-                    <button class="category-tab" data-category="links" onclick="setCategory('links')">Quick Links</button>
-                    <button class="category-tab" data-category="reading" onclick="setCategory('reading')">Reading</button>
-                    <button class="category-tab" data-category="prayer" onclick="setCategory('prayer')">Prayer & Practice</button>
-                    <button class="category-tab" data-category="media" onclick="setCategory('media')">Media</button>
-                </div>
-
-                <!-- Resources Grid -->
-                <div class="resources-grid" id="resources-grid">
-                    <!-- Resources will be loaded dynamically -->
-                </div>
-
-                <!-- Empty State -->
-                <div class="empty-state" id="empty-state" style="display: none;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <p>No resources found matching your search.</p>
+        <!-- All resources: search, categories, list -->
+        <section class="limb res-limb" aria-labelledby="all-resources-heading">
+            <i class="limb-marker"></i>
+            <div class="limb-label">Browse</div>
+            <div class="limb-body">
+                <h2 class="limb-title rv" id="all-resources-heading">All Resources</h2>
+                <p class="desc rv">Find what you need to support your faith journey.</p>
+            </div>
+            <div class="limb-hang">
+                <div class="filter-bar">
+                    <input type="text" id="resource-search-input" class="field" placeholder="Search resources..." aria-label="Search resources" autocomplete="off">
+                    <div class="chips" id="category-tabs" role="group" aria-label="Filter by category">
+                        <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
+                        <button type="button" class="chip" data-category="links" aria-pressed="false">Quick Links</button>
+                        <button type="button" class="chip" data-category="reading" aria-pressed="false">Reading</button>
+                        <button type="button" class="chip" data-category="prayer" aria-pressed="false">Prayer &amp; Practice</button>
+                        <button type="button" class="chip" data-category="media" aria-pressed="false">Media</button>
+                    </div>
                 </div>
             </div>
+            <div class="limb-hang res-list" id="resources-grid">
+                <p class="loading">Loading resources</p>
+            </div>
+            <div class="limb-hang">
+                <p class="empty" id="empty-state" role="status" hidden>No resources found matching your search.</p>
+            </div>
+            <div class="kiwi-row" aria-hidden="true"><svg class="kiwi" viewBox="0 0 220 320" style="--w:110px"><use href="/Images/site/bush.svg#cabbage-a"/></svg><svg class="kiwi" viewBox="0 0 24 24" style="--w:90px"><use href="/Images/site/bush.svg#kea"/></svg><svg class="kiwi" viewBox="0 0 48 48" style="--w:60px"><use href="/Images/site/bush.svg#bird-b"/></svg><svg class="kiwi" viewBox="0 0 160 340" style="--w:70px"><use href="/Images/site/bush.svg#cabbage-b"/></svg></div>
         </section>
+
+        <div class="ridge" style="--from:var(--parchment);--to:var(--forest)" aria-hidden="true"></div>
     </main>
 
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church">
-                <p>A network of small group Christian communities in Christchurch, New Zealand.</p>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Explore</h4>
-                <ul class="footer-links">
-                    <li><a href="communities.html">About Us</a></li>
-                    <li><a href="communities.html">Communities</a></li>
-                    <li><a href="calendar.html">Calendar</a></li>
-                    <li><a href="kete.html">Kete</a></li>
-                </ul>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="resources.html">Resources</a></li>
-                    <li><a href="/login">Member Portal</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact-section">
-                <h4 class="footer-title">Contact</h4>
+        <div class="footer-inner">
+            <img src="KiwiChurch_Old_White.png" alt="Kiwi Church" class="footer-logo" width="150" height="150">
+            <p class="footer-tagline">A network of small group Christian communities in Christchurch, New Zealand.</p>
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-title">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="communities.html">Communities</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="kete.html">Kete</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">Connect</h2>
+                    <ul class="footer-links">
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="/login">Member Portal</a></li>
+                    </ul>
+                </div>
                 <div class="footer-contact">
+                    <h2 class="footer-title">Contact</h2>
                     <p><strong>Darryl Tempero</strong>, Minister</p>
                     <p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p>
-                    <p style="margin-top: 0.75rem;"><strong>Julie</strong></p>
+                    <p class="gap"><strong>Julie</strong></p>
                     <p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p>
                 </div>
+                <div class="footer-form">
+                    <h2 class="footer-title">Send a Message</h2>
+                    <form id="contact-form">
+                        <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+                        <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+                        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <textarea name="message" placeholder="Your message" aria-label="Your message" rows="3" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
             </div>
-            <div class="footer-form">
-                <h4>Send a Message</h4>
-                <form id="contact-form">
-                    <input type="text" name="name" placeholder="Your name" required>
-                    <input type="email" name="email" placeholder="Your email" required>
-                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-                    <textarea name="message" placeholder="Your message" rows="3" required></textarea>
-                    <button type="submit" class="btn btn-on-dark">Send</button>
-                </form>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Kiwi Church. All rights reserved.</p>
+            <div class="kiwi-row kiwi-row--footer" aria-hidden="true"><svg class="kiwi kiwi--range" viewBox="0 0 600 240"><use href="/Images/site/bush.svg#mountain"/></svg></div>
+            <p class="footer-bottom">&copy; 2026 Kiwi Church. All rights reserved.</p>
         </div>
     </footer>
+</div>
 
-    <!-- Toast Container -->
     <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
     <!-- Scripts -->
     <script src="js/main.js"></script>
+    <script src="js/site.js"></script>
     <script type="module">
-        // Firebase imports
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
-        import { getFirestore, collection, getDocs, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
-
         // Firebase config - must match portal's firebase-config.js
         const firebaseConfig = {
             apiKey: "AIzaSyDbGRbr1D2difpQWfxoZqPy58FmNrQ2HbA",
@@ -322,159 +188,44 @@
             appId: "1:295588695621:web:7320e07a05229564a45d2c"
         };
 
-        // Fallback resources data
-        const fallbackResources = [
-            {
-                id: '1',
-                title: 'Online Prayer Zoom',
-                description: 'Join our regular online prayer gatherings via Zoom.',
-                category: 'links',
-                type: 'link',
-                url: '#',
-                icon: 'arrow-right',
-                order: 1
-            },
-            {
-                id: '2',
-                title: 'Shared Calendar',
-                description: 'Subscribe to our community calendar in your preferred app.',
-                category: 'links',
-                type: 'link',
-                url: 'calendar.html',
-                icon: 'calendar',
-                order: 2
-            },
-            {
-                id: '3',
-                title: 'Shared Documents',
-                description: 'Access community documents, study guides, and resources.',
-                category: 'links',
-                type: 'link',
-                url: '#',
-                icon: 'document',
-                order: 3
-            },
-            {
-                id: '4',
-                title: 'Daily Lectionary',
-                description: 'Follow along with daily scripture readings from the lectionary.',
-                category: 'links',
-                type: 'external',
-                url: 'https://lectionary.library.vanderbilt.edu/',
-                icon: 'book',
-                order: 4
-            },
-            {
-                id: '5',
-                title: 'The Ruthless Elimination of Hurry',
-                description: 'John Mark Comer - On slowing down and practicing presence in a busy world.',
-                category: 'reading',
-                type: 'book',
-                author: 'John Mark Comer',
-                order: 5
-            },
-            {
-                id: '6',
-                title: 'Life Together',
-                description: 'Dietrich Bonhoeffer - A classic on Christian community and shared life.',
-                category: 'reading',
-                type: 'book',
-                author: 'Dietrich Bonhoeffer',
-                order: 6
-            },
-            {
-                id: '7',
-                title: 'The Celtic Way of Evangelism',
-                description: 'George Hunter III - Insights from Celtic Christianity for today.',
-                category: 'reading',
-                type: 'book',
-                author: 'George Hunter III',
-                order: 7
-            },
-            {
-                id: '8',
-                title: 'Simply Christian',
-                description: 'N.T. Wright - An accessible introduction to Christianity.',
-                category: 'reading',
-                type: 'book',
-                author: 'N.T. Wright',
-                order: 8
-            },
-            {
-                id: '9',
-                title: 'Daily Prayer Office',
-                description: 'A simple morning and evening prayer structure you can use at home.',
-                category: 'prayer',
-                type: 'download',
-                url: '#',
-                icon: 'clock',
-                order: 9
-            },
-            {
-                id: '10',
-                title: 'Lectio 365',
-                description: 'We recommend Lectio 365 and Pray As You Go for daily prayer.',
-                category: 'prayer',
-                type: 'external',
-                url: 'https://www.24-7prayer.com/resource/lectio-365/',
-                icon: 'bell',
-                order: 10
-            },
-            {
-                id: '11',
-                title: 'Examen Guide',
-                description: 'Learn the ancient practice of Ignatian Examen for daily reflection.',
-                category: 'prayer',
-                type: 'download',
-                url: '#',
-                icon: 'document',
-                order: 11
-            },
-            {
-                id: '12',
-                title: 'The Bible Project',
-                description: 'Excellent animated videos exploring the books and themes of the Bible.',
-                category: 'media',
-                type: 'video',
-                url: 'https://bibleproject.com/',
-                icon: 'video',
-                order: 12
-            },
-            {
-                id: '13',
-                title: 'Podcasts We Love',
-                description: 'A curated list of podcasts for spiritual growth and theological exploration.',
-                category: 'media',
-                type: 'link',
-                url: '#',
-                icon: 'headphones',
-                order: 13
-            }
-        ];
+        // Resources come only from the portal (Website Resources). No sample entries.
+        let loadState = 'loading'; // loading | ready | failed
 
         // State
-        let resources = fallbackResources;
+        let resources = [];
         let selectedCategory = 'all';
         let searchQuery = '';
 
-        // Initialize Firebase and load resources
+        // Own-key lookup: a Firestore value such as "constructor" must never match a built-in.
+        const own = (map, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(map, key);
+
+        // Load from Firebase. The SDK is imported inside the try so a blocked or offline CDN
+        // falls through to the fallback resources instead of stopping this whole script.
         async function loadFromFirebase() {
+            // A hung CDN or connection never rejects: show what we have after a few seconds.
+            // If Firebase answers later, the list is rendered again with the real resources.
+            const slowTimer = setTimeout(() => { loadState = 'failed'; renderResources(); }, 6000);
             try {
+                const [{ initializeApp }, { getFirestore, collection, getDocs, query, orderBy }] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js')
+                ]);
                 const app = initializeApp(firebaseConfig);
                 const db = getFirestore(app);
                 const resourcesRef = collection(db, 'resources');
                 const q = query(resourcesRef, orderBy('order', 'asc'));
                 const snapshot = await getDocs(q);
 
-                if (!snapshot.empty) {
-                    resources = snapshot.docs.map(doc => ({
-                        id: doc.id,
-                        ...doc.data()
-                    }));
-                }
+                resources = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+                loadState = 'ready';
             } catch (error) {
-                console.log('Using fallback resources data:', error.message);
+                console.log('Resources unavailable:', error && error.message);
+                loadState = 'failed';
             }
+            clearTimeout(slowTimer);
             renderResources();
         }
 
@@ -490,15 +241,16 @@
             'headphones': '<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>'
         };
 
-        // Get icon background color based on category
+        // Icon disc colour by category (palette tokens only). The category is only a key into
+        // this fixed map, so nothing from Firestore reaches the style attribute.
         function getIconBg(category) {
             const colors = {
-                'links': 'var(--color-sage-light)',
-                'reading': 'var(--color-gold-light, #fef9e8)',
-                'prayer': 'var(--color-terracotta-light)',
-                'media': '#e8f4fd'
+                'links': 'var(--sage-light)',
+                'reading': 'var(--gold)',
+                'prayer': 'var(--terracotta)',
+                'media': 'var(--sand)'
             };
-            return colors[category] || 'var(--color-sage-light)';
+            return own(colors, category) ? colors[category] : 'var(--sage-light)';
         }
 
         // Get type badge class
@@ -508,13 +260,29 @@
                 'download': 'download',
                 'video': 'video'
             };
-            return badges[type] || '';
+            return own(badges, type) ? badges[type] : '';
         }
+
+        // Only links that resolve to http(s) are rendered (same-site paths like calendar.html
+        // and # included). javascript:, data: and anything unparseable give no link at all.
+        function safeHref(url) {
+            if (typeof url !== 'string' || !url.trim()) return '';
+            try {
+                const parsed = new URL(url.trim(), window.location.href);
+                return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? url.trim() : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        const text = value => (value === null || value === undefined) ? '' : String(value);
 
         // Render resources
         function renderResources() {
             const grid = document.getElementById('resources-grid');
             const emptyState = document.getElementById('empty-state');
+            if (!grid || !emptyState) return;
+            const esc = KiwiSite.esc;
 
             // Filter resources
             let filtered = resources;
@@ -526,49 +294,64 @@
             if (searchQuery) {
                 const query = searchQuery.toLowerCase();
                 filtered = filtered.filter(r =>
-                    r.title.toLowerCase().includes(query) ||
-                    r.description.toLowerCase().includes(query) ||
-                    (r.author && r.author.toLowerCase().includes(query))
+                    text(r.title).toLowerCase().includes(query) ||
+                    text(r.description).toLowerCase().includes(query) ||
+                    (r.author && text(r.author).toLowerCase().includes(query))
                 );
             }
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                emptyState.style.display = 'block';
+                grid.hidden = true;
+                emptyState.textContent = resources.length > 0
+                    ? 'No resources found matching your search.'
+                    : loadState === 'loading'
+                        ? 'Loading resources…'
+                        : loadState === 'failed'
+                            ? 'Couldn’t load resources just now. Please try again soon.'
+                            : 'No resources listed just now.';
+                emptyState.hidden = false;
                 return;
             }
 
-            emptyState.style.display = 'none';
+            emptyState.hidden = true;
+            grid.hidden = false;
 
             grid.innerHTML = filtered.map(resource => {
-                const iconSvg = icons[resource.icon] || icons['document'];
+                const iconSvg = own(icons, resource.icon) ? icons[resource.icon] : icons['document'];
                 const iconBg = getIconBg(resource.category);
                 const typeBadge = getTypeBadge(resource.type);
-                const isExternal = resource.type === 'external' || (resource.url && resource.url.startsWith('http'));
+                const href = safeHref(resource.url);
+                const isExternal = resource.type === 'external' || /^http/i.test(href);
 
-                let actionButton = '';
-                if (resource.url) {
+                let action = '';
+                if (href) {
                     const buttonText = resource.type === 'download' ? 'Download' :
                                       resource.type === 'video' ? 'Watch' :
                                       resource.type === 'book' ? 'Learn More' : 'View';
-                    actionButton = `<a href="${resource.url}" ${isExternal ? 'target="_blank" rel="noopener"' : ''} class="btn btn-primary btn-sm">${buttonText}</a>`;
+                    action = `<span class="res-go">${buttonText}</span>`;
                 }
+                const badge = typeBadge && resource.type !== 'download' ? `<span class="tag res-type ${typeBadge}">${esc(resource.type)}</span>` : '';
 
-                return `
-                    <div class="resource-card">
-                        ${resource.icon ? `
-                        <div class="resource-icon" style="background: ${iconBg};">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                ${iconSvg}
-                            </svg>
-                        </div>
-                        ` : ''}
-                        ${typeBadge ? `<span class="resource-type ${typeBadge}">${resource.type}</span>` : ''}
-                        <h3>${resource.title}</h3>
-                        <p>${resource.description}</p>
-                        ${actionButton}
-                    </div>
-                `;
+                // No icon (books): no ring either. The icon column stays, so titles still line up.
+                const icon = resource.icon
+                    ? `<span class="res-icon" style="--ico-bg: ${iconBg}" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">${iconSvg}</svg>
+                        </span>`
+                    : '';
+                const inner = `
+                        ${icon}
+                        <span class="res-main">
+                            <span class="res-title" role="heading" aria-level="3">${esc(resource.title)}</span>
+                            <span class="res-text">${esc(resource.description)}</span>
+                            ${badge || action ? `<span class="res-meta">${badge}${action}</span>` : ''}
+                        </span>`;
+
+                return href
+                    ? `<a class="res rv" href="${esc(href)}"${isExternal ? ' target="_blank" rel="noopener"' : ''}>${inner}
+                    </a>`
+                    : `<div class="res rv">${inner}
+                    </div>`;
             }).join('');
         }
 
@@ -576,9 +359,8 @@
         window.setCategory = function(category) {
             selectedCategory = category;
 
-            // Update tab styling
-            document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.classList.toggle('active', tab.dataset.category === category);
+            document.querySelectorAll('#category-tabs .chip').forEach(tab => {
+                tab.setAttribute('aria-pressed', tab.dataset.category === category ? 'true' : 'false');
             });
 
             renderResources();
@@ -590,8 +372,19 @@
             renderResources();
         };
 
-        // Initialize
-        loadFromFirebase();
+        function init() {
+            document.getElementById('resource-search-input')?.addEventListener('input', window.filterResources);
+            document.getElementById('category-tabs')?.addEventListener('click', function(e) {
+                const chip = e.target.closest('[data-category]');
+                if (chip) window.setCategory(chip.getAttribute('data-category'));
+            });
+            renderResources();
+            loadFromFirebase();
+        }
+
+        // Module scripts run after parsing, so the DOM may already be ready
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
     </script>
 </body>
 </html>

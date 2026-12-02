@@ -51,6 +51,7 @@ export default defineConfig({
       targets: [
         { src: 'homepage.html', dest: '' },
         { src: 'communities.html', dest: '' },
+        { src: 'thin-place.html', dest: '' },
         { src: 'calendar.html', dest: '' },
         { src: 'kete.html', dest: '' },
         { src: 'resources.html', dest: '' },

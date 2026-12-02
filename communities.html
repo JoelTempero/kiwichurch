@@ -14,7 +14,7 @@
     <link rel="canonical" href="https://kiwichurch.org.nz/communities.html">
 
     <!-- Theme & App Meta -->
-    <meta name="theme-color" content="#1a3a2f">
+    <meta name="theme-color" content="#1c3d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Kiwi Church">
@@ -24,7 +24,10 @@
     <meta property="og:url" content="https://kiwichurch.org.nz/communities.html">
     <meta property="og:title" content="Communities & Gatherings - Kiwi Church">
     <meta property="og:description" content="Explore Kiwi Church communities and gatherings across Christchurch.">
-    <meta property="og:image" content="https://kiwichurch.org.nz/images/og-image.jpg">
+    <meta property="og:image" content="https://kiwichurch.org.nz/Images/site/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kiwi Church gathered on the lawn at Hansons Lane">
     <meta property="og:locale" content="en_NZ">
     <meta property="og:site_name" content="Kiwi Church">
 
@@ -33,217 +36,189 @@
     <meta name="twitter:url" content="https://kiwichurch.org.nz/communities.html">
     <meta name="twitter:title" content="Communities & Gatherings - Kiwi Church">
     <meta name="twitter:description" content="Explore Kiwi Church communities and gatherings across Christchurch.">
-    <meta name="twitter:image" content="https://kiwichurch.org.nz/images/og-image.jpg">
+    <meta name="twitter:image" content="https://kiwichurch.org.nz/Images/site/og-image.jpg">
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Preconnect & Fonts -->
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!(window.KiwiSite&&KiwiSite.ready))document.documentElement.classList.remove('js')},4000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages/communities.css">
 </head>
 <body>
-    <header class="header scrolled" id="header">
-        <div class="header-inner">
-            <a href="homepage.html" class="header-logo">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church Logo" id="header-logo-img">
-            </a>
+<div class="living living--open living--hero">
+    <div class="trunk"></div>
 
-            <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
-                <a href="homepage.html" class="nav-link">Home</a>
-                <a href="communities.html" class="nav-link active">Communities</a>
-                <a href="calendar.html" class="nav-link">Calendar</a>
-                <a href="kete.html" class="nav-link">Kete</a>
-                <a href="resources.html" class="nav-link">Resources</a>
+    <header class="header" id="header">
+        <a href="homepage.html" class="wordmark"><span class="wordmark-logo" aria-hidden="true"></span><span class="sr-only">Kiwi Church</span></a>
 
-                <a href="/login" class="btn btn-primary" style="margin-left: 0.5rem;">Login</a>
-            </nav>
+        <nav class="nav-desktop" id="nav-desktop" aria-label="Main navigation">
+            <a href="homepage.html" class="nav-link">Home</a>
+            <a href="communities.html" class="nav-link">Communities</a>
+            <a href="calendar.html" class="nav-link">Calendar</a>
+            <a href="kete.html" class="nav-link">Kete</a>
+            <a href="resources.html" class="nav-link">Resources</a>
+            <a href="/login" class="nav-login">Login</a>
+        </nav>
 
-            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" aria-controls="mobile-nav" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
     </header>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <a href="homepage.html" class="mobile-nav-link">Home</a>
-        <a href="communities.html" class="mobile-nav-link active">Communities</a>
+        <a href="communities.html" class="mobile-nav-link">Communities</a>
         <a href="calendar.html" class="mobile-nav-link">Calendar</a>
         <a href="kete.html" class="mobile-nav-link">Kete</a>
         <a href="resources.html" class="mobile-nav-link">Resources</a>
         <a href="/login" class="mobile-nav-link">Login</a>
     </nav>
 
-    <!-- Main Content -->
     <main id="main">
-        <section class="page-hero" aria-labelledby="communities-heading">
-            <div class="page-hero-content">
-                <h1 id="communities-heading">Communities & Gatherings</h1>
-                <p>Find your place around the table</p>
+        <!-- Page hero -->
+        <section class="limb limb--hero limb--board" aria-labelledby="communities-heading">
+            <i class="limb-marker"></i>
+            <div class="board board--photo" style="--photo:url('/Images/site/orchard-gathering.webp')">
+                <h1 id="communities-heading" class="display display--page">Communities &amp; Gatherings</h1>
+                <p class="display-sub">Find your place around the table</p>
+            </div>
+            <div class="ridge ridge--in" style="--from:transparent;--to:var(--parchment)" aria-hidden="true"></div>
+        </section>
+
+        <!-- About -->
+        <section class="limb limb--about" aria-labelledby="about-heading">
+            <i class="limb-marker"></i>
+            <h2 class="limb-label" id="about-heading">About</h2>
+            <div class="limb-body">
+                <p class="about-lead rv">There are all kinds of reasons why people do not find the usual expression of church an easy place to connect with, and we get that.</p>
+                <p class="about-lead rv">Our Christchurch church groups and communities enjoy various activities, outings and events together, and you may find one of them helpful to nurture your faith or begin your journey. We aim to keep relationships and hospitality at the centre of everything we do. Our intergenerational community encompasses all ages, sharing faith together.</p>
+                <p class="about-note rv">Kiwi Church is a congregation in the Presbyterian Church of Aotearoa New Zealand, <a href="https://www.presbyterian.org.nz" target="_blank" rel="noopener">www.presbyterian.org.nz</a> and led by a community of Elders, including the minister.</p>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="values-heading">
-            <div class="container">
-                <div class="values-grid reveal-stagger">
-                    <article class="value-card reveal">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </div>
-                        <h3>Authentic Community</h3>
-                        <p>We share struggles and joys. We walk through life together.</p>
-                    </article>
-                    <article class="value-card reveal">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                                <line x1="6" y1="1" x2="6" y2="4"></line>
-                                <line x1="10" y1="1" x2="10" y2="4"></line>
-                                <line x1="14" y1="1" x2="14" y2="4"></line>
-                            </svg>
-                        </div>
-                        <h3>Table Fellowship</h3>
-                        <p>Sharing meals as communion. Around the table, we remember Jesus and nourish each other.</p>
-                    </article>
-                    <article class="value-card reveal">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                            </svg>
-                        </div>
-                        <h3>Honest Questions</h3>
-                        <p>Doubt, hard questions, and wrestling with faith are welcome here.</p>
-                    </article>
-                    <article class="value-card reveal">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            </svg>
-                        </div>
-                        <h3>Safe Space</h3>
-                        <p>You can be yourself here. No performance required.</p>
-                    </article>
-                    <article class="value-card reveal">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                            </svg>
-                        </div>
-                        <h3>Living Faith</h3>
-                        <p>Faith that shapes Monday through Saturday, not just Sunday morning.</p>
-                    </article>
-                    <article class="value-card reveal">
-                        <div class="value-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                        </div>
-                        <h3>Generous Love</h3>
-                        <p>Open homes, shared resources, generous hearts.</p>
-                    </article>
-                </div>
+        <!-- Values -->
+        <section class="limb" aria-labelledby="values-heading">
+            <i class="limb-marker"></i>
+            <h2 class="limb-label" id="values-heading">Our values</h2>
+            <div class="limb-hang values">
+                <article class="value rv">
+                    <h3 class="blade">Authentic Community</h3>
+                    <p>We share struggles and joys. We walk through life together.</p>
+                </article>
+                <article class="value rv">
+                    <h3 class="blade">Table Fellowship</h3>
+                    <p>Sharing meals as communion. Around the table, we remember Jesus and nourish each other.</p>
+                </article>
+                <article class="value rv">
+                    <h3 class="blade">Honest Questions</h3>
+                    <p>Doubt, hard questions, and wrestling with faith are welcome here.</p>
+                </article>
+                <article class="value rv">
+                    <h3 class="blade">Safe Space</h3>
+                    <p>You can be yourself here. No performance required.</p>
+                </article>
+                <article class="value rv">
+                    <h3 class="blade">Living Faith</h3>
+                    <p>Faith that shapes Monday through Saturday, not just Sunday morning.</p>
+                </article>
+                <article class="value rv">
+                    <h3 class="blade">Generous Love</h3>
+                    <p>Open homes, shared resources, generous hearts.</p>
+                </article>
             </div>
+            <figure class="slot slot--bleed rv">
+                <img src="Images/site/track-work.webp" alt="A group climbing a stile onto the Hinewai track" loading="lazy">
+            </figure>
         </section>
 
-        <section class="section section-muted" aria-labelledby="gatherings-heading">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label">Gatherings</span>
-                    <h2 class="section-title" id="gatherings-heading">Find a Community</h2>
-                </div>
-                <div class="features-grid reveal-stagger" id="gatherings-list">
-                    <!-- Populated by JavaScript -->
-                </div>
+        <!-- Gatherings -->
+        <div class="ridge" style="--from:var(--parchment);--to:var(--sand)" aria-hidden="true"></div>
+        <section class="limb limb--sand limb--aside" aria-labelledby="gatherings-heading">
+            <i class="limb-marker"></i>
+            <div class="limb-label">Gatherings</div>
+            <div class="limb-body">
+                <h2 class="limb-title rv" id="gatherings-heading">Find a Community</h2>
             </div>
+            <div class="limb-hang gatherings" id="gatherings-list" aria-live="polite">
+                <p class="loading">Loading gatherings</p>
+            </div>
+            <div class="limb-aside aside-stack"><figure class="rv"><img src="Images/site/family-walk.webp" alt="Children walking a track through the tussock" loading="lazy"></figure><figure class="rv aside-stack-extra"><img src="Images/site/valley-group.webp" alt="A group gathered in a mountain valley" loading="lazy"></figure></div>
+            <div class="kiwi-row" aria-hidden="true"><svg class="kiwi" viewBox="0 0 24 24" style="--w:70px"><use href="/Images/site/bush.svg#bird"/></svg><svg class="kiwi" viewBox="0 0 52 24" style="--w:130px"><use href="/Images/site/bush.svg#cricket"/></svg><svg class="kiwi" viewBox="0 0 24 24" style="--w:64px"><use href="/Images/site/bush.svg#coffee"/></svg><svg class="kiwi" viewBox="0 0 220 320" style="--w:110px"><use href="/Images/site/bush.svg#cabbage-a"/></svg></div>
         </section>
 
-        <section class="section section-forest" aria-labelledby="connect-heading">
-            <div class="container-sm" style="text-align: center;">
-                <div class="reveal">
-                    <span class="section-label">Get Connected</span>
-                    <h2 id="connect-heading" style="color: var(--color-ivory);">Ready to visit?</h2>
-                    <p style="color: rgba(250, 248, 244, 0.7); margin-bottom: 2rem;">We'll point you to a community that fits.</p>
-                    <a href="mailto:hello@kiwichurch.org.nz" class="btn btn-on-dark">Get in Touch</a>
-                </div>
+        <!-- Connect -->
+        <div class="ridge" style="--from:var(--sand);--to:var(--parchment)" aria-hidden="true"></div>
+        <section class="limb limb--photo limb--photo-end" style="--photo:url('/Images/site/picnic-park.webp')" aria-labelledby="connect-heading">
+            <i class="limb-marker"></i>
+            <div class="limb-label">Get Connected</div>
+            <div class="limb-body">
+                <h2 class="limb-title limb-title--xl rv" id="connect-heading">Ready to visit?</h2>
+                <p class="desc rv">We'll point you to a community that fits.</p>
             </div>
+            <a href="mailto:hello@kiwichurch.org.nz" class="blade blade--terra">Get in Touch</a>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="KiwiChurch_Old_White_Shadow.png" alt="Kiwi Church">
-                <p>A network of small group Christian communities in Christchurch, New Zealand.</p>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Explore</h4>
-                <ul class="footer-links">
-                    <li><a href="communities.html">Communities</a></li>
-                    <li><a href="calendar.html">Calendar</a></li>
-                    <li><a href="kete.html">Kete</a></li>
-                </ul>
-            </div>
-            <div class="footer-nav">
-                <h4 class="footer-title">Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="resources.html">Resources</a></li>
-                    <li><a href="/login">Member Portal</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact-section">
-                <h4 class="footer-title">Contact</h4>
+        <div class="footer-inner">
+            <img src="KiwiChurch_Old_White.png" alt="Kiwi Church" class="footer-logo" width="150" height="150">
+            <p class="footer-tagline">A network of small group Christian communities in Christchurch, New Zealand.</p>
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-title">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="communities.html">Communities</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="kete.html">Kete</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">Connect</h2>
+                    <ul class="footer-links">
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="/login">Member Portal</a></li>
+                    </ul>
+                </div>
                 <div class="footer-contact">
+                    <h2 class="footer-title">Contact</h2>
                     <p><strong>Darryl Tempero</strong>, Minister</p>
                     <p><a href="mailto:d.tempero@xtra.co.nz">d.tempero@xtra.co.nz</a></p>
-                    <p style="margin-top: 0.75rem;"><strong>Julie</strong></p>
+                    <p class="gap"><strong>Julie</strong></p>
                     <p><a href="mailto:kiwichurchcomms@gmail.com">kiwichurchcomms@gmail.com</a></p>
                 </div>
+                <div class="footer-form">
+                    <h2 class="footer-title">Send a Message</h2>
+                    <form id="contact-form">
+                        <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+                        <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+                        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <textarea name="message" placeholder="Your message" aria-label="Your message" rows="3" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
             </div>
-            <div class="footer-form">
-                <h4>Send a Message</h4>
-                <form id="contact-form">
-                    <input type="text" name="name" placeholder="Your name" required>
-                    <input type="email" name="email" placeholder="Your email" required>
-                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-                    <textarea name="message" placeholder="Your message" rows="3" required></textarea>
-                    <button type="submit" class="btn btn-on-dark">Send</button>
-                </form>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Kiwi Church. All rights reserved.</p>
+            <div class="kiwi-row kiwi-row--footer" aria-hidden="true"><svg class="kiwi kiwi--range" viewBox="0 0 600 240"><use href="/Images/site/bush.svg#mountain"/></svg></div>
+            <p class="footer-bottom">&copy; 2026 Kiwi Church. All rights reserved.</p>
         </div>
     </footer>
+</div>
 
-    <!-- Toast Container -->
     <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-    <!-- Scripts -->
     <script src="js/main.js"></script>
-    <!-- Firebase SDK -->
+    <script src="js/site.js"></script>
     <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
-        import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
-
         // Firebase config - must match portal's firebase-config.js
         const firebaseConfig = {
             apiKey: "AIzaSyDbGRbr1D2difpQWfxoZqPy58FmNrQ2HbA",
@@ -254,55 +229,118 @@
             appId: "1:295588695621:web:7320e07a05229564a45d2c"
         };
 
-        // Fallback data (used if Firebase is unavailable)
+        // The communities shown on the website, in this order. (The public site can't read the portal's
+        // groups: Firestore only lets signed-in members read gatherings, so this list is the page.)
+        // description: one string per paragraph. rhythm: one string per line.
         const fallbackGatherings = [
             {
-                id: 'thin-place',
-                name: 'Thin Place',
-                description: 'Celtic spirituality, ancient prayers, shared silence. We explore faith through poetry, art, and reflection.',
-                rhythm: 'Fortnightly Wednesdays, 6:30pm',
-                location: 'Hansons Lane, Central Christchurch',
+                id: 'geographical',
+                icon: '/Images/site/communities/geographical.webp',
+                name: 'Geographical Communities',
+                description: ['There are a number of small communities which gather, most often monthly (some more often) and usually on Manaakitanga Sunday (1st Sunday of the month). Currently they are in the West (Kirwee/West Melton/Templeton/Rolleston), Prestons, East Christchurch, and Halswell.'],
                 isPublic: true,
-                color: '#1a3a2f',
+                featured: true
+            },
+            {
+                id: 'thin-place',
+                icon: '/Images/site/communities/thin-place.webp',
+                name: 'Thin Place',
+                rhythm: ['2nd & 4th Sunday of the month', '9.30am sung worship, 10am Thin Place'],
+                description: ['Thin Place is where we gather as church members to join in worship together. The Celts would describe a place in creation where God seemed really close – the barrier between heaven and earth as really ‘thin.’'],
+                location: '75 Hansons Lane',
+                link: { href: 'thin-place.html', label: 'More about Thin Place' },
+                isPublic: true,
                 featured: true
             },
             {
                 id: 'online-prayer',
+                icon: '/Images/site/communities/online-prayer.webp',
                 name: 'Online Prayer',
-                description: 'Thirty minutes of guided prayer and silence on Zoom. A quiet start to the day with others.',
-                rhythm: 'Weekly - Tuesday & Thursday, 7:00am',
-                location: 'Zoom (link provided on signup)',
-                isPublic: true,
-                color: '#7d9a87',
-                featured: true
+                rhythm: ['Wednesdays weekly, 12.15pm – 12.45pm', 'Thursdays weekly (during school term), 6.45am – 7.05am'],
+                description: ['Join us each week in the Zoom room, all welcome!'],
+                location: 'Zoom',
+                isPublic: true
             },
             {
-                id: 'rito-shack',
-                name: 'Rito Shack',
-                description: 'Art, music, and making things. Creativity as worship, craft as connection.',
-                rhythm: 'Monthly - First Saturday, 10:00am',
-                location: 'Various locations',
-                isPublic: true,
-                color: '#d4a574',
-                featured: false
+                id: 'gym-soul-friends',
+                icon: '/Images/site/communities/gym.webp',
+                name: 'Gym (Soul Friends)',
+                rhythm: ['Once a term on a Tuesday evening'],
+                description: [
+                    'The Celts believed that one couldn’t grow in their faith on their own.',
+                    'A soul friend (anamchara) helps another person in their journey, and in our case we do this in community.',
+                    'The image of a gym helps us be intentional about practicing spiritual exercise together, and growing our spiritual muscle, and our inner worlds.'
+                ],
+                isPublic: true
+            },
+            {
+                id: 'digging-deeper',
+                icon: '/Images/site/communities/digging-deeper.webp',
+                name: 'Digging Deeper',
+                rhythm: ['3rd Sunday', '9.30am Prayer, 10am God’s story (Scripture)'],
+                description: ['This is a time where we go deeper into God’s story, and explore ways to listen to Gods word, and comprehend it more fully.'],
+                isPublic: true
+            },
+            {
+                id: 'outdoors-church',
+                icon: '/Images/site/communities/outdoors-church.webp',
+                name: 'Outdoors Church',
+                rhythm: ['5th Sunday'],
+                description: [
+                    'A time to intentionally meet with God and each other outdoors.',
+                    'Many people say they feel closer to God outside, plus we want to grow in our relationship with the land.'
+                ],
+                isPublic: true
+            },
+            {
+                id: 'making-time',
+                icon: '/Images/site/communities/making-time.webp',
+                name: 'Making Time',
+                rhythm: ['4th Saturday of the month', 'Saturday mornings, 9am – 12pm'],
+                description: [
+                    'A time where we gather in a reflective space to create – anything.',
+                    'Photography, painting, drawing, writing, clothing.'
+                ],
+                isPublic: true
+            },
+            {
+                id: 'girls-dessert',
+                icon: '/Images/site/communities/girls-dessert.webp',
+                name: 'Girls Dessert',
+                description: ['Bi monthly on the 2nd Tuesday of the month, 7.15pm at Hansons Lane.'],
+                isPublic: true
             },
             {
                 id: 'reel-life',
+                icon: '/Images/site/communities/reel-life.webp',
                 name: 'Reel Life',
-                description: 'We watch films and talk about what they stir up: moral questions, spiritual threads, the human stuff.',
-                rhythm: 'Monthly - Third Friday, 7:00pm',
-                location: 'Rotating homes',
+                description: ['For those who love movies, and also acknowledging God is in all things. We watch a movie together and reflect on what God might be showing us or saying to us in the movie.'],
+                isPublic: true
+            },
+            {
+                id: 'beer-bbq-church',
+                icon: '/Images/site/communities/beer-bbq.webp',
+                name: 'Beer & BBQ Church',
+                badge: 'Taking a break at the moment',
+                description: ['Providing a place to offer hospitality, to experience the deeply spiritual act of eating together It also provides a safe and familiar social space for those exploring the idea of God and Christian Community, and for some is simply a community to belong to.'],
                 isPublic: true,
-                color: '#5a6b62',
-                featured: false
+                paused: true
             }
         ];
 
         let gatherings = fallbackGatherings;
 
-        // Try to load from Firebase
+        // Try to load from Firebase. The SDK is imported inside the try so a blocked or offline
+        // CDN falls through to the fallback data instead of stopping this whole script.
         async function loadFromFirebase() {
+            // A hung CDN or connection never rejects: show what we have after a few seconds.
+            // If Firebase answers later, the list is rendered again with the real gatherings.
+            const slowTimer = setTimeout(renderGatherings, 6000);
             try {
+                const [{ initializeApp }, { getFirestore, collection, getDocs }] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js')
+                ]);
                 const app = initializeApp(firebaseConfig);
                 const db = getFirestore(app);
                 const querySnapshot = await getDocs(collection(db, 'gatherings'));
@@ -315,14 +353,18 @@
                     gatherings = firebaseGatherings;
                 }
             } catch (error) {
-                console.log('Using fallback data:', error.message);
+                console.log('Using fallback data:', error && error.message);
             }
+            clearTimeout(slowTimer);
             renderGatherings();
         }
 
         function renderGatherings() {
             const container = document.getElementById('gatherings-list');
             if (!container) return;
+            const esc = KiwiSite.esc;
+            // Firestore gives strings; the list above gives arrays of lines
+            const lines = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
 
             // Only show public gatherings on the website
             const publicGatherings = gatherings.filter(g => g.isPublic === true);
@@ -330,33 +372,39 @@
             // Sort so featured communities appear first
             const sortedGatherings = [...publicGatherings].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
-            container.innerHTML = sortedGatherings.map(g => `
-                <article class="gathering-card ${g.featured ? 'featured' : ''}" id="${g.id}">
-                    ${g.featured ? '<span class="featured-badge">Featured</span>' : ''}
-                    <div class="gathering-card-header" style="background: ${g.imageUrl ? `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%), url('${g.imageUrl}') center/cover` : `linear-gradient(135deg, ${g.color} 0%, ${g.color}cc 100%)`};">
-                        <h3>${g.name}</h3>
-                    </div>
-                    <div class="gathering-card-body">
-                        <span class="gathering-card-rhythm">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
+            if (sortedGatherings.length === 0) {
+                container.innerHTML = '<p class="empty">No gatherings listed just now</p>';
+                return;
+            }
+
+            container.innerHTML = sortedGatherings.map(g => {
+                // Only http(s) images, as an <img> (never interpolated into CSS)
+                const photo = typeof g.imageUrl === 'string' && /^https?:\/\//i.test(g.imageUrl)
+                    ? `<img class="gath-photo" src="${esc(g.imageUrl)}" alt="" loading="lazy" onerror="this.remove()">`
+                    : '';
+                // Built-in communities carry a small round photo from our own /Images folder
+                const icon = typeof g.icon === 'string' && /^\/Images\//.test(g.icon)
+                    ? `<img class="gath-icon" src="${esc(g.icon)}" alt="" loading="lazy" onerror="this.remove()">`
+                    : '';
+                return `
+                <article class="gath${g.featured ? ' gath--featured' : ''}${g.paused ? ' gath--paused' : ''}${photo ? ' gath--photo' : ''}${icon ? ' gath--icon' : ''} rv" id="${esc(g.id)}">
+                    ${icon}
+                    <div class="gath-main">
+                        <h3 class="gath-name">${esc(g.name)}</h3>${g.badge ? `<span class="tag gath-tag">${esc(g.badge)}</span>` : ''}
+                        ${lines(g.rhythm).map(r => `<p class="gath-rhythm">${esc(r)}</p>`).join('')}
+                        ${lines(g.description).map(d => `<p class="gath-desc">${esc(d)}</p>`).join('')}
+                        ${g.location ? `<p class="gath-where">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
                             </svg>
-                            ${g.rhythm}
-                        </span>
-                        <p class="gathering-card-desc">${g.description}</p>
-                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-cream-dark);">
-                            <p style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: 0;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 4px;">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                                ${g.location || 'TBA'}
-                            </p>
-                        </div>
+                            <span>${esc(g.location)}</span>
+                        </p>` : ''}
+                        ${g.link && /^[a-z0-9-]+\.html$/.test(g.link.href) ? `<a class="gath-more" href="${esc(g.link.href)}">${esc(g.link.label)}</a>` : ''}
                     </div>
-                </article>
-            `).join('');
+                    ${photo}
+                </article>`;
+            }).join('');
         }
 
         // Load gatherings on page load

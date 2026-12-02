@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Resources (resources.html). Builds on css/site.css (tokens, trunk, limb,
+   blade, board, chip, field, filter-bar, tag, empty). Page-local only: the
+   list section and the resource blades.
+   ========================================================================== */
+
+/* ---------- the list section ---------- */
+.res-limb { padding-top: clamp(56px, 8vw, 120px); }
+.res-limb .limb-marker { top: clamp(72px, 10vw, 148px); }
+@media (min-width: 761px) { .res-limb .limb-label { top: clamp(64px, 9vw, 134px); } }
+.res-limb .desc { color: var(--bark); }
+/* the list is narrower than the page: the frond stands clear of it */
+@media (min-width: 761px) { .res-limb .frond--bottom { width: min(17vw, 230px); } }
+/* the empty state lines up with the heading and the search field */
+.res-limb .empty { padding-left: calc(var(--pw) + var(--gap)); }
+
+/* ---------- resource blades: leaves of different lengths down the trunk ---------- */
+.res-list { margin-top: clamp(28px, 4vw, 52px); margin-right: var(--edge); }
+.res-list[hidden] { display: none; }
+.res-list + .limb-hang { margin-top: clamp(28px, 4vw, 52px); }
+.res {
+    --ico: 38px;   /* icon column: items without an icon keep it empty so every title lines up */
+    display: grid; grid-template-columns: var(--ico) minmax(0, 1fr); align-items: start; gap: 0 1.1em;
+    min-width: min(100% - 14px, 27em); max-width: min(100% - 14px, 820px);
+    margin-bottom: 12px;
+    padding: 1em 3.8em 1.05em calc(var(--pw) + var(--gap));
+    font-weight: 400;
+}
+.res-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: var(--ico); height: var(--ico); margin-top: .1em; border-radius: 50%;
+    background: var(--ico-bg, transparent); color: var(--forest-dark);
+}
+.res-icon svg { display: block; }
+.res-main { display: block; min-width: 0; grid-column: 2; }
+.res-title {
+    display: block;
+    font-size: clamp(1.2rem, 2.1vw, 1.7rem); font-weight: 700; line-height: 1.12; letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+}
+.res-text {
+    display: block; max-width: 34em; margin-top: .45em;
+    font-size: 1rem; line-height: 1.45; color: var(--sage-light); overflow-wrap: anywhere;
+}
+.res-title:empty, .res-text:empty { display: none; }
+.res-title:empty + .res-text { margin-top: .35em; }
+.res-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.3em;
+    margin-top: .9em; font-size: .95rem; font-weight: 500;
+}
+/* the pill itself is .tag in site.css */
+.res-type { padding: .1em 1.3em .1em .6em; text-transform: capitalize; }
+.res-go { padding-bottom: 1px; border-bottom: 2px solid var(--sage); transition: border-color .2s; }
+a.res:hover .res-go, a.res:focus-visible .res-go { border-color: var(--terracotta); }
+a.res:focus-visible { outline-color: var(--gold); outline-offset: -5px; }
+
+/* ---------- tablet: the blades fill the width, so a smaller frond gets its own room below the list ---------- */
+@media (min-width: 761px) and (max-width: 1100px) {
+    .res-limb { padding-bottom: 21vw; }
+    .res-limb .frond--bottom { width: 12vw; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+    .res-list { margin-right: 0; }
+    .res { --ico: 32px; gap: 0 .8em; min-width: 0; width: calc(100% - 14px); padding-right: 2.6em; }
+    .res-icon svg { width: 17px; height: 17px; }
+}
+
+/* ---------- light cards in a grid (replaces the long list of dark blades) ---------- */
+.res-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2vw, 26px);
+    margin-left: var(--col); margin-right: var(--edge);
+}
+.res-list[hidden] { display: none; }
+.res-list > .loading { grid-column: 1 / -1; }
+.res {
+    --ico: 46px;
+    display: flex; flex-direction: column; gap: 1em;
+    min-width: 0; max-width: none; margin: 0;
+    padding: clamp(20px, 2.2vw, 28px);
+    background: var(--ivory); color: var(--forest);
+    border-radius: clamp(26px, 3vw, 40px) 0 clamp(26px, 3vw, 40px) 0;
+    box-shadow: 0 14px 34px -24px rgba(15, 37, 30, .5);
+    transition: transform .2s, box-shadow .2s;
+}
+a.res:hover { transform: translateY(-3px); box-shadow: 0 20px 38px -22px rgba(15, 37, 30, .55); }
+.res-icon { margin-top: 0; }
+.res-main { display: flex; flex-direction: column; flex: 1; grid-column: auto; }
+.res-title { font-size: clamp(1.15rem, 1.5vw, 1.35rem); color: var(--forest); }
+.res-text { color: var(--bark, var(--forest-light)); }
+.res-meta { margin-top: auto; padding-top: 1em; }
+a.res:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+.res-limb .empty { padding-left: 0; }
+@media (max-width: 760px) {
+    .res-list { margin-left: var(--col); margin-right: var(--edge); }
+    .res { width: auto; padding: 20px; }
+}
+/* type pills: darker text so they read on the light card */
+.res .res-type { color: var(--forest-light); border-color: var(--sage); }

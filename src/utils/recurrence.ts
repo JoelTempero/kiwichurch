@@ -1,4 +1,4 @@
-import type { EventRecurrence } from '@/types'
+import type { EventRecurrence, MonthlyBy } from '@/types'
 
 export interface RecurrenceLabel {
   value: EventRecurrence
@@ -10,12 +10,47 @@ export const RECURRENCE_OPTIONS: RecurrenceLabel[] = [
   { value: 'none', label: 'Does not repeat', description: 'A one-off event' },
   { value: 'weekly', label: 'Every week', description: 'Same day each week' },
   { value: 'fortnightly', label: 'Every 2 weeks', description: 'Same day every fortnight' },
-  { value: 'monthly', label: 'Every month', description: 'Same date each month' },
+  { value: 'monthly', label: 'Every month', description: 'Same date or weekday each month' },
 ]
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const ORDINALS = ['1st', '2nd', '3rd', '4th']
 
 export function recurrenceLabel(value?: EventRecurrence): string {
   const opt = RECURRENCE_OPTIONS.find((o) => o.value === value)
   return opt ? opt.label : 'Does not repeat'
+}
+
+// Short label for a series, e.g. "Every week", "Monthly on the 1st Sunday", "Monthly on day 7".
+// `date` is any occurrence's date: for weekday rules the weekday and week are read from it.
+export function describeRecurrence(value: EventRecurrence | undefined, monthlyBy: MonthlyBy | undefined, date: string): string {
+  if (value !== 'monthly') return recurrenceLabel(value)
+  const d = parseISODate(date)
+  if (!d) return recurrenceLabel(value)
+  if (monthlyBy === 'weekday') return `Monthly on the ${ORDINALS[weekOfMonth(d) - 1] ?? 'last'} ${WEEKDAYS[d.getDay()]}`
+  if (monthlyBy === 'lastWeekday') return `Monthly on the last ${WEEKDAYS[d.getDay()]}`
+  return `Monthly on day ${d.getDate()}`
+}
+
+export interface MonthlyOption {
+  value: MonthlyBy
+  label: string
+}
+
+// The ways a monthly series can follow from its first date. "1st/2nd/3rd/4th weekday" is offered
+// for days 1-28; "last weekday" when the date is in the final 7 days of its month.
+export function monthlyOptions(startDate: string): MonthlyOption[] {
+  const d = parseISODate(startDate)
+  if (!d) return [{ value: 'date', label: 'On the same date each month' }]
+  const day = d.getDate()
+  const weekday = WEEKDAYS[d.getDay()]
+  const opts: MonthlyOption[] = [{ value: 'date', label: `On day ${day} of each month` }]
+  const week = weekOfMonth(d)
+  if (week <= 4) opts.push({ value: 'weekday', label: `On the ${ORDINALS[week - 1]} ${weekday} of each month` })
+  if (day + 7 > daysInMonth(d.getFullYear(), d.getMonth())) {
+    opts.push({ value: 'lastWeekday', label: `On the last ${weekday} of each month` })
+  }
+  return opts
 }
 
 // Returns YYYY-MM-DD for each occurrence in the series, starting with `startDate`.
@@ -30,24 +65,53 @@ export function generateRecurrenceDates(
   startDate: string,
   recurrence: EventRecurrence,
   count: number,
+  monthlyBy: MonthlyBy = 'date',
 ): string[] {
   if (recurrence === 'none' || count < 2) return [startDate]
   const start = parseISODate(startDate)
   if (!start) return [startDate]
 
   const result: string[] = []
+  const week = weekOfMonth(start)
   for (let i = 0; i < count; i++) {
-    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate())
-    if (recurrence === 'weekly') {
-      d.setDate(d.getDate() + i * 7)
-    } else if (recurrence === 'fortnightly') {
-      d.setDate(d.getDate() + i * 14)
-    } else if (recurrence === 'monthly') {
-      d.setMonth(d.getMonth() + i)
+    if (recurrence === 'weekly' || recurrence === 'fortnightly') {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate())
+      d.setDate(d.getDate() + i * (recurrence === 'weekly' ? 7 : 14))
+      result.push(toISODate(d))
+      continue
     }
-    result.push(toISODate(d))
+    // monthly: work out the year and month first, then the day within it
+    const y = start.getFullYear() + Math.floor((start.getMonth() + i) / 12)
+    const m = (start.getMonth() + i) % 12
+    const last = daysInMonth(y, m)
+    let day: number
+    if (monthlyBy === 'weekday' && week <= 4) {
+      day = nthWeekday(y, m, start.getDay(), week)
+    } else if (monthlyBy === 'lastWeekday' || monthlyBy === 'weekday') {
+      // last <weekday> of the month: step back from the month's final day
+      const lastDow = new Date(y, m, last).getDay()
+      day = last - ((lastDow - start.getDay() + 7) % 7)
+    } else {
+      // same date; a month without it (e.g. 31st in April) uses its last day
+      day = Math.min(start.getDate(), last)
+    }
+    result.push(toISODate(new Date(y, m, day)))
   }
   return result
+}
+
+// Which occurrence of its weekday a date is within its month: 1 for days 1-7, 2 for 8-14, ...
+function weekOfMonth(d: Date): number {
+  return Math.ceil(d.getDate() / 7)
+}
+
+function nthWeekday(y: number, m: number, dow: number, n: number): number {
+  const firstDow = new Date(y, m, 1).getDay()
+  return 1 + ((dow - firstDow + 7) % 7) + (n - 1) * 7
+}
+
+function daysInMonth(y: number, m: number): number {
+  return new Date(y, m + 1, 0).getDate()
 }
 
 function parseISODate(s: string): Date | null {

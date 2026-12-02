@@ -1,6 +1,8 @@
 import type { Timestamp } from 'firebase/firestore'
 
 export type EventRecurrence = 'none' | 'weekly' | 'fortnightly' | 'monthly'
+// Monthly series only: same date each month, the nth weekday (e.g. 1st Sunday), or the last weekday.
+export type MonthlyBy = 'date' | 'weekday' | 'lastWeekday'
 
 export interface Event {
   id: string
@@ -24,6 +26,7 @@ export interface Event {
   // The original (first) event also stores the recurrence rule.
   seriesId?: string
   recurrence?: EventRecurrence
+  monthlyBy?: MonthlyBy
   recurrenceCount?: number // total occurrences in the series (incl. this one)
   recurrenceIndex?: number // 0-based index within the series
   createdAt: Timestamp | Date
