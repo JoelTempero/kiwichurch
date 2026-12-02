@@ -154,7 +154,7 @@ export function ProfilePage() {
       {/* Profile Info */}
       {!isEditing ? (
         <div className="mb-4">
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">About</p>
+          <p className="section-label mb-3">About</p>
           <div className="border-b border-[#e0dbd2] pb-4 mb-4">
             {user.bio ? (
               <p className="text-text-primary leading-relaxed">{user.bio}</p>
@@ -163,7 +163,7 @@ export function ProfilePage() {
             )}
           </div>
 
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Contact</p>
+          <p className="section-label mb-3">Contact</p>
           <div className="flex justify-between py-2 border-b border-[#e0dbd2]">
             <span className="text-text-light text-sm">Email</span>
             <span className="text-text-primary text-sm font-medium">{user.email}</span>
@@ -175,7 +175,7 @@ export function ProfilePage() {
             </div>
           )}
 
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3 mt-6">Account</p>
+          <p className="section-label mb-3 mt-6">Account</p>
           <div className="flex justify-between py-2 border-b border-[#e0dbd2]">
             <span className="text-text-light text-sm">Role</span>
             <span className="text-text-primary text-sm font-medium capitalize">{user.role}</span>
@@ -317,17 +317,15 @@ export function ProfilePage() {
               <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
             </button>
           )}
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => navigate('/website-resources')}
-              className="flex items-center gap-3 w-full text-left px-1 py-3 border-b border-[#e0dbd2] hover:bg-cream/50 transition-colors"
-            >
-              <Library size={18} className="text-forest" aria-hidden="true" />
-              <span className="flex-1 text-text-primary text-sm font-medium">Website resources</span>
-              <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => navigate('/resources')}
+            className="flex items-center gap-3 w-full text-left px-1 py-3 border-b border-[#e0dbd2] hover:bg-cream/50 transition-colors"
+          >
+            <Library size={18} className="text-forest" aria-hidden="true" />
+            <span className="flex-1 text-text-primary text-sm font-medium">Resources</span>
+            <ChevronRight size={16} className="text-text-light" aria-hidden="true" />
+          </button>
         </div>
       )}
 

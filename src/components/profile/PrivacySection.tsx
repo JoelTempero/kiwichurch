@@ -86,10 +86,10 @@ export function PrivacySection() {
 
   return (
     <section className="mb-6">
-      <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Privacy</p>
+      <p className="section-label mb-3">Privacy</p>
 
       {/* Directory listing — master discoverability switch. Off by default. */}
-      <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden mb-3">
+      <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden mb-3">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex-1 pr-3">
             <p id="privacy-listing-label" className="text-sm font-semibold text-text-primary m-0">
@@ -110,7 +110,7 @@ export function PrivacySection() {
       </div>
 
       {/* Master toggle */}
-      <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden">
+      <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex-1 pr-3">
             <p id="privacy-master-label" className="text-sm font-semibold text-text-primary m-0">

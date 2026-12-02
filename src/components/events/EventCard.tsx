@@ -50,7 +50,7 @@ export function EventCard({ event, onClick, rsvpStatus, compact = false }: Event
       role="button"
       tabIndex={0}
     >
-      <div className="flex-shrink-0 w-10 h-10 bg-forest rounded-lg flex flex-col items-center justify-center">
+      <div className="flex-shrink-0 w-10 h-10 bg-forest rounded-leaf flex flex-col items-center justify-center">
         <span className="text-[9px] uppercase text-cream leading-none">{month}</span>
         <span className="text-base font-semibold text-cream leading-tight">{day}</span>
       </div>

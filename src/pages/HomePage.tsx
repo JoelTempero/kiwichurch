@@ -271,17 +271,17 @@ export function HomePage() {
 
         {/* Community: Board + Files tabs, mirroring the GroupDetailPage pattern */}
         <section className="mt-6">
-          <span className="text-xs uppercase tracking-widest font-medium text-terracotta">
+          <span className="section-label">
             {COMMUNITY_GATHERING_NAME}
           </span>
-          <div className="mt-3 mb-4 flex border-b border-stone-200">
+          <div className="mt-3 mb-4 flex flex-wrap gap-2" role="tablist">
             <button
               type="button"
               onClick={() => handleTabChange('board')}
-              className={`px-4 py-2 text-base font-medium transition-colors ${
+              className={`rounded-leaf-sm border pl-4 pr-7 py-1.5 text-base font-medium transition-colors ${
                 activeTab === 'board'
-                  ? 'border-b-2 border-[#1a3a2f] text-[#1a3a2f]'
-                  : 'text-stone-500 hover:text-stone-700'
+                  ? 'bg-forest border-forest text-cream'
+                  : 'border-sage text-forest hover:border-forest'
               }`}
               aria-current={activeTab === 'board' ? 'page' : undefined}
             >
@@ -290,10 +290,10 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => handleTabChange('files')}
-              className={`px-4 py-2 text-base font-medium transition-colors ${
+              className={`rounded-leaf-sm border pl-4 pr-7 py-1.5 text-base font-medium transition-colors ${
                 activeTab === 'files'
-                  ? 'border-b-2 border-[#1a3a2f] text-[#1a3a2f]'
-                  : 'text-stone-500 hover:text-stone-700'
+                  ? 'bg-forest border-forest text-cream'
+                  : 'border-sage text-forest hover:border-forest'
               }`}
               aria-current={activeTab === 'files' ? 'page' : undefined}
             >
@@ -308,7 +308,7 @@ export function HomePage() {
             onSubmit={handleCreatePost}
             {...dropHandlers}
             className={cn(
-              'bg-[#faf8f4] border rounded-lg p-4 mb-4 transition-colors',
+              'bg-[#faf8f4] border rounded-leaf p-4 mb-4 transition-colors',
               isDraggingOver ? 'border-forest border-dashed bg-forest/5' : 'border-[#e0dbd2]'
             )}
           >
@@ -489,7 +489,7 @@ export function HomePage() {
         {/* Upcoming Events (church-wide; lives below the community tabs, full-width) */}
         <section className="mt-8">
             <div className="flex justify-between items-center mb-3">
-              <span className="text-xs uppercase tracking-widest font-medium text-terracotta">Upcoming Events</span>
+              <span className="section-label">Upcoming Events</span>
               <Link to="/events" className="text-sm text-sage font-medium no-underline hover:text-forest">See all →</Link>
             </div>
 
@@ -505,7 +505,7 @@ export function HomePage() {
             ) : (
               <FadeIn>
                 {featuredEvent && (
-                  <div className="bg-forest rounded-lg p-4 mb-2 cursor-pointer hover:bg-forest-light transition-colors">
+                  <div className="bg-forest rounded-leaf p-4 mb-2 cursor-pointer hover:bg-forest-light transition-colors">
                     <div className="text-xs uppercase tracking-widest text-gold mb-2 font-medium">Next Up</div>
                     <div className="font-semibold text-cream text-lg">{featuredEvent.title}</div>
                     <div className="text-sm text-cream/70 mt-1">
@@ -529,7 +529,7 @@ export function HomePage() {
         {/* Admin Quick Links */}
         {isAdminOrHost && (
           <section className="mt-8 mb-4">
-            <span className="text-xs uppercase tracking-widest font-medium text-terracotta">Admin</span>
+            <span className="section-label">Admin</span>
             <div className="mt-3 divide-y divide-[#e0dbd2]">
               <Link to="/hosting" className="flex items-center gap-3 py-3 px-2 text-text-primary no-underline hover:bg-cream/50 transition-colors">
                 <Settings size={18} className="text-text-light" />

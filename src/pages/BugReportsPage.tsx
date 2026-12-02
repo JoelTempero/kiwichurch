@@ -217,7 +217,7 @@ export function BugReportsPage() {
           message={activeTab === 'new' ? 'No new reports' : 'No reports found'}
         />
       ) : (
-        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
           {reports.map((report) => (
             <BugReportCard key={report.id} report={report} />
           ))}

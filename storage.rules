@@ -156,7 +156,7 @@ service firebase.storage {
     // SHARED RESOURCES
     // ============================================
     match /resources/{fileName} {
-      allow read: if true;
+      allow read: if isAuthenticated();
 
       allow write: if isAuthenticated() &&
         isAllowedType() &&

@@ -23,7 +23,7 @@ export class RouteErrorBoundary extends Component<{ children: ReactNode }, State
     const err = this.state.error
     return (
       <div className="min-h-screen flex items-start justify-center p-6 bg-cream">
-        <div className="max-w-2xl w-full bg-[#faf8f4] border border-[#e0dbd2] rounded-lg p-8">
+        <div className="max-w-2xl w-full bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf p-8">
           <h1 className="font-display text-2xl text-forest mb-2">Something went wrong loading this page</h1>
           <p className="text-text-primary mb-4">
             It looks like the app updated while you had it open. Refreshing should fix it.

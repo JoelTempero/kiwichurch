@@ -11,7 +11,10 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "Images/downloads/**",
+      "**/*.af",
+      "**/*~lock~"
     ],
     "redirects": [
       {
@@ -35,11 +38,6 @@
         "type": 301
       },
       {
-        "source": "/resources",
-        "destination": "/resources.html",
-        "type": 301
-      },
-      {
         "source": "/online-prayer",
         "destination": "/communities.html#online-prayer",
         "type": 301
@@ -52,6 +50,11 @@
       {
         "source": "/out-and-about",
         "destination": "/communities.html#outdoors-church",
+        "type": 301
+      },
+      {
+        "source": "/resources.html",
+        "destination": "/resources",
         "type": 301
       }
     ],
@@ -98,7 +101,7 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=31536000, immutable"
+            "value": "public, max-age=86400, stale-while-revalidate=604800"
           }
         ]
       },

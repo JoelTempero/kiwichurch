@@ -107,7 +107,7 @@ export function DirectMessagesPage() {
       </div>
 
       {showNewMessage && (
-        <div className="mb-6 bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden">
+        <div className="mb-6 bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden">
           <div className="flex items-center gap-3 px-4 py-3 border-b border-[#ebe6dc]">
             <Search size={18} className="text-text-light shrink-0" />
             <input
@@ -146,7 +146,7 @@ export function DirectMessagesPage() {
           message="Start a conversation with a church member"
         />
       ) : (
-        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
           {conversations.map((conversation) => {
             const other = getOtherParticipant(conversation)
             const unread = user ? isUnread(conversation, user.id) : false

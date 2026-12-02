@@ -54,7 +54,6 @@ export default defineConfig({
         { src: 'thin-place.html', dest: '' },
         { src: 'calendar.html', dest: '' },
         { src: 'kete.html', dest: '' },
-        { src: 'resources.html', dest: '' },
         { src: 'post.html', dest: '' },
         { src: 'portal.html', dest: '' },
         { src: 'css', dest: '' },

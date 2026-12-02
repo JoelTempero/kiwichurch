@@ -63,7 +63,7 @@ export function GallerySection() {
   return (
     <section className="mb-6">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs uppercase tracking-widest font-medium text-terracotta">Gallery</p>
+        <p className="section-label">Gallery</p>
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
@@ -84,7 +84,7 @@ export function GallerySection() {
       </div>
 
       {images.length === 0 ? (
-        <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-lg bg-[#faf8f4] text-text-light text-sm">
+        <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] text-text-light text-sm">
           <ImageIcon size={18} className="mt-0.5 shrink-0" />
           <span>Add up to {MAX_IMAGES} photos that say something about you — family, garden, dog, view from your window.</span>
         </div>

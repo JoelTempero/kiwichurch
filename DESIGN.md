@@ -1,5 +1,39 @@
 # DESIGN.md — Kiwi Church
 
+## 0. Current system: "Living" (2026-12) — overrides everything below where they disagree
+
+The public website was redesigned as **Living** (spec: `docs/superpowers/specs/2026-11-24-website-living-redesign-design.md`)
+and the member portal was reskinned to match it (2026-12-02). Sections 1–9 below describe the earlier
+serif design; keep them only for palette history and general tone. Where they conflict, this section wins.
+
+**Sources of truth:** website `css/site.css` (CLASS API documented at its top); portal `src/styles/living.css`
+(loaded last, unlayered) plus the tokens in `src/styles/app.css` (`@theme`).
+
+**Type.** One family: **Rubik** (400/500/600/700) everywhere, website and portal. Headings bold (700), tight
+tracking (-0.015 to -0.025em). No serif. Section labels are sentence case, 600, forest-light (`.section-label`
+in the portal, `.limb-label` on the website) — no tiny uppercase letterspaced labels.
+
+**Palette.** Forest `#1c3d31` · forest-dark `#0f251e` · forest-light `#2d5a4a` · parchment `#f5f1eb` (page ground)
+· ivory `#faf8f4` (cards) · sand `#ebe6dc` · clay `#e0dbd2` (borders) · sage `#7d9a87` · sage-light `#a8c4b0`
+· terracotta `#c17f59` · gold `#d4a574` · bark `#2c3530` (body text). **Text on terracotta is forest-dark,
+never white** (white fails AA). Terracotta is not a text colour on light grounds.
+
+**The leaf.** The signature shape. Controls (buttons, chips, tabs, nav items) round ONE corner, top-right:
+`border-radius: 0 1.6em 0 0 / 0 100% 0 0` (`rounded-leaf-sm` in the portal, `var(--leaf)` / `.blade` / `.chip`
+on the website). Cards round TWO opposite corners, top-left and bottom-right (`rounded-leaf` = `1.4rem 0 1.4rem 0`
+in the portal; `.kcard` / `.gath--icon` on the website). Form inputs keep soft uniform corners.
+
+**Portal chrome.** Desktop sidebar is forest with ivory text; the current page is a parchment leaf jutting out
+of it. Mobile bottom bar is forest; the current tab is marked by a small gold leaf. Top bar is parchment with a
+bold forest title. Primary button: terracotta with forest-dark text; secondary: forest with ivory text.
+
+**Website layout (not used in the portal).** The ponga trunk down the left, sections as `.limb`s with a
+label + marker, forest `.blade`s, photo bands, koru fronds. The portal deliberately does NOT copy this: it is
+an everyday tool and keeps a plain app layout.
+
+**Rules that still hold.** No graphics (bush art, birds, icons) over photographs — only on plain ground.
+Real photography of the community. Warm neutrals, no cool greys. WCAG AA contrast.
+
 ## 1. Visual Theme & Atmosphere
 
 Warm, intimate, and unhurried — like being invited into someone's living room for a meal. The site reads as a literary invitation, not a church brochure. Drawing structural discipline from Claude/Anthropic (parchment canvas, warm neutrals, editorial pacing, serif-driven hierarchy) and photography-forward warmth from Airbnb (tactile cards, generous radius, immersive imagery).

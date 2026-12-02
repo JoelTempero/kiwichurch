@@ -389,14 +389,14 @@ export function HostingPage() {
               {groupedByMonth.map(([month, list]) => (
                 <div key={month}>
                   <p className="text-xs uppercase tracking-widest font-medium text-text-light mb-2">{month}</p>
-                  <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+                  <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
                     {list.map(renderEventRow)}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+            <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
               {filteredEvents.map(renderEventRow)}
             </div>
           )}
@@ -427,7 +427,7 @@ export function HostingPage() {
               }
             />
           ) : (
-            <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+            <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
               {groups.map((group: Gathering) => (
                 <div key={group.id} className="flex items-center gap-4 p-4">
                   <div className="flex-1 min-w-0">

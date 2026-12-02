@@ -60,7 +60,7 @@ export default function GroupResourceItem({ resource, canEdit, canDelete, onEdit
               href={isLink ? resource.url : resource.fileURL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#1a3a2f] hover:underline"
+              className="font-medium text-forest hover:underline"
             >
               {resource.title}
             </a>

@@ -352,7 +352,8 @@ service cloud.firestore {
     }
 
     match /resources/{resourceId} {
-      allow read: if true;
+      // Members-only: the Resources page lives in the portal
+      allow read: if isAuthenticated() && isActive();
       allow create, update: if isAdmin() && isActive() && isValidSiteResource();
       allow delete: if isAdmin() && isActive();
     }

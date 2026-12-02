@@ -31,18 +31,18 @@ export default function ResourceLinkModal({ isOpen, onClose, onSubmit, isLoading
     <Modal isOpen={isOpen} onClose={handleClose} title="Add Link">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." required
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         {error && <p className="text-sm text-red-600">{error}</p>}
         <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (optional — defaults to URL)"
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description (optional)" rows={2}
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         <input type="text" value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="Tags (comma-separated, e.g. worship, video)"
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         <div className="flex justify-end gap-2">
           <button type="button" onClick={handleClose} className="rounded-lg px-4 py-2 text-sm text-stone-600 hover:bg-stone-100">Cancel</button>
           <button type="submit" disabled={isLoading}
-            className="rounded-lg bg-[#1a3a2f] px-4 py-2 text-sm font-medium text-white hover:bg-[#1a3a2f]/90 disabled:opacity-50">
+            className="rounded-lg bg-forest px-4 py-2 text-sm font-medium text-white hover:bg-forest/90 disabled:opacity-50">
             {isLoading ? 'Saving...' : 'Add Link'}
           </button>
         </div>

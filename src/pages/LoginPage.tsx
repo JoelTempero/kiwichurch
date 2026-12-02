@@ -136,7 +136,7 @@ export function LoginPage() {
       </div>
 
       {view === 'login' && (
-        <div className="w-full max-w-md bg-white rounded-lg p-6 border border-[#e0dbd2]">
+        <div className="w-full max-w-md bg-white rounded-leaf p-6 border border-[#e0dbd2]">
           <h2 className="text-xl font-semibold text-forest mb-4 text-center">Sign In</h2>
 
           {notice && (
@@ -202,14 +202,14 @@ export function LoginPage() {
           <div className="flex flex-col items-center gap-2 mt-4">
             <button
               type="button"
-              className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
+              className="text-sm text-forest underline decoration-sage underline-offset-4 hover:decoration-terracotta bg-transparent border-none cursor-pointer transition-colors"
               onClick={() => goTo('forgot-password')}
             >
               Forgot password?
             </button>
             <button
               type="button"
-              className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
+              className="text-sm text-forest underline decoration-sage underline-offset-4 hover:decoration-terracotta bg-transparent border-none cursor-pointer transition-colors"
               onClick={() => goTo('register')}
             >
               Create an account
@@ -219,7 +219,7 @@ export function LoginPage() {
       )}
 
       {view === 'register' && (
-        <div className="w-full max-w-md bg-white rounded-lg p-6 border border-[#e0dbd2]">
+        <div className="w-full max-w-md bg-white rounded-leaf p-6 border border-[#e0dbd2]">
           <h2 className="text-xl font-semibold text-forest mb-4 text-center">Create Account</h2>
 
           <FormError message={error} />
@@ -291,7 +291,7 @@ export function LoginPage() {
           <div className="flex flex-col items-center gap-2 mt-4">
             <button
               type="button"
-              className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
+              className="text-sm text-forest underline decoration-sage underline-offset-4 hover:decoration-terracotta bg-transparent border-none cursor-pointer transition-colors"
               onClick={() => goTo('login')}
             >
               Already have an account? Sign in
@@ -301,7 +301,7 @@ export function LoginPage() {
       )}
 
       {view === 'forgot-password' && (
-        <div className="w-full max-w-md bg-white rounded-lg p-6 border border-[#e0dbd2]">
+        <div className="w-full max-w-md bg-white rounded-leaf p-6 border border-[#e0dbd2]">
           <h2 className="text-xl font-semibold text-forest mb-4 text-center">Reset Password</h2>
           <p className="text-text-light text-sm text-center mb-4">
             Enter your email address and we'll send you a link to reset your password.
@@ -341,7 +341,7 @@ export function LoginPage() {
           <div className="flex flex-col items-center gap-2 mt-4">
             <button
               type="button"
-              className="text-sm text-terracotta hover:text-terracotta-dark bg-transparent border-none cursor-pointer transition-colors"
+              className="text-sm text-forest underline decoration-sage underline-offset-4 hover:decoration-terracotta bg-transparent border-none cursor-pointer transition-colors"
               onClick={() => goTo('login')}
             >
               Back to sign in
@@ -351,7 +351,7 @@ export function LoginPage() {
       )}
 
       {view === 'reset-sent' && (
-        <div className="w-full max-w-md bg-white rounded-lg p-6 border border-[#e0dbd2]">
+        <div className="w-full max-w-md bg-white rounded-leaf p-6 border border-[#e0dbd2]">
           <div className="flex justify-center text-forest mb-4">
             <CheckCircle size={48} />
           </div>

@@ -60,8 +60,8 @@ export function InterestsSection() {
 
   return (
     <section className="mb-6">
-      <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Interests</p>
-      <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg p-4">
+      <p className="section-label mb-3">Interests</p>
+      <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf p-4">
         {interests.length === 0 ? (
           <p className="text-sm text-text-light mb-3 m-0">Add a few interests so people can find common ground — gardening, te reo, tramping, music, whatever.</p>
         ) : (

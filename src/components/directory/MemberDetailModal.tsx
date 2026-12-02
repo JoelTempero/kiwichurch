@@ -78,14 +78,14 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
 
         {member.bio && (
           <div>
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">About</p>
+            <p className="section-label mb-2">About</p>
             <p className="text-text-primary leading-relaxed m-0">{member.bio}</p>
           </div>
         )}
 
         {(phone || email) && (
           <div>
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Contact</p>
+            <p className="section-label mb-2">Contact</p>
             <div className="space-y-2">
               {email && (
                 <a
@@ -111,7 +111,7 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
 
         {interests.length > 0 && (
           <div>
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Interests</p>
+            <p className="section-label mb-2">Interests</p>
             <div className="flex flex-wrap gap-2">
               {interests.map((tag) => (
                 <span
@@ -127,7 +127,7 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
 
         {family.length > 0 && (
           <div>
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Family</p>
+            <p className="section-label mb-2">Family</p>
             <ul className="list-none p-0 m-0 space-y-1">
               {family.map((d, i) => (
                 <li key={i} className="text-sm text-text-primary inline-flex items-center gap-1.5">
@@ -141,7 +141,7 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
 
         {memberGroups.length > 0 && (
           <div>
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Groups</p>
+            <p className="section-label mb-2">Groups</p>
             <div className="flex flex-wrap gap-2">
               {memberGroups.map((g) => (
                 <span
@@ -162,7 +162,7 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
 
         {gallery.length > 0 && (
           <div>
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Gallery</p>
+            <p className="section-label mb-2">Gallery</p>
             <div className="grid grid-cols-3 gap-2">
               {gallery.map((g) => (
                 <a
@@ -180,7 +180,7 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
         )}
 
         {!hasAnyVisibleInfo && (
-          <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-lg bg-[#faf8f4] text-text-light text-sm">
+          <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] text-text-light text-sm">
             <Users size={18} className="mt-0.5 shrink-0" />
             <span>{member.displayName} hasn’t shared a public profile yet.</span>
           </div>

@@ -53,13 +53,13 @@ export function Modal({
     >
       <div
         className={cn(
-          'bg-white rounded-lg w-full max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom-4 border border-[#e0dbd2]',
+          'bg-white rounded-leaf w-full max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom-4 border border-[#e0dbd2]',
           sizeClasses[size]
         )}
         tabIndex={-1}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-cream-dark">
-          <h3 id="modal-title" className="text-xl font-medium text-forest m-0">{title}</h3>
+          <h3 id="modal-title" className="text-xl font-bold text-forest m-0">{title}</h3>
           <button
             className="p-1.5 rounded-md text-text-light hover:bg-cream hover:text-text-primary transition-colors cursor-pointer"
             onClick={onClose}

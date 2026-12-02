@@ -13,7 +13,7 @@ import {
 import { db } from './config'
 import type { SiteResource, SiteResourceInput } from '@/types/siteResource'
 
-// Public website resources (resources.html reads this collection anonymously, ordered by `order`).
+// Members-only resources (ResourcesPage reads this collection, ordered by `order`).
 const col = () => collection(db, 'resources')
 
 // Firestore rejects undefined values, so optional fields are dropped rather than sent empty.

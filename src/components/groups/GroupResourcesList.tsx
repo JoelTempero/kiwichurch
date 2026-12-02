@@ -135,12 +135,12 @@ export default function GroupResourcesList({ gatheringId, isAdminOrHost }: Group
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search files..."
-            className="w-full rounded-lg border border-stone-300 py-2 pl-9 pr-3 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]"
+            className="w-full rounded-lg border border-stone-300 py-2 pl-9 pr-3 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
           />
         </div>
         <button
           onClick={() => setShowUploadModal(true)}
-          className="flex items-center gap-1.5 rounded-lg bg-[#1a3a2f] px-3 py-2 text-sm font-medium text-white hover:bg-[#1a3a2f]/90"
+          className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-sm font-medium text-white hover:bg-forest/90"
         >
           <Upload className="h-4 w-4" /> Upload
         </button>
@@ -157,7 +157,7 @@ export default function GroupResourcesList({ gatheringId, isAdminOrHost }: Group
         <div className="mb-4 flex flex-wrap gap-1.5">
           <button
             onClick={() => setSelectedTag(null)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${selectedTag === null ? 'bg-[#1a3a2f] text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${selectedTag === null ? 'bg-forest text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}
           >
             All
           </button>
@@ -165,7 +165,7 @@ export default function GroupResourcesList({ gatheringId, isAdminOrHost }: Group
             <button
               key={tag}
               onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${selectedTag === tag ? 'bg-[#1a3a2f] text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${selectedTag === tag ? 'bg-forest text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}
             >
               {tag}
             </button>
@@ -256,21 +256,21 @@ export default function GroupResourcesList({ gatheringId, isAdminOrHost }: Group
             onChange={(e) => setEditTitle(e.target.value)}
             placeholder="Title"
             required
-            className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
           />
           <textarea
             value={editDescription}
             onChange={(e) => setEditDescription(e.target.value)}
             placeholder="Description (optional)"
             rows={2}
-            className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
           />
           <input
             type="text"
             value={editTags}
             onChange={(e) => setEditTags(e.target.value)}
             placeholder="Tags (comma-separated)"
-            className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
           />
           <div className="flex justify-end gap-2">
             <button
@@ -283,7 +283,7 @@ export default function GroupResourcesList({ gatheringId, isAdminOrHost }: Group
             <button
               type="submit"
               disabled={updateResource.isPending}
-              className="rounded-lg bg-[#1a3a2f] px-4 py-2 text-sm font-medium text-white hover:bg-[#1a3a2f]/90 disabled:opacity-50"
+              className="rounded-lg bg-forest px-4 py-2 text-sm font-medium text-white hover:bg-forest/90 disabled:opacity-50"
             >
               {updateResource.isPending ? 'Saving...' : 'Save'}
             </button>
