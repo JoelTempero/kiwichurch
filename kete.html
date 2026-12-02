@@ -126,7 +126,7 @@
 
         <!-- Search, filter and posts -->
         <div class="ridge" style="--from:var(--sand);--to:var(--parchment)" aria-hidden="true"></div>
-        <section class="limb limb--aside kete-posts-limb" aria-labelledby="posts-heading">
+        <section class="limb kete-posts-limb" aria-labelledby="posts-heading">
             <i class="limb-marker"></i>
             <div class="limb-label">Posts</div>
             <h2 class="sr-only" id="posts-heading">All Posts</h2>
@@ -139,10 +139,9 @@
                 </div>
             </div>
             <p class="kete-count" id="posts-count" aria-live="polite"></p>
-            <div class="limb-hang" id="kete-posts">
+            <div class="kete-grid" id="kete-posts">
                 <p class="loading">Loading posts</p>
             </div>
-            <figure class="limb-aside rv"><img src="Images/site/magnolia.webp" alt="Magnolia flowers against a blue sky" loading="lazy"></figure>
         </section>
 
         <div class="ridge" style="--from:var(--parchment);--to:var(--forest)" aria-hidden="true"></div>
@@ -465,35 +464,35 @@ So if you've been away for a while, know this: you're still part of us. And when
             }
 
             const S = window.KCSanitize || { sanitizeHtml: function(){return''}, escapeText: function(s){return String(s||'')}, safeUrl: function(u){return ''} };
-            container.innerHTML = '<div class="book kete-book">' + filteredPosts.map(post => {
+            // Posts without their own hero photo borrow a site photo so every card reads the same.
+            const STAND_INS = ['magnolia', 'under-the-trees', 'bush-walk', 'lake-mountains', 'hansons-autumn', 'tussock-hike'];
+            container.innerHTML = filteredPosts.map((post, i) => {
                 const when = formatPostDate(post);
                 const readingTime = calculateReadingTime(post.content);
                 const cat = categories[post.category] || { name: post.category || 'Post', color: DEFAULT_CAT_COLOR };
                 const coverImg = post.coverImage || post.featuredImage;
-                const safeCover = S.safeUrl(coverImg);
+                const safeCover = S.safeUrl(coverImg) || `/Images/site/${STAND_INS[i % STAND_INS.length]}.webp`;
                 // Colours only ever come from the fixed category map above, checked again here
                 const safeCatColor = /^#[0-9a-fA-F]{3,8}$/.test(cat.color || '') ? cat.color : DEFAULT_CAT_COLOR;
 
                 return `
-                    <a class="entry${safeCover ? ' entry--photo' : ''} rv" href="post.html?id=${esc(encodeURIComponent(post.id))}" data-post-id="${esc(post.id)}">
-                        <span class="entry-date">
-                            <span class="entry-day">${esc(when.dayMonth)}</span>
-                            <span class="entry-year">${esc(when.year)}</span>
-                        </span>
-                        <span class="entry-main">
-                            <span class="entry-title" role="heading" aria-level="3">${esc(post.title)}</span>
-                            ${post.excerpt ? `<span class="entry-text">${esc(post.excerpt)}</span>` : ''}
-                            <span class="entry-meta">
-                                <span>${esc(post.authorName || 'Kiwi Church')}</span>
-                                <span>${readingTime} min read</span>
+                    <a class="kcard rv" href="post.html?id=${esc(encodeURIComponent(post.id))}" data-post-id="${esc(post.id)}">
+                        <span class="kcard-photo"><img src="${esc(safeCover)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('kcard-photo--none'); this.remove()"></span>
+                        <span class="kcard-body">
+                            <span class="kcard-top">
                                 <span class="entry-cat"><i style="--cat: ${safeCatColor}"></i>${esc(cat.name)}</span>
-                                <span class="entry-more">Read More</span>
+                                <span class="kcard-date">${esc(when.dayMonth)} ${esc(when.year)}</span>
+                            </span>
+                            <span class="kcard-title" role="heading" aria-level="3">${esc(post.title)}</span>
+                            ${post.excerpt ? `<span class="kcard-text">${esc(post.excerpt)}</span>` : ''}
+                            <span class="kcard-meta">
+                                <span>${esc(post.authorName || 'Kiwi Church')} · ${readingTime} min read</span>
+                                <span class="entry-more">Read</span>
                             </span>
                         </span>
-                        ${safeCover ? `<span class="entry-photo"><img src="${esc(safeCover)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>` : ''}
                     </a>
                 `;
-            }).join('') + '</div>';
+            }).join('');
         }
 
         // View post in modal
