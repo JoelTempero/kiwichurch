@@ -83,7 +83,7 @@ export function ResourcesPage() {
         )}
       </div>
 
-      <div className="flex items-center gap-3 px-4 py-3 border border-[#e0dbd2] rounded-lg bg-[#faf8f4] mb-3">
+      <div className="flex items-center gap-3 px-4 py-3 border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] mb-3">
         <Search size={20} className="text-text-light shrink-0" aria-hidden="true" />
         <input
           type="text"
@@ -103,7 +103,7 @@ export function ResourcesPage() {
             onClick={() => setFilter(f.value)}
             aria-pressed={filter === f.value}
             className={cn(
-              'px-3 py-1.5 rounded-full text-sm transition-colors border',
+              'pl-3 pr-5 py-1.5 rounded-leaf-sm text-sm transition-colors border',
               filter === f.value
                 ? 'bg-forest text-cream border-forest'
                 : 'bg-transparent text-text-primary border-[#e0dbd2] hover:bg-cream/60',
@@ -161,12 +161,12 @@ export function ResourcesPage() {
                   <a
                     href={href}
                     {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="flex gap-4 p-4 bg-white border border-[#e0dbd2] rounded-lg hover:border-forest transition-colors no-underline"
+                    className="flex gap-4 p-4 bg-white border border-[#e0dbd2] rounded-leaf hover:border-forest transition-colors no-underline"
                   >
                     {body}
                   </a>
                 ) : (
-                  <div className="flex gap-4 p-4 bg-white border border-[#e0dbd2] rounded-lg">{body}</div>
+                  <div className="flex gap-4 p-4 bg-white border border-[#e0dbd2] rounded-leaf">{body}</div>
                 )}
               </li>
             )

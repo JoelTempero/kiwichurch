@@ -252,7 +252,7 @@ export function WebsiteResourcesPage() {
       ) : isError ? (
         <EmptyState icon="search" title="Couldn't load resources" message="Check your connection and refresh." />
       ) : resources.length === 0 ? (
-        <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg p-6 text-center space-y-3">
+        <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf p-6 text-center space-y-3">
           <p className="text-text-dark font-medium">No resources yet</p>
           <p className="text-sm text-text-light">
             Start from the list the old public page had, so you can edit it, or add your own.
@@ -275,7 +275,7 @@ export function WebsiteResourcesPage() {
           </div>
         </div>
       ) : (
-        <ul className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+        <ul className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
           {resources.map((r, i) => {
             const broken = !isUsableUrl(r.url)
             return (

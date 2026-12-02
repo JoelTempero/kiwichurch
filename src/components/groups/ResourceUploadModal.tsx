@@ -62,7 +62,7 @@ export default function ResourceUploadModal({ isOpen, onClose, onSubmit, isLoadi
             className={cn(
               'flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-6 text-sm transition-colors',
               isDraggingOver
-                ? 'border-[#1a3a2f] text-[#1a3a2f] bg-[#1a3a2f]/5'
+                ? 'border-forest text-forest bg-forest/5'
                 : 'border-stone-300 text-stone-500 hover:border-stone-400 hover:text-stone-600'
             )}
           >
@@ -72,15 +72,15 @@ export default function ResourceUploadModal({ isOpen, onClose, onSubmit, isLoadi
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
         <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description (optional)" rows={2}
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         <input type="text" value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="Tags (comma-separated, e.g. worship, minutes)"
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#1a3a2f] focus:outline-none focus:ring-1 focus:ring-[#1a3a2f]" />
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest" />
         <div className="flex justify-end gap-2">
           <button type="button" onClick={handleClose} className="rounded-lg px-4 py-2 text-sm text-stone-600 hover:bg-stone-100">Cancel</button>
           <button type="submit" disabled={isLoading || !file}
-            className="rounded-lg bg-[#1a3a2f] px-4 py-2 text-sm font-medium text-white hover:bg-[#1a3a2f]/90 disabled:opacity-50">
+            className="rounded-lg bg-forest px-4 py-2 text-sm font-medium text-white hover:bg-forest/90 disabled:opacity-50">
             {isLoading ? 'Uploading...' : 'Upload'}
           </button>
         </div>

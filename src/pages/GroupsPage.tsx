@@ -40,7 +40,7 @@ export function GroupsPage() {
 
         {/* My Groups */}
         <section className="mb-6">
-          <h2 className="text-sm font-semibold text-text-light uppercase tracking-wide mb-2">My Groups</h2>
+          <h2 className="section-label mb-2">My Groups</h2>
           {isLoading ? (
             <Spinner />
           ) : userGatherings.length === 0 ? (
@@ -53,7 +53,7 @@ export function GroupsPage() {
               }
             />
           ) : (
-            <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+            <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
               {userGatherings.map(gathering => (
                 <GatheringCard
                   key={gathering.id}
@@ -69,8 +69,8 @@ export function GroupsPage() {
         {/* Discover Groups */}
         {publicGatherings.length > 0 && (
           <section className="mb-6">
-            <h2 className="text-sm font-semibold text-text-light uppercase tracking-wide mb-2">Discover</h2>
-            <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+            <h2 className="section-label mb-2">Discover</h2>
+            <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
               {publicGatherings.map(gathering => (
                 <GatheringCard
                   key={gathering.id}

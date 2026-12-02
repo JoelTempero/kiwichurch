@@ -180,7 +180,7 @@ export function MemberDetailModal({ member, isOpen, onClose }: Props) {
         )}
 
         {!hasAnyVisibleInfo && (
-          <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-lg bg-[#faf8f4] text-text-light text-sm">
+          <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] text-text-light text-sm">
             <Users size={18} className="mt-0.5 shrink-0" />
             <span>{member.displayName} hasn’t shared a public profile yet.</span>
           </div>

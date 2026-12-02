@@ -251,14 +251,14 @@ export function FamilySection() {
       </div>
 
       {isEmpty ? (
-        <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-lg bg-[#faf8f4] text-text-light text-sm">
+        <div className="flex items-start gap-3 p-4 border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] text-text-light text-sm">
           <Users size={18} className="mt-0.5 shrink-0" />
           <span>
             Add family so you can RSVP for them in one go. If they have their own Kiwi Church account you can link with them — otherwise just enter their name.
           </span>
         </div>
       ) : (
-        <ul className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc] list-none p-0 m-0">
+        <ul className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc] list-none p-0 m-0">
           {/* Incoming invites (action required) — float to top.
               For incoming, the sender suggested how the recipient should
               refer to them (recipientLabel). Recipient can edit later. */}

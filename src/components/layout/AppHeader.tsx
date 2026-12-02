@@ -17,7 +17,12 @@ const pageTitles: Record<string, string> = {
   '/settings': 'Settings',
   '/directory': 'Directory',
   '/messages': 'Messages',
-  '/moderation': 'Moderation'
+  '/moderation': 'Moderation',
+  '/resources': 'Resources',
+  '/website-resources': 'Manage Resources',
+  '/bug-reports': 'Bug Reports',
+  '/users': 'Users',
+  '/giving': 'Giving'
 }
 
 export function AppHeader({

@@ -45,7 +45,7 @@ export function KetePage() {
             <p className="section-label mb-3">
               Your drafts
             </p>
-            <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+            <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
               {drafts.map((d) => (
                 <Link
                   key={d.id}
@@ -80,7 +80,7 @@ export function KetePage() {
             {posts.map((post) => (
               <div
                 key={post.id}
-                className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden"
+                className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden"
               >
                 <KeteCard post={post} />
               </div>

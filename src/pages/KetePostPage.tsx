@@ -225,7 +225,7 @@ export function KetePostPage() {
         ) : comments.length === 0 ? (
           <p className="text-center text-text-light py-4">No comments yet. Be the first to share your thoughts!</p>
         ) : (
-          <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+          <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
             {comments.map(comment => (
               <div key={comment.id} className="flex gap-3 px-4 py-4">
                 <Avatar src={comment.authorPhotoURL} name={comment.authorName} size="md" />

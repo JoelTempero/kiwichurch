@@ -162,7 +162,7 @@ export function CalendarView({ events, onDateClick, onEventClick }: CalendarView
 
   if (calendarViewMode === 'week') {
     return (
-      <div className="border border-[#e0dbd2] rounded-lg bg-[#faf8f4] overflow-hidden">
+      <div className="border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-[#ebe6dc]">
           <div className="flex items-center gap-2">
@@ -251,7 +251,7 @@ export function CalendarView({ events, onDateClick, onEventClick }: CalendarView
 
   // Month view
   return (
-    <div className="border border-[#e0dbd2] rounded-lg bg-[#faf8f4] overflow-hidden">
+    <div className="border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-[#ebe6dc]">
         <div className="flex items-center gap-2">

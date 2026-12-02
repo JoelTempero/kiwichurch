@@ -373,7 +373,7 @@ export function SettingsPage() {
             </Button>
           </div>
 
-          <div className="flex items-center gap-3 border border-[#e0dbd2] rounded-lg px-3 py-1.5 mb-3">
+          <div className="flex items-center gap-3 border border-[#e0dbd2] rounded-leaf px-3 py-1.5 mb-3">
             <Search size={16} className="text-text-lighter flex-shrink-0" />
             <input
               type="text"
@@ -405,7 +405,7 @@ export function SettingsPage() {
             />
           ) : (
             <>
-              <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+              <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
                 {displayUsers.map((u: User) => {
                   const isPending = u.status === 'pending'
                   const isDeactivated = u.status === 'deactivated'

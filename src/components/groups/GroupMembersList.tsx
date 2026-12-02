@@ -78,7 +78,7 @@ export function GroupMembersList({
           No members yet.
         </p>
       ) : (
-        <ul className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+        <ul className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
           {sortedProfiles.map((profile) => {
             const isHost = profile.id === hostId
             const isCurrentUser = profile.id === currentUserId
@@ -98,7 +98,7 @@ export function GroupMembersList({
                   </p>
                 </div>
                 {isHost && (
-                  <span className="text-xs uppercase tracking-wider font-medium text-terracotta">
+                  <span className="section-label">
                     Host
                   </span>
                 )}

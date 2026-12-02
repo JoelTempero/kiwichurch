@@ -96,7 +96,7 @@ export function DirectoryPage() {
       </div>
 
       {/* Search */}
-      <div className="flex items-center gap-3 px-4 py-3 border border-[#e0dbd2] rounded-lg bg-[#faf8f4] mb-3">
+      <div className="flex items-center gap-3 px-4 py-3 border border-[#e0dbd2] rounded-leaf bg-[#faf8f4] mb-3">
         <Search size={20} className="text-text-light shrink-0" />
         <input
           type="text"
@@ -116,7 +116,7 @@ export function DirectoryPage() {
               onClick={() => setRoleFilter(opt.value)}
               aria-pressed={roleFilter === opt.value}
               className={cn(
-                'px-3 py-1.5 rounded-full text-sm transition-colors border',
+                'pl-3 pr-5 py-1.5 rounded-leaf-sm text-sm transition-colors border',
                 roleFilter === opt.value
                   ? 'bg-forest text-cream border-forest'
                   : 'bg-transparent text-text-primary border-[#e0dbd2] hover:bg-cream/60',
@@ -165,7 +165,7 @@ export function DirectoryPage() {
           }
         />
       ) : (
-        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden">
+        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden">
           {sortedLetters.map((letter, letterIndex) => (
             <div key={letter} className={letterIndex > 0 ? 'border-t border-[#e0dbd2]' : ''}>
               <div className="px-4 py-2 bg-[#f0ece4] border-b border-[#e0dbd2]">

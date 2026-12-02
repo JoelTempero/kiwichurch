@@ -92,7 +92,7 @@ export function ModerationPage() {
           message={activeTab === 'pending' ? 'No pending reports to review' : 'No reports found'}
         />
       ) : (
-        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">
+        <FadeIn className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden divide-y divide-[#ebe6dc]">
           {reports.map((report: Report) => (
             <div key={report.id} className="p-5 space-y-3">
               <div className="flex items-start justify-between">

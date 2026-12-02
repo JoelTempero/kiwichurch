@@ -119,7 +119,7 @@ export function EventsPage() {
         <div className="inline-flex bg-[#ebe6dc] rounded-md p-1 gap-1 mb-4">
           <button
             className={cn(
-              'rounded px-3 py-1.5 text-sm font-medium transition-colors',
+              'rounded-leaf-sm pl-3 pr-5 py-1.5 text-sm font-medium transition-colors',
               eventsViewMode === 'list'
                 ? 'bg-forest text-cream'
                 : 'text-text-light hover:text-forest'
@@ -130,7 +130,7 @@ export function EventsPage() {
           </button>
           <button
             className={cn(
-              'rounded px-3 py-1.5 text-sm font-medium transition-colors',
+              'rounded-leaf-sm pl-3 pr-5 py-1.5 text-sm font-medium transition-colors',
               eventsViewMode === 'calendar' && calendarViewMode === 'month'
                 ? 'bg-forest text-cream'
                 : 'text-text-light hover:text-forest'
@@ -144,7 +144,7 @@ export function EventsPage() {
           </button>
           <button
             className={cn(
-              'rounded px-3 py-1.5 text-sm font-medium transition-colors',
+              'rounded-leaf-sm pl-3 pr-5 py-1.5 text-sm font-medium transition-colors',
               eventsViewMode === 'calendar' && calendarViewMode === 'week'
                 ? 'bg-forest text-cream'
                 : 'text-text-light hover:text-forest'
@@ -187,7 +187,7 @@ export function EventsPage() {
             ) : (
               <FadeIn>
               {sortedMonths.map(month => (
-                <div key={month} className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden mb-4">
+                <div key={month} className="bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf overflow-hidden mb-4">
                   <div className="px-4 py-2.5 border-b border-[#e0dbd2] bg-[#faf8f4]">
                     <h3 className="text-sm font-semibold text-text-primary">{formatMonthHeader(month)}</h3>
                   </div>

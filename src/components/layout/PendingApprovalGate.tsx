@@ -12,7 +12,7 @@ export function PendingApprovalGate() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-cream">
-      <div className="max-w-md w-full bg-[#faf8f4] border border-[#e0dbd2] rounded-lg p-8 text-center">
+      <div className="max-w-md w-full bg-[#faf8f4] border border-[#e0dbd2] rounded-leaf p-8 text-center">
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-forest/10 text-forest mb-4">
           <Clock size={28} />
         </div>
