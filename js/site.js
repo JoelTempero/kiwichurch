@@ -221,53 +221,6 @@
     }
 
 
-    /* ---------- scattered leaves ----------
-       A few loose leaves drift in the empty side margins of plain-ground sections on wide screens.
-       Never over a photo: photo bands and heroes are skipped, and any leaf that would touch an
-       image, figure or photo slot is dropped. Re-laid on resize because the margins change. */
-    function initLeaves() {
-        var SKIP = 'img, figure, .slot, .board, [style*="--photo"], .kiwi-row, .frond, .branch, .fern-mark';
-        function rnd(seed) { var x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
-        function lay() {
-            all('.leaf-scatter').forEach(function (n) { n.remove(); });
-            var vw = document.documentElement.clientWidth;
-            if (vw < 1100) return;
-            var col = document.querySelector('.limb-body, .limb-hang, .stems');
-            var colLeft = col ? col.getBoundingClientRect().left : 0;
-            var gutter = Math.min(colLeft, (vw - 1240) / 2 + 60);
-            if (gutter < 90) return;
-            var blockers = all(SKIP).map(function (el) { return el.getBoundingClientRect(); });
-            all('.limb').forEach(function (limb, li) {
-                if (limb.matches('.limb--photo, .limb--hero')) return;
-                var box = limb.getBoundingClientRect(), sy = window.scrollY;
-                var count = Math.min(6, Math.max(2, Math.round(box.height / 240)));
-                for (var i = 0; i < count; i++) {
-                    var seed = li * 17 + i * 3 + 1, right = i % 2 === 1;
-                    var size = 26 + rnd(seed) * 30;
-                    var x = gutter * (0.18 + rnd(seed + 1) * 0.55);
-                    var left = right ? vw - x - size : x;
-                    var top = box.height * ((i + 0.3 + rnd(seed + 2) * 0.5) / count);
-                    var abs = { left: left, right: left + size, top: box.top + top, bottom: box.top + top + size };
-                    var hit = blockers.some(function (b) { return b.width && abs.left < b.right && abs.right > b.left && abs.top < b.bottom && abs.bottom > b.top; });
-                    if (hit) continue;
-                    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                    svg.setAttribute('class', 'leaf-scatter');
-                    svg.setAttribute('viewBox', '0 0 24 24');
-                    svg.setAttribute('aria-hidden', 'true');
-                    svg.style.cssText = 'left:' + (left - box.left) + 'px;top:' + top + 'px;width:' + size + 'px;transform:rotate(' + Math.round(rnd(seed + 3) * 140 - 70) + 'deg);opacity:' + (0.3 + rnd(seed + 4) * 0.3).toFixed(2);
-                    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-                    use.setAttribute('href', '/Images/site/bush.svg#' + (rnd(seed + 5) > 0.5 ? 'leaf-a' : 'leaf-b'));
-                    svg.appendChild(use);
-                    limb.appendChild(svg);
-                }
-            });
-        }
-        var t;
-        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(lay, 200); });
-        window.addEventListener('load', lay);
-        lay();
-    }
-
     /* ---------- Firestore guard ----------
        When the Firebase scripts fail to load, js/firebase-config.js throws before `const db` is
        initialised, and even `typeof db` then throws. Pages call KiwiSite.hasDb() instead. */
@@ -305,7 +258,6 @@
         else document.documentElement.classList.remove('js');
         run(initFronds);
         run(initModals);
-        run(initLeaves);
     }
 
     // main.js wires itself on DOMContentLoaded; this file loads after it, so init runs after main.js.

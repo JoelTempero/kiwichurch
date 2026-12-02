@@ -775,6 +775,7 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
     a.blade:hover, a.blade:focus-visible, button.blade:hover, button.blade:focus-visible, .footer-form button:hover { transform: none; }
 }
 
-/* scattered leaves in the side margins (laid out by initLeaves in js/site.js; plain ground only) */
-.leaf-scatter { position: absolute; z-index: 0; height: auto; color: var(--sage); pointer-events: none; }
-.limb--sand .leaf-scatter { color: var(--forest-light); }
+/* footer: one wide mountain range under the columns */
+.footer .kiwi-row--footer { justify-content: center; }
+.footer .kiwi--range { width: min(100%, 1100px); }
+@media (min-width: 761px) { .footer .kiwi-row--footer { margin-top: calc(-1 * clamp(40px, 9vw, 150px)); } }
