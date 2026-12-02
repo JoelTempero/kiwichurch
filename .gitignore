@@ -60,3 +60,6 @@ functions/lib
 functions/node_modules
 
 conversation-history/
+
+# photo tray for the local photo manager (originals, not site images)
+public/Images/downloads/
