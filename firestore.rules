@@ -337,6 +337,26 @@ service cloud.firestore {
     // ============================================
     // MESSAGE BOARDS COLLECTION
     // ============================================
+    // ============================================
+    // WEBSITE RESOURCES (public resources.html, managed at /website-resources)
+    // Not the same as gatherings/{id}/resources (group files).
+    // ============================================
+    function isValidSiteResource() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 200
+        && d.description is string && d.description.size() <= 600
+        && d.category in ['links', 'reading', 'prayer', 'media']
+        && d.type in ['link', 'external', 'download', 'video', 'book']
+        && d.url is string && d.url.size() <= 2000
+        && d.order is number;
+    }
+
+    match /resources/{resourceId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isActive() && isValidSiteResource();
+      allow delete: if isAdmin() && isActive();
+    }
+
     match /messageBoards/{boardId} {
       // Board structure: boardId = gatheringId
 
