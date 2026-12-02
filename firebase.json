@@ -12,7 +12,9 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
-      "Images/downloads/**"
+      "Images/downloads/**",
+      "**/*.af",
+      "**/*~lock~"
     ],
     "redirects": [
       {
