@@ -1,0 +1,9 @@
+# Kiwi Church
+User-agent: *
+Allow: /
+
+# The member portal is private
+Disallow: /app.html
+Disallow: /login
+
+Sitemap: https://kiwichurch.org.nz/sitemap.xml

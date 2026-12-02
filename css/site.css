@@ -779,3 +779,40 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
 .footer .kiwi-row--footer { justify-content: center; }
 .footer .kiwi--range { width: min(100%, 1100px); }
 @media (min-width: 761px) { .footer .kiwi-row--footer { margin-top: calc(-1 * clamp(40px, 9vw, 150px)); } }
+
+/* ---------- Kete post cards (kete.html list + homepage "From the Kete"): light cards, hero photo on top ---------- */
+.kete-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(18px, 2.2vw, 30px);
+    margin: 0 var(--edge) 0 var(--col);
+}
+.kete-grid > .loading, .kete-grid > .empty { grid-column: 1 / -1; padding-left: 0; }
+.kcard {
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+    background: var(--ivory); color: var(--forest);
+    border-radius: clamp(26px, 3vw, 40px) 0 clamp(26px, 3vw, 40px) 0;
+    box-shadow: 0 14px 34px -24px rgba(15, 37, 30, .5);
+    transition: transform .2s, box-shadow .2s;
+}
+.kcard:hover { transform: translateY(-3px); box-shadow: 0 20px 38px -22px rgba(15, 37, 30, .55); }
+.kcard:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+.kcard-photo { display: block; aspect-ratio: 16 / 10; background: var(--sage); overflow: hidden; }
+.kcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.kcard:hover .kcard-photo img { transform: scale(1.04); }
+.kcard-photo--none { aspect-ratio: 16 / 4; }
+.kcard-body { display: flex; flex-direction: column; flex: 1; gap: .7em; padding: clamp(20px, 2.2vw, 28px); }
+.kcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3em 1em; font-size: .9rem; }
+.kcard-date { color: var(--muted); }
+.kcard-title { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.2; color: var(--forest); overflow-wrap: break-word; }
+.kcard-text { color: var(--bark, var(--forest-light)); line-height: 1.5; }
+.kcard-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4em 1em;
+    margin-top: auto; padding-top: .8em;
+    font-size: .9rem; color: var(--muted);
+}
+.kcard:hover .entry-more { border-color: var(--terracotta); }
+@media (prefers-reduced-motion: reduce) { .kcard, .kcard-photo img { transition: none; } .kcard:hover, .kcard:hover .kcard-photo img { transform: none; } }
+.kete-grid--home { margin: clamp(28px, 4vw, 48px) 0 0; }
+.kcard .entry-cat { display: inline-flex; align-items: center; gap: .45em; font-weight: 500; color: var(--forest); }
+.kcard .entry-cat i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--sage)); }
+.kcard .entry-more { font-weight: 500; color: var(--forest); border-bottom: 2px solid var(--sage); transition: border-color .2s; }

@@ -20,11 +20,15 @@
     <meta property="og:url" content="https://kiwichurch.org.nz/">
     <meta property="og:title" content="Kiwi Church — Welcome to the Table">
     <meta property="og:description" content="A network of small group Christian communities in Christchurch, New Zealand.">
-    <meta property="og:image" content="https://kiwichurch.org.nz/images/og-image.jpg">
+    <meta property="og:image" content="https://kiwichurch.org.nz/Images/site/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kiwi Church gathered on the lawn at Hansons Lane">
     <meta property="og:locale" content="en_NZ">
     <meta property="og:site_name" content="Kiwi Church">
 
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kiwichurch.org.nz/Images/site/og-image.jpg">
     <meta name="twitter:title" content="Kiwi Church — Welcome to the Table">
     <meta name="twitter:description" content="A network of small group Christian communities in Christchurch, New Zealand.">
 
@@ -39,18 +43,30 @@
 
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/pages/home.css">
+    <link rel="preload" as="image" href="/Images/site/hansons-hero.webp" fetchpriority="high">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Church",
         "name": "Kiwi Church",
-        "description": "A network of small group Christian communities in Christchurch, New Zealand",
-        "url": "https://kiwichurch.org.nz",
+        "description": "A network of small group Christian communities in Christchurch and the South Island of New Zealand, part of the Presbyterian Church of Aotearoa New Zealand.",
+        "url": "https://kiwichurch.org.nz/",
+        "logo": "https://kiwichurch.org.nz/icons/icon-512.png",
+        "image": "https://kiwichurch.org.nz/Images/site/og-image.jpg",
+        "email": "kiwichurchcomms@gmail.com",
         "address": {
             "@type": "PostalAddress",
+            "streetAddress": "75 Hansons Lane",
             "addressLocality": "Christchurch",
+            "addressRegion": "Canterbury",
             "addressCountry": "NZ"
+        },
+        "areaServed": "Christchurch",
+        "parentOrganization": {
+            "@type": "Organization",
+            "name": "Presbyterian Church of Aotearoa New Zealand",
+            "url": "https://www.presbyterian.org.nz"
         }
     }
     </script>
@@ -91,7 +107,7 @@
 
     <main id="main">
         <!-- Hero -->
-        <section class="limb limb--hero limb--photo hero-photo" style="--photo:url('/Images/HansonsLaneOpening-2131a.jpg')" aria-labelledby="hero-heading">
+        <section class="limb limb--hero limb--photo hero-photo" style="--photo:url('/Images/site/hansons-hero.webp')" aria-labelledby="hero-heading">
             <i class="limb-marker"></i>
             <div class="limb-body">
                 <h1 id="hero-heading" class="display"><span>Welcome</span> <span>to the</span> <span>Table</span></h1>
@@ -145,10 +161,7 @@
             <div class="limb-body">
                 <h2 class="limb-title rv" id="kete-heading">Stories, reflections &amp; resources</h2>
                 <p class="desc rv">Thoughts and reflections from our community — a basket of things worth sharing.</p>
-                <div class="slots rv" id="home-kete-grid">
-                    <figure class="slot"><img src="Images/site/bbq.webp" alt="Sausages and steak on the barbecue" loading="lazy"></figure>
-                    <figure class="slot"><img src="Images/site/tussock-hike.webp" alt="A group walking through tussock towards the mountains" loading="lazy"></figure>
-                </div>
+                <div class="kete-grid kete-grid--home" id="home-kete-grid" aria-live="polite"></div>
             </div>
             <a href="kete.html" class="blade blade--more">Read the Kete</a>
             <div class="kiwi-row kiwi-row--right" aria-hidden="true"><svg class="kiwi" viewBox="0 0 24 24" style="--w:70px"><use href="/Images/site/bush.svg#sun"/></svg><svg class="kiwi" viewBox="0 0 52 24" style="--w:120px"><use href="/Images/site/bush.svg#cricket"/></svg><svg class="kiwi" viewBox="0 0 24 24" style="--w:100px"><use href="/Images/site/bush.svg#bbq"/></svg><svg class="kiwi" viewBox="0 0 24 24" style="--w:60px"><use href="/Images/site/bush.svg#rugby"/></svg><svg class="kiwi" viewBox="0 0 160 340" style="--w:70px"><use href="/Images/site/bush.svg#cabbage-b"/></svg></div>
@@ -354,6 +367,55 @@
                     });
             }
         });
+    </script>
+    <script>
+    // "From the Kete": the three newest public posts from the portal's Kete. Until any exist (or if
+    // Firebase can't be reached) the same sample posts as kete.html show, so the section is never empty.
+    (function () {
+        var esc = KiwiSite.esc;
+        var CATS = { reflection: ['Reflection', '#1c3d31'], update: ['Update', '#c17f59'], teaching: ['Teaching', '#7d9a87'], devotion: ['Devotion', '#d4a574'], story: ['Story', '#6b7c72'] };
+        var STAND_INS = ['magnolia', 'under-the-trees', 'bush-walk'];
+        var samples = [
+            { id: 'finding-sacred', title: 'Finding Sacred in the Ordinary', excerpt: 'Reflections on discovering God in everyday moments and mundane routines.', publishedAt: '2024-01-10', authorName: 'Darryl Tempero', category: 'reflection' },
+            { id: 'winter-update', title: 'Community Update: Summer 2024', excerpt: 'A look back at what God has been doing in our communities over the past season.', publishedAt: '2024-01-03', authorName: 'Kiwi Church Team', category: 'update' },
+            { id: 'art-of-showing-up', title: 'The Art of Showing Up', excerpt: 'Why consistent presence matters more than perfect attendance.', publishedAt: '2023-12-20', authorName: 'Sarah Utting', category: 'reflection' }
+        ];
+        // Only https images (Firebase Storage) or our own /Images may reach an src attribute.
+        function safeImg(u) { return typeof u === 'string' && (/^https:\/\//i.test(u) || /^\/Images\//.test(u)) ? u : ''; }
+        function when(p) {
+            var d = new Date(p.publishedAt);
+            return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        function render(posts) {
+            var grid = document.getElementById('home-kete-grid');
+            if (!grid) return;
+            grid.innerHTML = posts.slice(0, 3).map(function (p, i) {
+                var cat = Object.prototype.hasOwnProperty.call(CATS, p.category) ? CATS[p.category] : ['Post', '#7d9a87'];
+                var img = safeImg(p.coverImage || p.featuredImage) || '/Images/site/' + STAND_INS[i % STAND_INS.length] + '.webp';
+                return '<a class="kcard rv" href="post.html?id=' + esc(encodeURIComponent(p.id)) + '">' +
+                    '<span class="kcard-photo"><img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(&quot;kcard-photo--none&quot;); this.remove()"></span>' +
+                    '<span class="kcard-body">' +
+                        '<span class="kcard-top"><span class="entry-cat"><i style="--cat: ' + cat[1] + '"></i>' + esc(cat[0]) + '</span><span class="kcard-date">' + esc(when(p)) + '</span></span>' +
+                        '<span class="kcard-title" role="heading" aria-level="3">' + esc(p.title) + '</span>' +
+                        (p.excerpt ? '<span class="kcard-text">' + esc(p.excerpt) + '</span>' : '') +
+                        '<span class="kcard-meta"><span>' + esc(p.authorName || 'Kiwi Church') + '</span><span class="entry-more">Read</span></span>' +
+                    '</span></a>';
+            }).join('');
+        }
+        render(samples);
+        if (!KiwiSite.hasDb()) return;
+        db.collection('kete').where('published', '==', true).where('visibility', '==', 'public')
+            .orderBy('publishedAt', 'desc').limit(3).get()
+            .then(function (snap) {
+                var posts = snap.docs.map(function (doc) {
+                    var d = doc.data(), at = d.publishedAt;
+                    if (at && typeof at.toDate === 'function') at = at.toDate().toISOString();
+                    return Object.assign({ id: doc.id }, d, { publishedAt: at || d.createdAt || d.date });
+                });
+                if (posts.length) render(posts);
+            })
+            .catch(function (e) { console.log('Kete unavailable, showing samples:', e && e.message); });
+    })();
     </script>
 </body>
 </html>
