@@ -274,7 +274,7 @@ export function SettingsPage() {
 
       {/* Notifications */}
       <section className="mb-6">
-        <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Notifications</p>
+        <p className="section-label mb-3">Notifications</p>
         <div className="flex items-center justify-between py-3 border-b border-[#e0dbd2]">
           <div className="flex-1">
             <h3 className="text-sm font-semibold text-text-primary">Notifications on this device</h3>
@@ -327,7 +327,7 @@ export function SettingsPage() {
 
       {/* App */}
       <section className="mb-6">
-        <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">App</p>
+        <p className="section-label mb-3">App</p>
         <div className="flex items-center justify-between py-3 border-b border-[#e0dbd2]">
           <div className="flex-1 pr-4">
             <h3 className="text-sm font-semibold text-text-primary">Force refresh</h3>
@@ -365,7 +365,7 @@ export function SettingsPage() {
       {isAdmin && (
         <section className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta">
+            <p className="section-label">
               Users {users.length > 0 && <span className="text-text-lighter">({users.length})</span>}
             </p>
             <Button variant="primary" size="sm" onClick={() => setShowAddModal(true)}>
@@ -479,7 +479,7 @@ export function SettingsPage() {
       {/* Admin: Links */}
       {isAdmin && (
         <section className="mb-6">
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Admin</p>
+          <p className="section-label mb-3">Admin</p>
           <div className="space-y-1">
             <a href="/hosting" className="flex items-center gap-3 py-3 border-b border-[#e0dbd2] hover:bg-cream/50 transition-colors text-text-primary no-underline">
               <Calendar size={20} />
@@ -499,7 +499,7 @@ export function SettingsPage() {
 
       {/* About */}
       <section className="mb-6">
-        <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">About</p>
+        <p className="section-label mb-3">About</p>
         <div className="py-2">
           <p className="font-semibold text-text-primary">Kiwi Church Portal</p>
           <p className="text-sm text-text-lighter">Version 2.0.0</p>

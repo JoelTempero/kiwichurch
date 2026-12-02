@@ -244,7 +244,7 @@ export function FamilySection() {
   return (
     <section className="mb-6">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs uppercase tracking-widest font-medium text-terracotta">Family</p>
+        <p className="section-label">Family</p>
         <Button variant="ghost" size="sm" onClick={openAdd} aria-label="Add family member">
           <Plus size={14} className="mr-1" /> Add
         </Button>

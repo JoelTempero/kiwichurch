@@ -42,7 +42,7 @@ export function KetePage() {
 
         {drafts.length > 0 && (
           <section className="mb-8">
-            <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">
+            <p className="section-label mb-3">
               Your drafts
             </p>
             <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden divide-y divide-[#ebe6dc]">

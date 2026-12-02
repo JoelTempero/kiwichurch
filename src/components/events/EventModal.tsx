@@ -412,7 +412,7 @@ export function EventModal({ event, isOpen, onClose, onEventUpdated }: EventModa
           {showRsvpForm && (
             <div className="space-y-4 bg-cream rounded-md p-4">
               <div>
-                <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Who’s coming?</p>
+                <p className="section-label mb-2">Who’s coming?</p>
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 cursor-pointer p-2 rounded-md hover:bg-cream-dark/40">
                     <input
@@ -467,7 +467,7 @@ export function EventModal({ event, isOpen, onClose, onEventUpdated }: EventModa
               </div>
 
               <div>
-                <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-2">Other guests</p>
+                <p className="section-label mb-2">Other guests</p>
                 {guestNames.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-2">
                     {guestNames.map((name, i) => (

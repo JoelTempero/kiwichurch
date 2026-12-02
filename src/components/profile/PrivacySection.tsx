@@ -86,7 +86,7 @@ export function PrivacySection() {
 
   return (
     <section className="mb-6">
-      <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Privacy</p>
+      <p className="section-label mb-3">Privacy</p>
 
       {/* Directory listing — master discoverability switch. Off by default. */}
       <div className="bg-[#faf8f4] border border-[#e0dbd2] rounded-lg overflow-hidden mb-3">

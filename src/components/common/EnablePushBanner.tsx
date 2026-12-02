@@ -31,7 +31,7 @@ export function EnablePushBanner({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="mt-3 flex items-center gap-3 bg-forest/5 border border-forest/20 rounded-md px-4 py-3 text-sm text-forest">
+    <div className="mt-3 flex items-center gap-3 bg-forest/5 border border-forest/20 rounded-leaf px-4 py-3 text-sm text-forest">
       <Bell size={18} className="shrink-0" />
       {status === 'needs-install' ? (
         <span className="flex-1">
@@ -45,7 +45,7 @@ export function EnablePushBanner({ userId }: { userId: string }) {
             type="button"
             onClick={enable}
             disabled={busy}
-            className="shrink-0 bg-forest text-white rounded-full px-4 py-1.5 text-sm font-semibold hover:bg-forest/90 disabled:opacity-60"
+            className="shrink-0 bg-forest text-cream rounded-leaf-sm pl-4 pr-6 py-1.5 text-sm font-semibold hover:bg-forest/90 disabled:opacity-60"
           >
             {busy ? 'Turning on…' : 'Turn on'}
           </button>

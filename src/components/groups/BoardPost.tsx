@@ -269,7 +269,7 @@ export function BoardPost({ post, gatheringId, gatheringName, members, onDelete,
     <div
       id={`post-${post.id}`}
       className={cn(
-        'p-4 scroll-mt-24 bg-white border border-[#e0dbd2] rounded-lg',
+        'p-4 scroll-mt-24 bg-white border border-[#e0dbd2] rounded-leaf',
         post.pinned && 'bg-cream/50',
         post.pinned && isCommunity && 'border-l-4 border-terracotta',
         autoFocusComments && 'ring-2 ring-forest/40 ring-inset'

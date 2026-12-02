@@ -63,7 +63,7 @@ export function GallerySection() {
   return (
     <section className="mb-6">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs uppercase tracking-widest font-medium text-terracotta">Gallery</p>
+        <p className="section-label">Gallery</p>
         <button
           type="button"
           onClick={() => fileRef.current?.click()}

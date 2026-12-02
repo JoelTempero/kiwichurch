@@ -154,7 +154,7 @@ export function ProfilePage() {
       {/* Profile Info */}
       {!isEditing ? (
         <div className="mb-4">
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">About</p>
+          <p className="section-label mb-3">About</p>
           <div className="border-b border-[#e0dbd2] pb-4 mb-4">
             {user.bio ? (
               <p className="text-text-primary leading-relaxed">{user.bio}</p>
@@ -163,7 +163,7 @@ export function ProfilePage() {
             )}
           </div>
 
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3">Contact</p>
+          <p className="section-label mb-3">Contact</p>
           <div className="flex justify-between py-2 border-b border-[#e0dbd2]">
             <span className="text-text-light text-sm">Email</span>
             <span className="text-text-primary text-sm font-medium">{user.email}</span>
@@ -175,7 +175,7 @@ export function ProfilePage() {
             </div>
           )}
 
-          <p className="text-xs uppercase tracking-widest font-medium text-terracotta mb-3 mt-6">Account</p>
+          <p className="section-label mb-3 mt-6">Account</p>
           <div className="flex justify-between py-2 border-b border-[#e0dbd2]">
             <span className="text-text-light text-sm">Role</span>
             <span className="text-text-primary text-sm font-medium capitalize">{user.role}</span>

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Living theme for the member portal: the public website's look (css/site.css),
+   without its trunk-and-branches page layout.
+
+   Rubik throughout, the website palette, parchment ground, forest chrome, and the
+   "leaf" shape: one corner (buttons, chips, tabs, nav) or two opposite corners
+   (cards) rounded, the rest square.
+
+   Loaded last and unlayered (see app.css), so it overrides the legacy styles.css,
+   which is also unlayered. Tailwind utilities are layered and lose to both.
+   ========================================================================== */
+
+:root {
+    --color-forest: #1c3d31;
+    --color-forest-light: #2d5a4a;
+    --color-forest-dark: #0f251e;
+    --color-cream: #faf8f4;
+    --color-cream-dark: #ebe6dc;
+    --color-text: #2c3530;
+    --font-display: 'Rubik', system-ui, -apple-system, sans-serif;
+    --font-body: 'Rubik', system-ui, -apple-system, sans-serif;
+    --parchment: #f5f1eb;
+    --ivory: #faf8f4;
+    --sand: #ebe6dc;
+    --clay: #e0dbd2;
+    --leaf: 0 1.6em 0 0 / 0 100% 0 0;
+}
+
+/* ---------- ground and type ---------- */
+body.app-mode {
+    background: var(--parchment);
+    color: var(--color-text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+body.app-mode h1, body.app-mode h2, body.app-mode h3, body.app-mode h4, body.app-mode h5, body.app-mode h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.15;
+}
+/* page titles inside the content area: the website's bold heading, sized for an app */
+#app-main h1 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); letter-spacing: -.025em; line-height: 1.05; }
+#app-main h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.02em; }
+#app-main h3 { font-size: 1.15rem; }
+#app-main h4 { font-size: 1rem; }
+
+/* section labels (was: tiny uppercase terracotta) — the website's limb label */
+.section-label {
+    display: inline-block;
+    font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+    color: var(--color-forest-light);
+}
+
+/* ---------- top bar ---------- */
+body.app-mode .app-header {
+    background: var(--parchment);
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--clay);
+}
+.app-header-title {
+    font-family: var(--font-display) !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -.02em;
+    color: var(--color-forest);
+}
+
+/* ---------- desktop sidebar: forest, with the current page as a leaf ---------- */
+@media (min-width: 768px) {
+    .desktop-sidebar {
+        background: var(--color-forest);
+        border-right: 0;
+        color: var(--ivory);
+    }
+    .desktop-sidebar-logo { border-bottom-color: rgba(250, 248, 244, .14); }
+    .desktop-sidebar-logo img { filter: none; height: 48px; }
+    .desktop-nav-item {
+        margin: 2px 1rem 2px 0;
+        padding: .7rem 1.5rem;
+        border-left: 0;
+        border-radius: var(--leaf);
+        color: rgba(250, 248, 244, .82);
+        font-size: .975rem;
+    }
+    .desktop-nav-item:hover { background: rgba(250, 248, 244, .09); color: var(--ivory); }
+    .desktop-nav-item.active { background: var(--parchment); color: var(--color-forest); font-weight: 600; }
+    .desktop-nav-item:focus-visible { outline: 3px solid #d4a574; outline-offset: -3px; }
+    .desktop-nav-section { color: #a8c4b0; }
+    .desktop-nav-divider { border-color: rgba(250, 248, 244, .14) !important; background: rgba(250, 248, 244, .14) !important; }
+    .desktop-sidebar-footer { border-top-color: rgba(250, 248, 244, .14); }
+    .desktop-sidebar-footer a, .desktop-sidebar-footer .text-text-light, .desktop-sidebar-footer .text-text-primary { color: rgba(250, 248, 244, .85) !important; }
+    .desktop-sidebar-footer a:hover { color: var(--ivory) !important; background: rgba(250, 248, 244, .09) !important; }
+    .desktop-user-info:hover { background: rgba(250, 248, 244, .09); }
+    .desktop-user-avatar { background: #d4a574; color: var(--color-forest-dark); font-family: var(--font-body); font-weight: 600; }
+    .desktop-user-name { color: var(--ivory); }
+}
+
+/* ---------- mobile bottom bar: forest, current tab marked with a gold leaf ---------- */
+.bottom-nav {
+    background: var(--color-forest);
+    border-top: 0;
+}
+.bottom-nav-item { color: rgba(250, 248, 244, .72); }
+.bottom-nav-item:hover, .bottom-nav-item.active { color: var(--ivory); }
+.bottom-nav-item::before {
+    width: 34px; height: 4px;
+    background: #d4a574;
+    border-radius: 0 0 0 4px / 0 0 0 100%;
+}
+.bottom-nav-item:focus-visible { outline: 3px solid #d4a574; outline-offset: -3px; }
+.bottom-nav-label { font-size: .72rem; }
