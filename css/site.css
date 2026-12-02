@@ -774,3 +774,7 @@ a.entry:hover .entry-title, button.entry:hover .entry-title { color: var(--terra
     .rv, .js .rv { opacity: 1 !important; transform: none !important; }
     a.blade:hover, a.blade:focus-visible, button.blade:hover, button.blade:focus-visible, .footer-form button:hover { transform: none; }
 }
+
+/* scattered leaves in the side margins (laid out by initLeaves in js/site.js; plain ground only) */
+.leaf-scatter { position: absolute; z-index: 0; height: auto; color: var(--sage); pointer-events: none; }
+.limb--sand .leaf-scatter { color: var(--forest-light); }
