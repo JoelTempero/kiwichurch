@@ -345,17 +345,12 @@
         });
     </script>
     <script>
-    // "From the Kete": the three newest public posts from the portal's Kete. Until any exist (or if
-    // Firebase can't be reached) the same sample posts as kete.html show, so the section is never empty.
+    // "From the Kete": the three newest public posts from the portal's Kete. No sample posts:
+    // until one is published the strip says so.
     (function () {
         var esc = KiwiSite.esc;
         var CATS = { reflection: ['Reflection', '#1c3d31'], update: ['Update', '#c17f59'], teaching: ['Teaching', '#7d9a87'], devotion: ['Devotion', '#d4a574'], story: ['Story', '#6b7c72'] };
         var STAND_INS = ['magnolia', 'under-the-trees', 'bush-walk'];
-        var samples = [
-            { id: 'finding-sacred', title: 'Finding Sacred in the Ordinary', excerpt: 'Reflections on discovering God in everyday moments and mundane routines.', publishedAt: '2024-01-10', authorName: 'Darryl Tempero', category: 'reflection' },
-            { id: 'winter-update', title: 'Community Update: Summer 2024', excerpt: 'A look back at what God has been doing in our communities over the past season.', publishedAt: '2024-01-03', authorName: 'Kiwi Church Team', category: 'update' },
-            { id: 'art-of-showing-up', title: 'The Art of Showing Up', excerpt: 'Why consistent presence matters more than perfect attendance.', publishedAt: '2023-12-20', authorName: 'Sarah Utting', category: 'reflection' }
-        ];
         // Only https images (Firebase Storage) or our own /Images may reach an src attribute.
         function safeImg(u) { return typeof u === 'string' && (/^https:\/\//i.test(u) || /^\/Images\//.test(u)) ? u : ''; }
         function when(p) {
@@ -365,6 +360,7 @@
         function render(posts) {
             var grid = document.getElementById('home-kete-grid');
             if (!grid) return;
+            if (typeof posts === 'string') { grid.innerHTML = '<p class="empty">' + esc(posts) + '</p>'; return; }
             grid.innerHTML = posts.slice(0, 3).map(function (p, i) {
                 var cat = Object.prototype.hasOwnProperty.call(CATS, p.category) ? CATS[p.category] : ['Post', '#7d9a87'];
                 var img = safeImg(p.coverImage || p.featuredImage) || '/Images/site/' + STAND_INS[i % STAND_INS.length] + '.webp';
@@ -378,8 +374,7 @@
                     '</span></a>';
             }).join('');
         }
-        render(samples);
-        if (!KiwiSite.hasDb()) return;
+        if (!KiwiSite.hasDb()) { render('Couldn’t load posts just now. Please try again soon.'); return; }
         db.collection('kete').where('published', '==', true).where('visibility', '==', 'public')
             .orderBy('publishedAt', 'desc').limit(3).get()
             .then(function (snap) {
@@ -388,9 +383,12 @@
                     if (at && typeof at.toDate === 'function') at = at.toDate().toISOString();
                     return Object.assign({ id: doc.id }, d, { publishedAt: at || d.createdAt || d.date });
                 });
-                if (posts.length) render(posts);
+                render(posts.length ? posts : 'Nothing in the kete yet. New posts will appear here.');
             })
-            .catch(function (e) { console.log('Kete unavailable, showing samples:', e && e.message); });
+            .catch(function (e) {
+                console.log('Kete unavailable:', e && e.message);
+                render('Couldn’t load posts just now. Please try again soon.');
+            });
     })();
     </script>
 </body>

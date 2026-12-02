@@ -188,138 +188,11 @@
             appId: "1:295588695621:web:7320e07a05229564a45d2c"
         };
 
-        // Fallback resources data
-        const fallbackResources = [
-            {
-                id: '1',
-                title: 'Online Prayer Zoom',
-                description: 'Join our regular online prayer gatherings via Zoom.',
-                category: 'links',
-                type: 'link',
-                url: '#',
-                icon: 'arrow-right',
-                order: 1
-            },
-            {
-                id: '2',
-                title: 'Shared Calendar',
-                description: 'Subscribe to our community calendar in your preferred app.',
-                category: 'links',
-                type: 'link',
-                url: 'calendar.html',
-                icon: 'calendar',
-                order: 2
-            },
-            {
-                id: '3',
-                title: 'Shared Documents',
-                description: 'Access community documents, study guides, and resources.',
-                category: 'links',
-                type: 'link',
-                url: '#',
-                icon: 'document',
-                order: 3
-            },
-            {
-                id: '4',
-                title: 'Daily Lectionary',
-                description: 'Follow along with daily scripture readings from the lectionary.',
-                category: 'links',
-                type: 'external',
-                url: 'https://lectionary.library.vanderbilt.edu/',
-                icon: 'book',
-                order: 4
-            },
-            {
-                id: '5',
-                title: 'The Ruthless Elimination of Hurry',
-                description: 'John Mark Comer - On slowing down and practicing presence in a busy world.',
-                category: 'reading',
-                type: 'book',
-                author: 'John Mark Comer',
-                order: 5
-            },
-            {
-                id: '6',
-                title: 'Life Together',
-                description: 'Dietrich Bonhoeffer - A classic on Christian community and shared life.',
-                category: 'reading',
-                type: 'book',
-                author: 'Dietrich Bonhoeffer',
-                order: 6
-            },
-            {
-                id: '7',
-                title: 'The Celtic Way of Evangelism',
-                description: 'George Hunter III - Insights from Celtic Christianity for today.',
-                category: 'reading',
-                type: 'book',
-                author: 'George Hunter III',
-                order: 7
-            },
-            {
-                id: '8',
-                title: 'Simply Christian',
-                description: 'N.T. Wright - An accessible introduction to Christianity.',
-                category: 'reading',
-                type: 'book',
-                author: 'N.T. Wright',
-                order: 8
-            },
-            {
-                id: '9',
-                title: 'Daily Prayer Office',
-                description: 'A simple morning and evening prayer structure you can use at home.',
-                category: 'prayer',
-                type: 'download',
-                url: '#',
-                icon: 'clock',
-                order: 9
-            },
-            {
-                id: '10',
-                title: 'Lectio 365',
-                description: 'We recommend Lectio 365 and Pray As You Go for daily prayer.',
-                category: 'prayer',
-                type: 'external',
-                url: 'https://www.24-7prayer.com/resource/lectio-365/',
-                icon: 'bell',
-                order: 10
-            },
-            {
-                id: '11',
-                title: 'Examen Guide',
-                description: 'Learn the ancient practice of Ignatian Examen for daily reflection.',
-                category: 'prayer',
-                type: 'download',
-                url: '#',
-                icon: 'document',
-                order: 11
-            },
-            {
-                id: '12',
-                title: 'The Bible Project',
-                description: 'Excellent animated videos exploring the books and themes of the Bible.',
-                category: 'media',
-                type: 'video',
-                url: 'https://bibleproject.com/',
-                icon: 'video',
-                order: 12
-            },
-            {
-                id: '13',
-                title: 'Podcasts We Love',
-                description: 'A curated list of podcasts for spiritual growth and theological exploration.',
-                category: 'media',
-                type: 'link',
-                url: '#',
-                icon: 'headphones',
-                order: 13
-            }
-        ];
+        // Resources come only from the portal (Website Resources). No sample entries.
+        let loadState = 'loading'; // loading | ready | failed
 
         // State
-        let resources = fallbackResources;
+        let resources = [];
         let selectedCategory = 'all';
         let searchQuery = '';
 
@@ -331,7 +204,7 @@
         async function loadFromFirebase() {
             // A hung CDN or connection never rejects: show what we have after a few seconds.
             // If Firebase answers later, the list is rendered again with the real resources.
-            const slowTimer = setTimeout(renderResources, 6000);
+            const slowTimer = setTimeout(() => { loadState = 'failed'; renderResources(); }, 6000);
             try {
                 const [{ initializeApp }, { getFirestore, collection, getDocs, query, orderBy }] = await Promise.all([
                     import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js'),
@@ -343,14 +216,14 @@
                 const q = query(resourcesRef, orderBy('order', 'asc'));
                 const snapshot = await getDocs(q);
 
-                if (!snapshot.empty) {
-                    resources = snapshot.docs.map(doc => ({
-                        id: doc.id,
-                        ...doc.data()
-                    }));
-                }
+                resources = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+                loadState = 'ready';
             } catch (error) {
-                console.log('Using fallback resources data:', error && error.message);
+                console.log('Resources unavailable:', error && error.message);
+                loadState = 'failed';
             }
             clearTimeout(slowTimer);
             renderResources();
@@ -430,6 +303,13 @@
             if (filtered.length === 0) {
                 grid.innerHTML = '';
                 grid.hidden = true;
+                emptyState.textContent = resources.length > 0
+                    ? 'No resources found matching your search.'
+                    : loadState === 'loading'
+                        ? 'Loading resources…'
+                        : loadState === 'failed'
+                            ? 'Couldn’t load resources just now. Please try again soon.'
+                            : 'No resources listed just now.';
                 emptyState.hidden = false;
                 return;
             }
@@ -498,6 +378,7 @@
                 const chip = e.target.closest('[data-category]');
                 if (chip) window.setCategory(chip.getAttribute('data-category'));
             });
+            renderResources();
             loadFromFirebase();
         }
 
