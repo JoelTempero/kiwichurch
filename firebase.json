@@ -13,6 +13,48 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/about",
+        "destination": "/communities.html",
+        "type": 301
+      },
+      {
+        "source": "/communities",
+        "destination": "/communities.html",
+        "type": 301
+      },
+      {
+        "source": "/thin-place",
+        "destination": "/thin-place.html",
+        "type": 301
+      },
+      {
+        "source": "/calendar",
+        "destination": "/calendar.html",
+        "type": 301
+      },
+      {
+        "source": "/resources",
+        "destination": "/resources.html",
+        "type": 301
+      },
+      {
+        "source": "/online-prayer",
+        "destination": "/communities.html#online-prayer",
+        "type": 301
+      },
+      {
+        "source": "/the-gym",
+        "destination": "/communities.html#gym-soul-friends",
+        "type": 301
+      },
+      {
+        "source": "/out-and-about",
+        "destination": "/communities.html#outdoors-church",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "/",

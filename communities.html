@@ -229,65 +229,102 @@
             appId: "1:295588695621:web:7320e07a05229564a45d2c"
         };
 
-        // Fallback data (used if Firebase is unavailable)
+        // The communities shown on the website, in this order. (The public site can't read the portal's
+        // groups: Firestore only lets signed-in members read gatherings, so this list is the page.)
+        // description: one string per paragraph. rhythm: one string per line.
         const fallbackGatherings = [
             {
                 id: 'geographical',
                 icon: '/Images/site/communities/geographical.webp',
                 name: 'Geographical Communities',
-                description: 'There are a number of small communities which gather, most often monthly (some more often) and usually on Manaakitanga Sunday (1st Sunday of the month). Currently they are in the West (Kirwee/West Melton/Templeton/Rolleston), Prestons, East Christchurch, and Halswell.',
+                description: ['There are a number of small communities which gather, most often monthly (some more often) and usually on Manaakitanga Sunday (1st Sunday of the month). Currently they are in the West (Kirwee/West Melton/Templeton/Rolleston), Prestons, East Christchurch, and Halswell.'],
                 isPublic: true,
-                color: '#1a3a2f',
                 featured: true
-            },
-            {
-                id: 'gym-soul-friends',
-                icon: '/Images/site/communities/gym.webp',
-                name: 'Gym (Soul Friends)',
-                description: "2nd and 4th Tuesday evenings of each month. The Celts believed that one couldn’t grow in their faith on their own.",
-                isPublic: true,
-                color: '#7d9a87',
-                featured: false
-            },
-            {
-                id: 'girls-dessert',
-                icon: '/Images/site/communities/girls-dessert.webp',
-                name: 'Girls Dessert',
-                description: 'Bi monthly on the 2nd Tuesday of the month, 7.15pm at 75 Hansons Lane.',
-                isPublic: true,
-                color: '#d4a574',
-                featured: false
-            },
-            {
-                id: 'reel-life',
-                icon: '/Images/site/communities/reel-life.webp',
-                name: 'Reel Life',
-                description: 'For those who love movies, and also acknowledging God is in all things. We watch a movie together and reflect on what God might be showing us or saying to us in the movie.',
-                isPublic: true,
-                color: '#5a6b62',
-                featured: false
             },
             {
                 id: 'thin-place',
                 icon: '/Images/site/communities/thin-place.webp',
                 name: 'Thin Place',
-                description: 'Celtic spirituality, ancient prayers, shared silence. We explore faith through poetry, art, and reflection.',
-                rhythm: 'Fortnightly Wednesdays, 6:30pm',
-                location: 'Hansons Lane, Central Christchurch',
+                rhythm: ['2nd & 4th Sunday of the month', '9.30am sung worship, 10am Thin Place'],
+                description: ['Thin Place is where we gather as church members to join in worship together. The Celts would describe a place in creation where God seemed really close – the barrier between heaven and earth as really ‘thin.’'],
+                location: '75 Hansons Lane',
+                link: { href: 'thin-place.html', label: 'More about Thin Place' },
                 isPublic: true,
-                color: '#1a3a2f',
-                featured: false
+                featured: true
             },
             {
                 id: 'online-prayer',
                 icon: '/Images/site/communities/online-prayer.webp',
                 name: 'Online Prayer',
-                description: 'Thirty minutes of guided prayer and silence on Zoom. A quiet start to the day with others.',
-                rhythm: 'Weekly - Tuesday & Thursday, 7:00am',
-                location: 'Zoom (link provided on signup)',
+                rhythm: ['Wednesdays weekly, 12.15pm – 12.45pm', 'Thursdays weekly (during school term), 6.45am – 7.05am'],
+                description: ['Join us each week in the Zoom room, all welcome!'],
+                location: 'Zoom',
+                isPublic: true
+            },
+            {
+                id: 'gym-soul-friends',
+                icon: '/Images/site/communities/gym.webp',
+                name: 'Gym (Soul Friends)',
+                rhythm: ['Once a term on a Tuesday evening'],
+                description: [
+                    'The Celts believed that one couldn’t grow in their faith on their own.',
+                    'A soul friend (anamchara) helps another person in their journey, and in our case we do this in community.',
+                    'The image of a gym helps us be intentional about practicing spiritual exercise together, and growing our spiritual muscle, and our inner worlds.'
+                ],
+                isPublic: true
+            },
+            {
+                id: 'digging-deeper',
+                icon: '/Images/site/communities/digging-deeper.webp',
+                name: 'Digging Deeper',
+                rhythm: ['3rd Sunday', '9.30am Prayer, 10am God’s story (Scripture)'],
+                description: ['This is a time where we go deeper into God’s story, and explore ways to listen to Gods word, and comprehend it more fully.'],
+                isPublic: true
+            },
+            {
+                id: 'outdoors-church',
+                icon: '/Images/site/communities/outdoors-church.webp',
+                name: 'Outdoors Church',
+                rhythm: ['5th Sunday'],
+                description: [
+                    'A time to intentionally meet with God and each other outdoors.',
+                    'Many people say they feel closer to God outside, plus we want to grow in our relationship with the land.'
+                ],
+                isPublic: true
+            },
+            {
+                id: 'making-time',
+                icon: '/Images/site/communities/making-time.webp',
+                name: 'Making Time',
+                rhythm: ['4th Saturday of the month', 'Saturday mornings, 9am – 12pm'],
+                description: [
+                    'A time where we gather in a reflective space to create – anything.',
+                    'Photography, painting, drawing, writing, clothing.'
+                ],
+                isPublic: true
+            },
+            {
+                id: 'girls-dessert',
+                icon: '/Images/site/communities/girls-dessert.webp',
+                name: 'Girls Dessert',
+                description: ['Bi monthly on the 2nd Tuesday of the month, 7.15pm at Hansons Lane.'],
+                isPublic: true
+            },
+            {
+                id: 'reel-life',
+                icon: '/Images/site/communities/reel-life.webp',
+                name: 'Reel Life',
+                description: ['For those who love movies, and also acknowledging God is in all things. We watch a movie together and reflect on what God might be showing us or saying to us in the movie.'],
+                isPublic: true
+            },
+            {
+                id: 'beer-bbq-church',
+                icon: '/Images/site/communities/beer-bbq.webp',
+                name: 'Beer & BBQ Church',
+                badge: 'Taking a break at the moment',
+                description: ['Providing a place to offer hospitality, to experience the deeply spiritual act of eating together It also provides a safe and familiar social space for those exploring the idea of God and Christian Community, and for some is simply a community to belong to.'],
                 isPublic: true,
-                color: '#7d9a87',
-                featured: false
+                paused: true
             }
         ];
 
@@ -326,6 +363,8 @@
             const container = document.getElementById('gatherings-list');
             if (!container) return;
             const esc = KiwiSite.esc;
+            // Firestore gives strings; the list above gives arrays of lines
+            const lines = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
 
             // Only show public gatherings on the website
             const publicGatherings = gatherings.filter(g => g.isPublic === true);
@@ -348,12 +387,12 @@
                     ? `<img class="gath-icon" src="${esc(g.icon)}" alt="" loading="lazy" onerror="this.remove()">`
                     : '';
                 return `
-                <article class="gath${g.featured ? ' gath--featured' : ''}${photo ? ' gath--photo' : ''}${icon ? ' gath--icon' : ''} rv" id="${esc(g.id)}">
+                <article class="gath${g.featured ? ' gath--featured' : ''}${g.paused ? ' gath--paused' : ''}${photo ? ' gath--photo' : ''}${icon ? ' gath--icon' : ''} rv" id="${esc(g.id)}">
                     ${icon}
                     <div class="gath-main">
-                        <h3 class="gath-name">${esc(g.name)}</h3>
-                        ${g.rhythm ? `<p class="gath-rhythm">${esc(g.rhythm)}</p>` : ''}
-                        ${g.description ? `<p class="gath-desc">${esc(g.description)}</p>` : ''}
+                        <h3 class="gath-name">${esc(g.name)}</h3>${g.badge ? `<span class="tag gath-tag">${esc(g.badge)}</span>` : ''}
+                        ${lines(g.rhythm).map(r => `<p class="gath-rhythm">${esc(r)}</p>`).join('')}
+                        ${lines(g.description).map(d => `<p class="gath-desc">${esc(d)}</p>`).join('')}
                         ${g.location ? `<p class="gath-where">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -361,6 +400,7 @@
                             </svg>
                             <span>${esc(g.location)}</span>
                         </p>` : ''}
+                        ${g.link && /^[a-z0-9-]+\.html$/.test(g.link.href) ? `<a class="gath-more" href="${esc(g.link.href)}">${esc(g.link.label)}</a>` : ''}
                     </div>
                     ${photo}
                 </article>`;

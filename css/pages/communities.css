@@ -156,3 +156,16 @@
     .gath--icon .gath-main > :nth-child(2) { margin-top: 12px; }
     .gath--icon .gath-name { font-size: 1.35rem; }
 }
+
+/* ---------- more link (Thin Place) and the "taking a break" card ---------- */
+.gath-more {
+    display: inline-block; margin-top: 1em;
+    font-weight: 600; color: var(--forest);
+    text-decoration: underline; text-decoration-color: var(--terracotta); text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+.gath-more::after { content: ' →'; }
+.gath-more:hover { text-decoration-color: currentColor; }
+.gath--featured .gath-more { color: var(--ivory); text-decoration-color: var(--gold); }
+.gath--paused .gath-tag { border-color: var(--terracotta); color: var(--forest-dark); }
+.gath--paused .gath-icon { filter: grayscale(.7); }
+.gath-rhythm + .gath-rhythm { margin-top: .15em; }
