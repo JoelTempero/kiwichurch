@@ -9,7 +9,7 @@ import { GroupForm } from '@/components/groups'
 import { Plus, Pencil, Search, Repeat, Users as UsersIcon } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { dbService } from '@/services/firebase'
-import { recurrenceLabel } from '@/utils/recurrence'
+import { describeRecurrence } from '@/utils/recurrence'
 import type { Event, Gathering } from '@/types'
 
 type TopTab = 'events' | 'groups'
@@ -263,10 +263,10 @@ export function HostingPage() {
             {event.seriesId && (
               <span
                 className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-forest/10 text-forest border border-forest/20"
-                title={`Part of a ${event.recurrence} series`}
+                title={`Part of a series: ${describeRecurrence(event.recurrence, event.monthlyBy, event.date)}`}
               >
                 <Repeat size={11} />
-                {recurrenceLabel(event.recurrence)}
+                {describeRecurrence(event.recurrence, event.monthlyBy, event.date)}
               </span>
             )}
           </div>
