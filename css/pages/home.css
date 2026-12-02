@@ -54,3 +54,16 @@
 
 /* the intro paragraph under the "Who We Are" words needs air above it */
 .living--open .limb--intro .limb-body .desc { margin-top: clamp(20px, 2.4vw, 34px); margin-bottom: 0; }
+
+/* ---------- mobile hero: content centred, photo cropped in on the tree and the people (not the sky) ---------- */
+@media (max-width: 760px) {
+    .hero-photo { justify-content: center; padding-top: 110px; padding-bottom: 150px; text-align: center; }
+    .hero-photo::before {
+        background: linear-gradient(180deg, rgba(15, 37, 30, .7) 0%, rgba(15, 37, 30, .45) 30%, rgba(15, 37, 30, .5) 65%, rgba(15, 37, 30, .82) 100%),
+                    var(--photo) 64% 95% / auto 128% no-repeat var(--forest-dark);
+    }
+    .hero-photo .limb-body { margin-left: var(--edge); margin-right: var(--edge); }
+    .hero-photo .display span { display: inline; }
+    .hero-photo .display-sub { margin-left: auto; margin-right: auto; max-width: 20em; }
+    .hero-photo > .blade { align-self: center; margin-left: 0; margin-right: 0; min-width: 220px; padding-left: 1.4em; padding-right: 1.4em; justify-content: center; text-align: center; }
+}

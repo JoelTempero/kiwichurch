@@ -448,7 +448,7 @@
                                       resource.type === 'book' ? 'Learn More' : 'View';
                     action = `<span class="res-go">${buttonText}</span>`;
                 }
-                const badge = typeBadge ? `<span class="tag res-type ${typeBadge}">${esc(resource.type)}</span>` : '';
+                const badge = typeBadge && resource.type !== 'download' ? `<span class="tag res-type ${typeBadge}">${esc(resource.type)}</span>` : '';
 
                 // No icon (books): no ring either. The icon column stays, so titles still line up.
                 const icon = resource.icon

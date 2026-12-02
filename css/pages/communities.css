@@ -143,3 +143,13 @@
     .aside-stack figure { height: 260px; flex: none; border-radius: 60px 0 60px 0; }
     .aside-stack-extra { display: none; }
 }
+/* mobile: the round photo sits beside the name only, so the description gets the card's full width */
+@media (max-width: 760px) {
+    .gath--icon, .gath--featured.gath--icon { grid-template-columns: 56px minmax(0, 1fr); gap: 0 14px; margin-right: 0; padding: 18px; }
+    .gath--icon .gath-main { display: contents; }
+    .gath--icon .gath-icon { grid-row: 1; grid-column: 1; }
+    .gath--icon .gath-main > * { grid-column: 1 / -1; }
+    .gath--icon .gath-main > :first-child { grid-row: 1; grid-column: 2; align-self: center; margin: 0; }
+    .gath--icon .gath-main > :nth-child(2) { margin-top: 12px; }
+    .gath--icon .gath-name { font-size: 1.35rem; }
+}
