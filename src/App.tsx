@@ -5,6 +5,7 @@ import { AppLayout } from '@/components/layout'
 import { ProtectedRoute } from '@/components/auth'
 import { ToastProvider, ScrollToTop, RouteErrorBoundary } from '@/components/common'
 import { lazyWithRetry } from '@/utils/lazyWithRetry'
+import { pageImports } from '@/routes/pageImports'
 
 // Eager load critical pages
 import { LoginPage } from '@/pages/LoginPage'
@@ -12,22 +13,22 @@ import { HomePage } from '@/pages/HomePage'
 
 // Lazy load other pages — wrapped so a failed chunk load (the post-deploy
 // stale-SW scenario) auto-reloads once instead of white-screening.
-const EventsPage = lazyWithRetry(() => import('@/pages/EventsPage').then(m => ({ default: m.EventsPage })))
-const GroupsPage = lazyWithRetry(() => import('@/pages/GroupsPage').then(m => ({ default: m.GroupsPage })))
-const GroupDetailPage = lazyWithRetry(() => import('@/pages/GroupDetailPage').then(m => ({ default: m.GroupDetailPage })))
-const KetePage = lazyWithRetry(() => import('@/pages/KetePage').then(m => ({ default: m.KetePage })))
-const KetePostPage = lazyWithRetry(() => import('@/pages/KetePostPage').then(m => ({ default: m.KetePostPage })))
-const KetePostEditor = lazyWithRetry(() => import('@/pages/KetePostEditor').then(m => ({ default: m.KetePostEditor })))
-const ProfilePage = lazyWithRetry(() => import('@/pages/ProfilePage').then(m => ({ default: m.ProfilePage })))
-const HostingPage = lazyWithRetry(() => import('@/pages/HostingPage').then(m => ({ default: m.HostingPage })))
-const SettingsPage = lazyWithRetry(() => import('@/pages/SettingsPage').then(m => ({ default: m.SettingsPage })))
-const DirectoryPage = lazyWithRetry(() => import('@/pages/DirectoryPage').then(m => ({ default: m.DirectoryPage })))
-const DirectMessagesPage = lazyWithRetry(() => import('@/pages/DirectMessagesPage').then(m => ({ default: m.DirectMessagesPage })))
-const ConversationPage = lazyWithRetry(() => import('@/pages/ConversationPage').then(m => ({ default: m.ConversationPage })))
-const ModerationPage = lazyWithRetry(() => import('@/pages/ModerationPage').then(m => ({ default: m.ModerationPage })))
-const BugReportsPage = lazyWithRetry(() => import('@/pages/BugReportsPage').then(m => ({ default: m.BugReportsPage })))
-const ResourcesPage = lazyWithRetry(() => import('@/pages/ResourcesPage').then(m => ({ default: m.ResourcesPage })))
-const WebsiteResourcesPage = lazyWithRetry(() => import('@/pages/WebsiteResourcesPage').then(m => ({ default: m.WebsiteResourcesPage })))
+const EventsPage = lazyWithRetry(pageImports.EventsPage)
+const GroupsPage = lazyWithRetry(pageImports.GroupsPage)
+const GroupDetailPage = lazyWithRetry(pageImports.GroupDetailPage)
+const KetePage = lazyWithRetry(pageImports.KetePage)
+const KetePostPage = lazyWithRetry(pageImports.KetePostPage)
+const KetePostEditor = lazyWithRetry(pageImports.KetePostEditor)
+const ProfilePage = lazyWithRetry(pageImports.ProfilePage)
+const HostingPage = lazyWithRetry(pageImports.HostingPage)
+const SettingsPage = lazyWithRetry(pageImports.SettingsPage)
+const DirectoryPage = lazyWithRetry(pageImports.DirectoryPage)
+const DirectMessagesPage = lazyWithRetry(pageImports.DirectMessagesPage)
+const ConversationPage = lazyWithRetry(pageImports.ConversationPage)
+const ModerationPage = lazyWithRetry(pageImports.ModerationPage)
+const BugReportsPage = lazyWithRetry(pageImports.BugReportsPage)
+const ResourcesPage = lazyWithRetry(pageImports.ResourcesPage)
+const WebsiteResourcesPage = lazyWithRetry(pageImports.WebsiteResourcesPage)
 
 function PageLoader() {
   return (
