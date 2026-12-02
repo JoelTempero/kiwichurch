@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { BottomNav } from './BottomNav'
 import { DesktopSidebar } from './DesktopSidebar'
@@ -9,6 +9,8 @@ import { PendingApprovalGate } from './PendingApprovalGate'
 import { InstallPrompt } from '@/components/common/InstallPrompt'
 import { UpdatePrompt } from '@/components/common/UpdatePrompt'
 import { useAuth } from '@/hooks/useAuth'
+import { prefetchPages } from '@/routes/pageImports'
+import { DelayedSpinner } from '@/components/common/DelayedSpinner'
 import { useUnreadNotificationCount, useNotificationsSubscription } from '@/hooks/useNotifications'
 import { useConversationsSubscription } from '@/hooks/useDirectMessages'
 import { useAppBadge } from '@/hooks/useAppBadge'
@@ -21,6 +23,11 @@ export function AppLayout() {
   const location = useLocation()
   const [showNotifications, setShowNotifications] = useState(false)
   const [showSearch, setShowSearch] = useState(false)
+
+  // Signed in: fetch every page's code in the background so page changes are instant
+  useEffect(() => {
+    if (user) prefetchPages()
+  }, [user])
 
   // Dismiss the overlay panels whenever the route changes, so navigating
   // (bottom nav, sidebar, a notification's link, keyboard shortcuts) always
@@ -86,7 +93,10 @@ export function AppLayout() {
       />
 
       <main id="app-main">
-        <Outlet />
+        {/* Pages load inside the chrome: the sidebar, header and bottom bar never blank */}
+        <Suspense fallback={<DelayedSpinner />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <BottomNav />

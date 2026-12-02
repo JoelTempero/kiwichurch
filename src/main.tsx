@@ -24,7 +24,9 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      {/* v7_startTransition: navigating to a page that is still loading keeps the current
+          page on screen instead of flashing the loading fallback */}
+      <BrowserRouter future={{ v7_startTransition: true }}>
         <App />
       </BrowserRouter>
     </QueryClientProvider>
