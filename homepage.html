@@ -243,36 +243,8 @@
     <script>
         let homeEvents = [];
 
-        function generateFallbackEvents() {
-            var eventsData = [];
-            var today = new Date();
-            var gatherings = [
-                { name: 'Thin Place', time: '18:30', location: 'Hansons Lane', description: 'A space for allowing our humanity to be held gently.', weekday: 3, frequency: 2 },
-                { name: 'Online Prayer', time: '07:00', location: 'Zoom', description: 'Join us in the Zoom room for prayer and connection.', weekday: 2, frequency: 1 },
-                { name: 'Online Prayer', time: '07:00', location: 'Zoom', description: 'Join us in the Zoom room for prayer and connection.', weekday: 4, frequency: 1 }
-            ];
-            for (var i = 0; i < 60; i++) {
-                var date = new Date(today);
-                date.setDate(today.getDate() + i);
-                var weekday = date.getDay();
-                gatherings.forEach(function(g) {
-                    if (weekday === g.weekday) {
-                        var weekNumber = Math.floor(i / 7);
-                        if (g.frequency === 1 || (g.frequency === 2 && weekNumber % 2 === 0)) {
-                            eventsData.push({
-                                id: 'fallback-' + eventsData.length,
-                                title: g.name,
-                                date: date.toISOString().split('T')[0],
-                                time: g.time,
-                                location: g.location,
-                                description: g.description
-                            });
-                        }
-                    }
-                });
-            }
-            return eventsData;
-        }
+        // Events come only from the portal ("Show on public website" ticked). No sample dates.
+        var homeEventsState = 'loading'; // loading | ready | failed
 
         function renderHomeUpcoming() {
             var container = document.getElementById('home-upcoming-events');
@@ -280,7 +252,11 @@
             var upcoming = homeEvents.filter(function(e) { return e.date >= today; }).slice(0, 4);
 
             if (upcoming.length === 0) {
-                container.innerHTML = '<p class="empty">Nothing on just now</p>';
+                container.innerHTML = homeEventsState === 'loading'
+                    ? '<p class="empty">Loading events…</p>'
+                    : homeEventsState === 'failed'
+                        ? '<p class="empty">Couldn’t load events just now. Please try again soon.</p>'
+                        : '<p class="empty">Nothing on just now</p>';
                 return;
             }
 
@@ -337,7 +313,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            homeEvents = generateFallbackEvents();
+            if (!KiwiSite.hasDb()) homeEventsState = 'failed';
             renderHomeUpcoming();
 
             document.getElementById('home-upcoming-events').addEventListener('click', function(e) {
@@ -357,12 +333,12 @@
                         var firebaseEvents = snapshot.docs.map(function(doc) {
                             return Object.assign({ id: doc.id }, doc.data());
                         }).filter(function(e) { return e.status !== 'cancelled'; });
-                        if (firebaseEvents.length > 0) {
-                            homeEvents = firebaseEvents;
-                        }
+                        homeEvents = firebaseEvents;
+                        homeEventsState = 'ready';
                         renderHomeUpcoming();
                     })
                     .catch(function() {
+                        homeEventsState = 'failed';
                         renderHomeUpcoming();
                     });
             }
