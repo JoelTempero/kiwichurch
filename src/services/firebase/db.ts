@@ -82,6 +82,21 @@ function computeOpenToAllMembers(
   return gatheringsById.get(gatheringId)?.isPublic === true
 }
 
+// Every event in a series. Firestore rules only allow a list query they can prove
+// readable, so "seriesId == X" alone is rejected (even for admins). Siblings share one
+// group and one openToAllMembers value, so we add whichever filter the rules accept for
+// this series: openToAllMembers == true, or the series' group (member-readable).
+async function getSeriesDocs(series: Pick<Event, 'seriesId' | 'openToAllMembers' | 'gatheringId'>) {
+  const constraints = [where('seriesId', '==', series.seriesId)]
+  if (series.openToAllMembers === false && series.gatheringId) {
+    constraints.push(where('gatheringId', '==', series.gatheringId))
+  } else {
+    constraints.push(where('openToAllMembers', '==', true))
+  }
+  const snapshot = await getDocs(query(collection(db, 'events'), ...constraints))
+  return snapshot.docs
+}
+
 export const dbService = {
   // ============================================
   // USERS
@@ -818,16 +833,12 @@ export const dbService = {
   // whole series with attached RSVPs needs to be an explicit choice on the
   // single event, not a silent bulk side-effect.
   async updateEventSeries(
-    seriesId: string,
-    fromDate: string,
+    pivot: Event,
     updates: Partial<Event>,
   ): Promise<number> {
-    const q = query(
-      collection(db, 'events'),
-      where('seriesId', '==', seriesId),
-      where('date', '>=', fromDate),
-    )
-    const snapshot = await getDocs(q)
+    const fromDate = pivot.date
+    const docs = (await getSeriesDocs(pivot)).filter((d) => (d.data().date as string) >= fromDate)
+    const snapshot = { docs, size: docs.length }
     const batch = writeBatch(db)
     const {
       date: _date,
@@ -920,8 +931,8 @@ export const dbService = {
 
     const batch = writeBatch(db)
     if (pivot.seriesId) {
-      const siblings = await getDocs(query(collection(db, 'events'), where('seriesId', '==', pivot.seriesId)))
-      const others = siblings.docs.filter((d) => d.id !== pivot.id)
+      const siblings = await getSeriesDocs(pivot)
+      const others = siblings.filter((d) => d.id !== pivot.id)
       const later = others.filter((d) => (d.data().date as string) >= pivot.date)
       const earlier = others.filter((d) => (d.data().date as string) < pivot.date)
       later.forEach((d) => batch.delete(d.ref))
@@ -999,15 +1010,13 @@ export const dbService = {
     await deleteDoc(doc(db, 'events', eventId))
   },
 
-  async deleteEventSeries(seriesId: string, fromDate?: string): Promise<number> {
-    const constraints: ReturnType<typeof where>[] = [where('seriesId', '==', seriesId)]
-    if (fromDate) constraints.push(where('date', '>=', fromDate))
-    const q = query(collection(db, 'events'), ...constraints)
-    const snapshot = await getDocs(q)
+  // Delete a whole series, or (fromDate) this event and every later one.
+  async deleteEventSeries(pivot: Event, fromDate?: string): Promise<number> {
+    const docs = (await getSeriesDocs(pivot)).filter((d) => !fromDate || (d.data().date as string) >= fromDate)
     const batch = writeBatch(db)
-    snapshot.docs.forEach((d) => batch.delete(d.ref))
+    docs.forEach((d) => batch.delete(d.ref))
     await batch.commit()
-    return snapshot.size
+    return docs.length
   },
 
   // ============================================

@@ -29,9 +29,11 @@ describe('generateRecurrenceDates', () => {
     expect(generateRecurrenceDates('2026-12-27', 'monthly', 3, 'lastWeekday')).toEqual(['2026-12-27', '2027-01-31', '2027-02-28'])
   })
 
-  it('a 5th-weekday start asked for "weekday" falls back to the last weekday', () => {
-    // 29 Dec 2026 is the 5th Tuesday
-    expect(generateRecurrenceDates('2026-12-29', 'monthly', 2, 'weekday')).toEqual(['2026-12-29', '2027-01-26'])
+  it('a 5th-weekday series only lands in months that have a 5th one', () => {
+    // 29 Dec 2026 is the 5th Tuesday; Jan and Feb 2027 have none
+    expect(generateRecurrenceDates('2026-12-29', 'monthly', 3, 'weekday')).toEqual(['2026-12-29', '2027-03-30', '2027-06-29'])
+    // Outdoors Church: 5th Sundays from 31 Jan 2027
+    expect(generateRecurrenceDates('2027-01-31', 'monthly', 3, 'weekday')).toEqual(['2027-01-31', '2027-05-30', '2027-08-29'])
   })
 
   it('one occurrence or no repeat gives only the start date', () => {
@@ -48,8 +50,12 @@ describe('monthlyOptions', () => {
     ])
   })
 
-  it('offers the last weekday in the final week, and no 5th weekday', () => {
-    expect(monthlyOptions('2026-12-29').map((o) => o.value)).toEqual(['date', 'lastWeekday'])
+  it('offers the 5th weekday and the last weekday in the final week', () => {
+    expect(monthlyOptions('2026-12-29').map((o) => o.label)).toEqual([
+      'On day 29 of each month',
+      'On the 5th Tuesday, in months that have one',
+      'On the last Tuesday of each month',
+    ])
     expect(monthlyOptions('2026-12-27').map((o) => o.value)).toEqual(['date', 'weekday', 'lastWeekday'])
   })
 })
@@ -58,6 +64,7 @@ describe('describeRecurrence', () => {
   it('names monthly rules in words', () => {
     expect(describeRecurrence('monthly', 'weekday', '2026-12-06')).toBe('Monthly on the 1st Sunday')
     expect(describeRecurrence('monthly', 'lastWeekday', '2026-12-27')).toBe('Monthly on the last Sunday')
+    expect(describeRecurrence('monthly', 'weekday', '2027-01-31')).toBe('Monthly on the 5th Sunday')
     expect(describeRecurrence('monthly', undefined, '2026-12-07')).toBe('Monthly on day 7')
     expect(describeRecurrence('weekly', undefined, '2026-12-07')).toBe('Every week')
   })

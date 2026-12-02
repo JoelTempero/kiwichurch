@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { ImagePlus, X } from 'lucide-react'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
+import { TimeSelect } from './TimeSelect'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button, ConfirmModal, Modal } from '@/components/common'
@@ -214,7 +215,7 @@ export function EventForm({ event, isOpen, onClose, onSuccess }: EventFormProps)
         }
         if (isSeries && seriesScope === 'following' && event.seriesId) {
           setIsSavingSeries(true)
-          const n = await dbService.updateEventSeries(event.seriesId, event.date, sharedData)
+          const n = await dbService.updateEventSeries(event, sharedData)
           queryClient.invalidateQueries({ queryKey: eventKeys.lists() })
           showToast(`Updated ${n} events in the series`, 'success')
           setIsSavingSeries(false)
@@ -267,11 +268,11 @@ export function EventForm({ event, isOpen, onClose, onSuccess }: EventFormProps)
         await deleteEvent.mutateAsync(event.id)
         showToast('Event deleted', 'success')
       } else if (scope === 'following') {
-        const n = await dbService.deleteEventSeries(event.seriesId, event.date)
+        const n = await dbService.deleteEventSeries(event, event.date)
         queryClient.invalidateQueries({ queryKey: eventKeys.lists() })
         showToast(`Deleted ${n} events in the series`, 'success')
       } else {
-        const n = await dbService.deleteEventSeries(event.seriesId)
+        const n = await dbService.deleteEventSeries(event)
         queryClient.invalidateQueries({ queryKey: eventKeys.lists() })
         showToast(`Deleted entire series (${n} events)`, 'success')
       }
@@ -301,7 +302,7 @@ export function EventForm({ event, isOpen, onClose, onSuccess }: EventFormProps)
   return (
     <>
       <Modal isOpen={isOpen} onClose={handleClose} title={isEditMode ? 'Edit Event' : 'Create Event'} size="lg">
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           {/* Series indicator on edit */}
           {showSeriesPicker && event && (
             <div className="bg-cream rounded-md p-3 text-sm">
@@ -352,7 +353,7 @@ export function EventForm({ event, isOpen, onClose, onSuccess }: EventFormProps)
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-medium mb-2" htmlFor="event-date">
                 Date <span className="text-red-600">*</span>
@@ -373,12 +374,20 @@ export function EventForm({ event, isOpen, onClose, onSuccess }: EventFormProps)
               <label className="block font-medium mb-2" htmlFor="event-time">
                 Start Time <span className="text-red-600">*</span>
               </label>
-              <input
-                id="event-time"
-                type="time"
-                className={cn(inputBase, errors.time && inputError)}
-                aria-describedby={errors.time ? 'time-error' : undefined}
-                {...form.register('time')}
+              <Controller
+                control={form.control}
+                name="time"
+                render={({ field }) => (
+                  <TimeSelect
+                    id="event-time"
+                    label="Start time"
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    invalid={!!errors.time}
+                    describedBy={errors.time ? 'time-error' : undefined}
+                  />
+                )}
               />
               {errors.time && (
                 <span id="time-error" className="text-sm text-red-600 mt-1 block" role="alert">{errors.time.message}</span>
@@ -388,12 +397,21 @@ export function EventForm({ event, isOpen, onClose, onSuccess }: EventFormProps)
 
           <div>
             <label className="block font-medium mb-2" htmlFor="event-end-time">End Time</label>
-            <input
-              id="event-end-time"
-              type="time"
-              className={cn(inputBase, errors.endTime && inputError)}
-              aria-describedby={errors.endTime ? 'endtime-error' : undefined}
-              {...form.register('endTime')}
+            <Controller
+              control={form.control}
+              name="endTime"
+              render={({ field }) => (
+                <TimeSelect
+                  id="event-end-time"
+                  label="End time"
+                  allowEmpty
+                  value={field.value ?? ''}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  invalid={!!errors.endTime}
+                  describedBy={errors.endTime ? 'endtime-error' : undefined}
+                />
+              )}
             />
             {errors.endTime && (
               <span id="endtime-error" className="text-sm text-red-600 mt-1 block" role="alert">{errors.endTime.message}</span>
