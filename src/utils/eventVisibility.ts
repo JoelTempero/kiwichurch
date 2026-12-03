@@ -69,6 +69,18 @@ export function visibleEvents<T extends VisibilityEvent>(
 export interface DatedEvent {
   id: string
   date: string
+  time?: string
+}
+
+// Minutes past midnight for an "HH:MM" (or "H:MM") time; no time sorts first in its day.
+function minutesOf(time?: string): number {
+  const m = /^(\d{1,2}):(\d{2})/.exec(time || '')
+  return m ? Number(m[1]) * 60 + Number(m[2]) : -1
+}
+
+// Calendar order: by day, then by start time within the day.
+export function compareEventsByDateTime(a: DatedEvent, b: DatedEvent): number {
+  return a.date.localeCompare(b.date) || minutesOf(a.time) - minutesOf(b.time)
 }
 
 /**
@@ -94,6 +106,6 @@ export function mergeEventQueryResults<T extends DatedEvent>(
       if (!byId.has(event.id)) byId.set(event.id, event)
     }
   }
-  const merged = Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date))
+  const merged = Array.from(byId.values()).sort(compareEventsByDateTime)
   return typeof limitCount === 'number' ? merged.slice(0, limitCount) : merged
 }

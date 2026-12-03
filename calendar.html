@@ -223,6 +223,9 @@
         // an empty calendar says so rather than inventing gatherings.
         let loadFailed = false;
 
+        // Calendar order: by day, then start time ("HH:MM"; no time sorts first)
+        function byDateTime(a, b) { var t = function (s) { var m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? m[1] * 60 + +m[2] : -1; }; return String(a.date).localeCompare(String(b.date)) || t(a.time) - t(b.time); }
+
         // Load PUBLIC events from Firebase
         async function loadEventsFromFirebase() {
             try {
@@ -237,7 +240,8 @@
                 const firebaseEvents = snapshot.docs.map(doc => ({
                     id: doc.id,
                     ...doc.data()
-                })).filter(e => e.status !== 'cancelled'); // Exclude cancelled events
+                })).filter(e => e.status !== 'cancelled') // Exclude cancelled events
+                  .sort(byDateTime); // same day: earliest start first
 
                 events = firebaseEvents;
             } catch (error) {
