@@ -55,7 +55,7 @@ import type { BugReport, BugReportStatus } from '@/types/bugReport'
 import type { BugReportDiagnostics } from '@/utils/errorBuffer'
 import { GroupResource } from '../../types/groupResource'
 import { COMMUNITY_GATHERING_ID, COMMUNITY_GATHERING_NAME, isCommunityGathering } from '@/utils/community'
-import { mergeEventQueryResults } from '@/utils/eventVisibility'
+import { compareEventsByDateTime, mergeEventQueryResults } from '@/utils/eventVisibility'
 
 // Helper to convert Firestore doc to typed object
 function docToObject<T>(doc: DocumentData): T {
@@ -649,7 +649,7 @@ export const dbService = {
       ]
       if (options.limit) constraints.push(limit(options.limit))
       const snapshot = await getDocs(query(collection(db, 'events'), ...constraints))
-      return snapshot.docs.map(doc => docToObject<Event>(doc))
+      return snapshot.docs.map(doc => docToObject<Event>(doc)).sort(compareEventsByDateTime)
     }
 
     // Query P: openToAllMembers events — church-wide events plus every

@@ -116,6 +116,15 @@ describe('legacy events (no openToAllMembers stamped)', () => {
 })
 
 describe('mergeEventQueryResults (getEvents Query P + Query M merge)', () => {
+  it('orders events on the same day by start time', () => {
+    const ev = (id: string, date: string, time: string) => ({ id, date, time })
+    const merged = mergeEventQueryResults([
+      [ev('tp', '2026-12-13', '10:00'), ev('next', '2026-12-14', '07:00')],
+      [ev('sung', '2026-12-13', '09:30'), ev('prayer', '2026-12-13', '9:15'), ev('allday', '2026-12-13', '')],
+    ])
+    expect(merged.map((e) => e.id)).toEqual(['allday', 'prayer', 'sung', 'tp', 'next'])
+  })
+
   it('dedupes an event that appears in more than one result set, keeping one copy', () => {
     const shared = { id: 'a', date: '2026-08-01' }
     const merged = mergeEventQueryResults([[shared], [shared]])
